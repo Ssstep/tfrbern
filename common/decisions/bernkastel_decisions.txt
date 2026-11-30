@@ -62,7 +62,39 @@ BERN_gameboard_category = {
 				}
 				add_to_variable = { var = BERN_existential_boredom value = 2 }
 			}
+			# Ежемесячный урон балансу ФРС (IORB/ON RRP / 12) и структурный дефицит OBBBA ($1.9 трлн)
+			if = {
+				limit = { check_variable = { BERN_iorb_sterilization_cost_b > 0 } }
+				set_temp_variable = { monthly_iorb = BERN_iorb_sterilization_cost_b }
+				multiply_temp_variable = { monthly_iorb = 0.083 }
+				if = {
+					limit = { has_country_flag = BERN_iorb_suppressed_flag }
+					multiply_temp_variable = { monthly_iorb = 0.5 }
+					add_to_variable = { var = BERN_seigniorage_inflation value = 1 }
+					if = {
+						limit = { check_variable = { gdp_total_var > 0 } }
+						set_temp_variable = { inflation_var_temp = 0.005 }
+						add_inflation = yes
+					}
+				}
+				add_to_variable = { var = BERN_fed_deferred_asset_b value = monthly_iorb }
+			}
+			if = {
+				limit = { check_variable = { BERN_debt_ceiling_headroom > 0 } }
+				subtract_from_variable = { var = BERN_debt_ceiling_headroom value = 1 }
+			}
+			# Если гегемония доллара в COFER упала ниже 35%, растет скука и бегство в золото
+			if = {
+				limit = { check_variable = { BERN_usd_reserve_share < 35 } }
+				add_to_variable = { var = BERN_existential_boredom value = 3 }
+				subtract_from_variable = { var = BERN_usd_reserve_share value = 0.4 }
+				add_to_variable = { var = BERN_global_gold_flight value = 0.4 }
+			}
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 100 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
 			add_power_balance_value = {
 				id = BERN_boredom_bop
 				value = -0.03
@@ -77,6 +109,37 @@ BERN_gameboard_category = {
 			else = {
 				activate_mission = BERN_existential_boredom_tick
 			}
+		}
+	}
+
+	# Таймер 4: Кризис потолка госдолга $41.1 трлн и 3-дневное окно ISDA CDS
+	BERN_debt_ceiling_isda_timer = {
+		icon = trillion_coin
+		allowed = {
+			always = no
+		}
+		available = {
+			OR = {
+				check_variable = { BERN_debt_ceiling_headroom > 1 }
+				has_completed_focus = BERN_fourteenth_amendment_red_truth
+			}
+		}
+		selectable_mission = no
+		is_good = no
+		days_mission_timeout = 21
+		cancel_trigger = {
+			OR = {
+				NOT = { has_country_flag = BERN_bernkastel_ruling_flag }
+				has_country_flag = BERN_catbox_sealed_eternally
+				has_country_flag = BERN_witch_departed_flag
+				has_country_flag = BERN_golden_truth_achieved
+				check_variable = { BERN_debt_ceiling_headroom > 1 }
+				has_completed_focus = BERN_fourteenth_amendment_red_truth
+			}
+		}
+		timeout_effect = {
+			BERN_trigger_repo_default_effect = yes
+			country_event = { id = bern_econ.5 days = 1 }
 		}
 	}
 
@@ -500,6 +563,216 @@ BERN_gameboard_category = {
 			}
 		}
 	}
+
+	# Процедурный аудит члена FOMC "по уважительной причине" (Cook / 12 U.S.C. § 242)
+	BERN_fomc_for_cause_audit = {
+		icon = shard
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			OR = {
+				has_completed_focus = BERN_trump_v_cook_fed_test
+				has_completed_focus = BERN_dlanor_attorney_general
+			}
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			check_variable = { BERN_fomc_compliance < 100 }
+		}
+		cost = 35
+		days_re_enable = 60
+		ai_will_do = { base = 4 }
+		complete_effect = {
+			add_to_variable = { var = BERN_fomc_compliance value = 20 }
+			add_to_variable = { var = BERN_red_truth_dossiers value = 2 }
+			add_to_variable = { var = BERN_global_gold_flight value = 0.8 }
+			subtract_from_variable = { var = BERN_usd_reserve_share value = 0.9 }
+			subtract_from_variable = { var = BERN_existential_boredom value = 6 }
+			clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# Аукцион премиальных 30-летних облигаций и бессрочных консолей (31 U.S.C. § 3101(b))
+	BERN_issue_premium_consols_dec = {
+		icon = trillion_coin
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			has_completed_focus = BERN_premium_bonds_consols
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+		}
+		cost = 40
+		days_re_enable = 60
+		ai_will_do = { base = 4 }
+		complete_effect = {
+			BERN_issue_premium_bonds_effect = yes
+		}
+	}
+
+	# Внебюджетные интервенции через Валютный стабилизационный фонд (ESF § 5302)
+	BERN_deploy_esf_bypass_loan = {
+		icon = purple_truth
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			has_completed_focus = BERN_esf_slush_fund
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			check_variable = { BERN_esf_slush_fund_b > 19 }
+		}
+		cost = 25
+		days_re_enable = 45
+		ai_will_do = { base = 3 }
+		complete_effect = {
+			subtract_from_variable = { var = BERN_esf_slush_fund_b value = 20 }
+			add_to_variable = { var = BERN_debt_ceiling_headroom value = 6 }
+			add_to_variable = { var = BERN_usd_reserve_share value = 2.0 }
+			subtract_from_variable = { var = BERN_global_gold_flight value = 1.5 }
+			subtract_from_variable = { var = BERN_existential_boredom value = 5 }
+			clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+			clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 100 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# Приоритетные контракты Defense Production Act (50 U.S.C. § 4511)
+	BERN_allocate_dpa_priority = {
+		icon = pead
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			has_completed_focus = BERN_dpa_priority_ratings
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+		}
+		cost = 40
+		days_re_enable = 90
+		ai_will_do = { base = 3 }
+		complete_effect = {
+			add_war_support = 0.03
+			add_to_variable = { var = BERN_schedule_f_furniture_ratio value = 8 }
+			subtract_from_variable = { var = BERN_existential_boredom value = 6 }
+			clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# "Апелляция в пустоту" на невыгодные доклады третейских групп ВТО
+	BERN_file_wto_appeal_into_void = {
+		icon = void_ab_initio
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			has_completed_focus = BERN_wto_appeal_into_the_void
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+		}
+		cost = 25
+		days_re_enable = 75
+		ai_will_do = { base = 3 }
+		complete_effect = {
+			add_to_variable = { var = BERN_wto_void_appeals value = 2 }
+			add_to_variable = { var = BERN_alliance_hollowing value = 5 }
+			subtract_from_variable = { var = BERN_usd_reserve_share value = 0.8 }
+			add_to_variable = { var = BERN_global_gold_flight value = 0.6 }
+			subtract_from_variable = { var = BERN_existential_boredom value = 5 }
+			clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# Ротация тарифных статутов после IEEPA (§§ 122 -> 232 -> 338)
+	BERN_rotate_smoot_hawley_tariffs = {
+		icon = erika_tape
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			OR = {
+				has_completed_focus = BERN_section_122_emergency_shock
+				has_completed_focus = BERN_sections_232_301_carousel
+			}
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+		}
+		cost = 35
+		days_re_enable = 60
+		ai_will_do = { base = 3 }
+		complete_effect = {
+			if = {
+				limit = { check_variable = { BERN_tariff_stage < 4 } }
+				add_to_variable = { var = BERN_tariff_stage value = 1 }
+			}
+			add_political_power = 40
+			subtract_from_variable = { var = BERN_usd_reserve_share value = 1.4 }
+			add_to_variable = { var = BERN_global_gold_flight value = 1.1 }
+			subtract_from_variable = { var = BERN_existential_boredom value = 8 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# Директивное подавление ставки ФРС IORB / ON RRP (перекладка убытков H.4.1 в инфляцию)
+	BERN_fomc_emergency_rate_override = {
+		icon = trillion_coin
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			has_completed_focus = BERN_fomc_for_cause_tribunal
+			NOT = { has_country_flag = BERN_iorb_suppressed_flag }
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			check_variable = { BERN_fomc_compliance > 59.9 }
+		}
+		cost = 45
+		fire_only_once = yes
+		ai_will_do = { base = 4 }
+		complete_effect = {
+			country_event = { id = bern_econ.9 }
+		}
+	}
+
+	# Процессуальная блокировка исков о возврате $100B+ пошлин IEEPA в суде CIT (Нью-Йорк)
+	BERN_cit_import_refund_tribunal = {
+		icon = purple_truth
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			OR = {
+				has_completed_focus = BERN_section_122_emergency_shock
+				has_completed_focus = BERN_resurrect_smoot_hawley_338
+			}
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+		}
+		cost = 35
+		days_re_enable = 120
+		ai_will_do = { base = 3 }
+		complete_effect = {
+			set_country_flag = BERN_cit_refund_event_fired
+			country_event = { id = bern_econ.10 }
+		}
+	}
 }
 
 ###############################################################
@@ -687,6 +960,53 @@ BERN_schelling_nuclear_category = {
 			subtract_from_variable = { BERN_existential_boredom = 15 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# Чистка юрисконсультов NMCC и штаба STRATCOM (нейтрализация барьера LOAC/UCMJ)
+	BERN_purge_nmcc_jags_decision = {
+		icon = erika_tape
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			has_completed_focus = BERN_schelling_inversion
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			check_variable = { BERN_nc3_loac_resistance > 5 }
+		}
+		cost = 45
+		days_re_enable = 60
+		ai_will_do = { base = 2 }
+		complete_effect = {
+			subtract_from_variable = { var = BERN_nc3_loac_resistance value = 15 }
+			add_to_variable = { var = BERN_anti_magic_toxin value = 10 }
+			add_to_variable = { var = BERN_willard_heart_resistance value = 8 }
+			subtract_from_variable = { var = BERN_existential_boredom value = 8 }
+			clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+			clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# Субъектный отказ цепочки NC3: Военный Чёрный Клинок (LOAC + Уиллард >= 100)
+	BERN_honor_loac_black_blade = {
+		icon = purple_truth
+		allowed = { always = yes }
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			BERN_is_military_black_blade_ready = yes
+		}
+		available = {
+			BERN_is_military_black_blade_ready = yes
+		}
+		cost = 0
+		fire_only_once = yes
+		ai_will_do = { base = 0 }
+		complete_effect = {
+			country_event = { id = bernkastel_events.101 }
 		}
 	}
 }

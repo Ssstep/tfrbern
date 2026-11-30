@@ -1,0 +1,399 @@
+add_namespace = bern_forpol
+
+# 1. Секция 1250A (22 U.S.C. § 1928f) и Запертая Комната НАТО
+country_event = {
+	id = bern_forpol.1
+	title = bern_forpol.1.t
+	desc = bern_forpol.1.d
+	picture = GFX_report_event_bern_nato_veto
+
+	is_triggered_only = yes
+
+	# Безупречно соблюдать § 1928f и парализовать Североатлантический совет вето изнутри
+	option = {
+		name = bern_forpol.1.a
+		add_political_power = 60
+		add_to_variable = { var = BERN_alliance_hollowing value = 20 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 12 }
+		add_to_variable = { var = BERN_logic_error_progress value = 8 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		every_other_country = {
+			limit = {
+				is_in_faction_with = ROOT
+			}
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = BERN_alliance_hollowed_opinion
+			}
+		}
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Заблокировать фонды европейского сдерживания и отправить в Брюссель ящики черного чая
+	option = {
+		name = bern_forpol.1.b
+		add_to_variable = { var = BERN_alliance_hollowing value = 25 }
+		add_to_variable = { var = BERN_impounded_appropriations_b value = 12 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 1.6 }
+		add_to_variable = { var = BERN_global_gold_flight value = 1.4 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 16 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 2. Текстуальный скальпель в Тихом океане: Япония Ст. V, Корея 1954, АНЗЮС Ст. IV
+country_event = {
+	id = bern_forpol.2
+	title = bern_forpol.2.t
+	desc = bern_forpol.2.d
+	picture = GFX_report_event_bern_pacific_treaties
+
+	is_triggered_only = yes
+
+	# Зачитать оговорку Сената 1954 года и "конституционные консультации" в Токио и Канберре
+	option = {
+		name = bern_forpol.2.a
+		add_to_variable = { var = BERN_alliance_hollowing value = 22 }
+		add_to_variable = { var = BERN_logic_error_progress value = 8 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 12 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		every_country = {
+			limit = {
+				OR = {
+					tag = JAP
+					tag = AST
+					tag = NZL
+					tag = CHI
+				}
+				exists = yes
+			}
+			add_ideas = BERN_pacific_paper_treaty_debuff
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = BERN_alliance_hollowed_opinion
+			}
+		}
+		if = {
+			limit = { country_exists = KOR }
+			KOR = {
+				add_ideas = BERN_korea_1954_reservation_debuff
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = BERN_alliance_hollowed_opinion
+				}
+			}
+		}
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Потребовать выкупа премиальных бондов через ESF-свопы взамен на патрули 7-го флота
+	option = {
+		name = bern_forpol.2.b
+		add_to_variable = { var = BERN_alliance_hollowing value = 14 }
+		add_to_variable = { var = BERN_esf_slush_fund_b value = 35 }
+		add_to_variable = { var = BERN_usd_reserve_share value = 1.2 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 8 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 3. Межамериканский пакт Рио (1947), Статья 20: прямое текстовое вето
+country_event = {
+	id = bern_forpol.3
+	title = bern_forpol.3.t
+	desc = bern_forpol.3.d
+	picture = GFX_report_event_bern_nato_veto
+
+	is_triggered_only = yes
+
+	# Провозгласить Статью 20 ("никакого применения силы без согласия США") Красной Истиной
+	option = {
+		name = bern_forpol.3.a
+		add_to_variable = { var = BERN_alliance_hollowing value = 15 }
+		add_to_variable = { var = BERN_red_truth_dossiers value = 2 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		every_country = {
+			limit = {
+				OR = {
+					tag = BRA
+					tag = ARG
+					tag = COL
+					tag = CHL
+					tag = MEX
+				}
+				exists = yes
+			}
+			add_ideas = BERN_rio_pact_veto_debuff
+		}
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Провести через ESF 6-месячный обходной кредит по "уникальным обстоятельствам" (Аргентина)
+	option = {
+		name = bern_forpol.3.b
+		subtract_from_variable = { var = BERN_esf_slush_fund_b value = 15 }
+		add_to_variable = { var = BERN_alliance_hollowing value = 8 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 4 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		if = {
+			limit = { country_exists = ARG }
+			ARG = {
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = BERN_esf_swap_gratitude_opinion
+				}
+			}
+		}
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 4. ВТО: «Апелляция в пустоту» (DS512 / DS544 / Статья XXI ГАТТ 1994)
+country_event = {
+	id = bern_forpol.4
+	title = bern_forpol.4.t
+	desc = bern_forpol.4.d
+	picture = GFX_report_event_bern_wto_void
+
+	is_triggered_only = yes
+
+	# Навечно подвесить все доклады третейских групп в мертвом Апелляционном органе ВТО
+	option = {
+		name = bern_forpol.4.a
+		add_to_variable = { var = BERN_wto_void_appeals value = 4 }
+		add_to_variable = { var = BERN_alliance_hollowing value = 10 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 1.6 }
+		add_to_variable = { var = BERN_global_gold_flight value = 1.3 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		every_country = {
+			limit = {
+				OR = {
+					tag = GER
+					tag = FRA
+					tag = ENG
+					tag = PRC
+					tag = JAP
+				}
+				exists = yes
+			}
+			add_ideas = BERN_wto_multilateral_paralysis_debuff
+		}
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Заморозить Женевскую повестку на семантических возражениях ради двусторонних уступок
+	option = {
+		name = bern_forpol.4.b
+		add_to_variable = { var = BERN_wto_void_appeals value = 2 }
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { income_var_temp = 55 }
+			add_income = yes
+		}
+		add_to_variable = { var = BERN_esf_slush_fund_b value = 15 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 5. СБ ООН Ст. 27 и Венская конвенция Ст. 62 (Clausula Rebus Sic Stantibus)
+country_event = {
+	id = bern_forpol.5
+	title = bern_forpol.5.t
+	desc = bern_forpol.5.d
+	picture = GFX_report_event_bern_wto_void
+
+	is_triggered_only = yes
+
+	# Наложить абсолютное вето на Главу VII и объявить многосторонние режимы "коренным изменением"
+	option = {
+		name = bern_forpol.5.a
+		add_named_threat = {
+			threat = 8
+			name = BERN_unsc_vienna_freeze_threat
+		}
+		add_to_variable = { var = BERN_alliance_hollowing value = 15 }
+		add_to_variable = { var = BERN_logic_error_progress value = 10 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 1.4 }
+		add_to_variable = { var = BERN_global_gold_flight value = 1.1 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 12 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Поручить Клер Бернардус утопить Совет Безопасности в бесконечном правовом споре
+	option = {
+		name = bern_forpol.5.b
+		add_political_power = 65
+		add_to_variable = { var = BERN_alliance_hollowing value = 8 }
+		add_to_variable = { var = BERN_purple_contradictions value = 3 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 6. Синтез Кана — Никсона: схлопывание 44 ступеней эскалации и Sole Authority (NSC-30)
+country_event = {
+	id = bern_forpol.6
+	title = bern_forpol.6.t
+	desc = bern_forpol.6.d
+	picture = GFX_report_event_bern_kahn_nc3
+
+	is_triggered_only = yes
+
+	# Свести лестницу Германа Кана и Теорию Безумца к единой кнопке без блефа
+	option = {
+		name = bern_forpol.6.a
+		add_named_threat = {
+			threat = 12
+			name = BERN_kahn_nixon_threshold_threat
+		}
+		set_variable = { var = BERN_schelling_brinkmanship_risk value = 92 }
+		set_variable = { var = BERN_schelling_bar_frame value = 92 }
+		add_to_variable = { var = BERN_nc3_loac_resistance value = 14 }
+		add_to_variable = { var = BERN_logic_error_progress value = 14 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 20 }
+		clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Заменить строптивых кураторов NMCC на ВРИО-марионеток и сжать окно Launch-Under-Attack
+	option = {
+		name = bern_forpol.6.b
+		add_named_threat = {
+			threat = 8
+			name = BERN_kahn_nixon_threshold_threat
+		}
+		set_variable = { var = BERN_schelling_brinkmanship_risk value = 85 }
+		set_variable = { var = BERN_schelling_bar_frame value = 85 }
+		subtract_from_variable = { var = BERN_nc3_loac_resistance value = 15 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = 15 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 8 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 14 }
+		clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 7. Барьер LOAC / UCMJ в цепочке NC3: Доктрина генералов Келера и Хайтена
+country_event = {
+	id = bern_forpol.7
+	title = bern_forpol.7.t
+	desc = bern_forpol.7.d
+	picture = GFX_report_event_bern_loac_refusal
+
+	is_triggered_only = yes
+
+	# Офицеры STRATCOM подтверждают правовую обязанность отказать явно незаконному приказу
+	option = {
+		name = bern_forpol.7.a
+		add_to_variable = { var = BERN_nc3_loac_resistance value = 20 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 15 }
+		subtract_from_variable = { var = BERN_anti_magic_toxin value = 12 }
+		add_to_variable = { var = BERN_existential_boredom value = 5 }
+		clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Провести чистку боевой смены Оффутта и заглушить уставной протест юрисконсультов
+	option = {
+		name = bern_forpol.7.b
+		add_stability = -0.05
+		subtract_from_variable = { var = BERN_nc3_loac_resistance value = 16 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = 14 }
+		add_to_variable = { var = BERN_acting_cabinet_slots value = 2 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 8 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_acting_cabinet_slots min = 0 max = 15 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 8. Запрос Йокосуки и Тайбэя по Статье V: пойдет ли 7-й флот в пролив без санкции Сената?
+country_event = {
+	id = bern_forpol.8
+	title = bern_forpol.8.t
+	desc = bern_forpol.8.d
+	picture = GFX_report_event_bern_seventh_fleet_mist
+
+	is_triggered_only = yes
+
+	# Озвучить "золотую двусмысленность" Котёра: присутствие в проливе без автоматической гарантии войны
+	option = {
+		name = bern_forpol.8.a
+		add_to_variable = { var = BERN_alliance_hollowing value = 16 }
+		add_to_variable = { var = BERN_schelling_brinkmanship_risk value = 10 }
+		add_to_variable = { var = BERN_logic_error_progress value = 8 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 12 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		clamp_variable = { var = BERN_schelling_brinkmanship_risk min = 5 max = 99.99996 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		every_country = {
+			limit = {
+				OR = {
+					tag = JAP
+					tag = CHI
+				}
+				exists = yes
+			}
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = BERN_alliance_hollowed_opinion
+			}
+		}
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Потребовать от Токио и Тайбэя взносов в своп-резервы ESF в обмен на боевое патрулирование 7-го флота
+	option = {
+		name = bern_forpol.8.b
+		add_to_variable = { var = BERN_esf_slush_fund_b value = 30 }
+		add_to_variable = { var = BERN_usd_reserve_share value = 1.5 }
+		add_to_variable = { var = BERN_alliance_hollowing value = 10 }
+		add_named_threat = {
+			threat = 3
+			name = BERN_kahn_nixon_threshold_threat
+		}
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}

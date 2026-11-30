@@ -853,3 +853,169 @@ defined_text = {
 		localization_key = BERN_BOP_STAGE_4_EFFECTS
 	}
 }
+
+# ==============================================================================
+# КОСМОЛЁТ 2.0: Шкалы 5-контурной матрицы (ФРС, Госдолг, COFER, Союзы, LOAC)
+# ==============================================================================
+defined_text = {
+	name = BERN_GetFomcBar
+	text = { trigger = { check_variable = { BERN_fomc_compliance < 5 } } localization_key = BERN_BAR_CYAN_0 }
+	text = { trigger = { check_variable = { BERN_fomc_compliance < 15 } } localization_key = BERN_BAR_CYAN_10 }
+	text = { trigger = { check_variable = { BERN_fomc_compliance < 25 } } localization_key = BERN_BAR_CYAN_20 }
+	text = { trigger = { check_variable = { BERN_fomc_compliance < 35 } } localization_key = BERN_BAR_CYAN_30 }
+	text = { trigger = { check_variable = { BERN_fomc_compliance < 45 } } localization_key = BERN_BAR_CYAN_40 }
+	text = { trigger = { check_variable = { BERN_fomc_compliance < 55 } } localization_key = BERN_BAR_CYAN_50 }
+	text = { trigger = { check_variable = { BERN_fomc_compliance < 65 } } localization_key = BERN_BAR_CYAN_60 }
+	text = { trigger = { check_variable = { BERN_fomc_compliance < 75 } } localization_key = BERN_BAR_CYAN_70 }
+	text = { trigger = { check_variable = { BERN_fomc_compliance < 85 } } localization_key = BERN_BAR_CYAN_80 }
+	text = { trigger = { check_variable = { BERN_fomc_compliance < 95 } } localization_key = BERN_BAR_CYAN_90 }
+	text = { localization_key = BERN_BAR_CYAN_100 }
+}
+
+defined_text = {
+	name = BERN_GetFedLossBar
+	text = { trigger = { check_variable = { BERN_fed_deferred_asset_b < 231 } } localization_key = BERN_BAR_RED_10 }
+	text = { trigger = { check_variable = { BERN_fed_deferred_asset_b < 250 } } localization_key = BERN_BAR_RED_20 }
+	text = { trigger = { check_variable = { BERN_fed_deferred_asset_b < 275 } } localization_key = BERN_BAR_RED_30 }
+	text = { trigger = { check_variable = { BERN_fed_deferred_asset_b < 300 } } localization_key = BERN_BAR_RED_40 }
+	text = { trigger = { check_variable = { BERN_fed_deferred_asset_b < 325 } } localization_key = BERN_BAR_RED_50 }
+	text = { trigger = { check_variable = { BERN_fed_deferred_asset_b < 350 } } localization_key = BERN_BAR_RED_60 }
+	text = { trigger = { check_variable = { BERN_fed_deferred_asset_b < 375 } } localization_key = BERN_BAR_RED_70 }
+	text = { trigger = { check_variable = { BERN_fed_deferred_asset_b < 400 } } localization_key = BERN_BAR_RED_80 }
+	text = { trigger = { check_variable = { BERN_fed_deferred_asset_b < 430 } } localization_key = BERN_BAR_RED_90 }
+	text = { localization_key = BERN_BAR_RED_100 }
+}
+
+defined_text = {
+	name = BERN_GetDebtCeilingBar
+	text = { trigger = { check_variable = { BERN_debt_ceiling_headroom < 1 } } localization_key = BERN_BAR_RED_0 }
+	text = { trigger = { check_variable = { BERN_debt_ceiling_headroom < 3 } } localization_key = BERN_BAR_PURP_10 }
+	text = { trigger = { check_variable = { BERN_debt_ceiling_headroom < 6 } } localization_key = BERN_BAR_PURP_20 }
+	text = { trigger = { check_variable = { BERN_debt_ceiling_headroom < 9 } } localization_key = BERN_BAR_PURP_30 }
+	text = { trigger = { check_variable = { BERN_debt_ceiling_headroom < 12 } } localization_key = BERN_BAR_PURP_40 }
+	text = { trigger = { check_variable = { BERN_debt_ceiling_headroom < 15 } } localization_key = BERN_BAR_PURP_50 }
+	text = { trigger = { check_variable = { BERN_debt_ceiling_headroom < 18 } } localization_key = BERN_BAR_PURP_60 }
+	text = { trigger = { check_variable = { BERN_debt_ceiling_headroom < 21 } } localization_key = BERN_BAR_PURP_70 }
+	text = { trigger = { check_variable = { BERN_debt_ceiling_headroom < 25 } } localization_key = BERN_BAR_PURP_80 }
+	text = { trigger = { check_variable = { BERN_debt_ceiling_headroom < 30 } } localization_key = BERN_BAR_PURP_90 }
+	text = { localization_key = BERN_BAR_PURP_100 }
+}
+
+defined_text = {
+	name = BERN_GetUsdShareBar
+	text = { trigger = { check_variable = { BERN_usd_reserve_share < 25 } } localization_key = BERN_BAR_CYAN_10 }
+	text = { trigger = { check_variable = { BERN_usd_reserve_share < 32 } } localization_key = BERN_BAR_CYAN_20 }
+	text = { trigger = { check_variable = { BERN_usd_reserve_share < 35 } } localization_key = BERN_BAR_CYAN_30 }
+	text = { trigger = { check_variable = { BERN_usd_reserve_share < 40 } } localization_key = BERN_BAR_CYAN_40 }
+	text = { trigger = { check_variable = { BERN_usd_reserve_share < 44 } } localization_key = BERN_BAR_CYAN_50 }
+	text = { trigger = { check_variable = { BERN_usd_reserve_share < 48 } } localization_key = BERN_BAR_CYAN_60 }
+	text = { trigger = { check_variable = { BERN_usd_reserve_share < 52 } } localization_key = BERN_BAR_CYAN_70 }
+	text = { trigger = { check_variable = { BERN_usd_reserve_share < 55 } } localization_key = BERN_BAR_CYAN_80 }
+	text = { trigger = { check_variable = { BERN_usd_reserve_share < 58 } } localization_key = BERN_BAR_CYAN_90 }
+	text = { localization_key = BERN_BAR_CYAN_100 }
+}
+
+defined_text = {
+	name = BERN_GetGoldFlightBar
+	text = { trigger = { check_variable = { BERN_global_gold_flight < 22 } } localization_key = BERN_BAR_YEL_10 }
+	text = { trigger = { check_variable = { BERN_global_gold_flight < 26 } } localization_key = BERN_BAR_YEL_20 }
+	text = { trigger = { check_variable = { BERN_global_gold_flight < 29 } } localization_key = BERN_BAR_YEL_30 }
+	text = { trigger = { check_variable = { BERN_global_gold_flight < 32 } } localization_key = BERN_BAR_YEL_40 }
+	text = { trigger = { check_variable = { BERN_global_gold_flight < 35 } } localization_key = BERN_BAR_YEL_50 }
+	text = { trigger = { check_variable = { BERN_global_gold_flight < 38 } } localization_key = BERN_BAR_YEL_60 }
+	text = { trigger = { check_variable = { BERN_global_gold_flight < 41 } } localization_key = BERN_BAR_YEL_70 }
+	text = { trigger = { check_variable = { BERN_global_gold_flight < 44 } } localization_key = BERN_BAR_YEL_80 }
+	text = { trigger = { check_variable = { BERN_global_gold_flight < 47 } } localization_key = BERN_BAR_YEL_90 }
+	text = { localization_key = BERN_BAR_YEL_100 }
+}
+
+defined_text = {
+	name = BERN_GetHollowingBar
+	text = { trigger = { check_variable = { BERN_alliance_hollowing < 5 } } localization_key = BERN_BAR_PURP_0 }
+	text = { trigger = { check_variable = { BERN_alliance_hollowing < 15 } } localization_key = BERN_BAR_PURP_10 }
+	text = { trigger = { check_variable = { BERN_alliance_hollowing < 25 } } localization_key = BERN_BAR_PURP_20 }
+	text = { trigger = { check_variable = { BERN_alliance_hollowing < 35 } } localization_key = BERN_BAR_PURP_30 }
+	text = { trigger = { check_variable = { BERN_alliance_hollowing < 45 } } localization_key = BERN_BAR_PURP_40 }
+	text = { trigger = { check_variable = { BERN_alliance_hollowing < 55 } } localization_key = BERN_BAR_PURP_50 }
+	text = { trigger = { check_variable = { BERN_alliance_hollowing < 65 } } localization_key = BERN_BAR_PURP_60 }
+	text = { trigger = { check_variable = { BERN_alliance_hollowing < 75 } } localization_key = BERN_BAR_PURP_70 }
+	text = { trigger = { check_variable = { BERN_alliance_hollowing < 85 } } localization_key = BERN_BAR_PURP_80 }
+	text = { trigger = { check_variable = { BERN_alliance_hollowing < 95 } } localization_key = BERN_BAR_PURP_90 }
+	text = { localization_key = BERN_BAR_PURP_100 }
+}
+
+defined_text = {
+	name = BERN_GetNc3LoacBar
+	text = { trigger = { check_variable = { BERN_nc3_loac_resistance < 5 } } localization_key = BERN_BAR_RED_0 }
+	text = { trigger = { check_variable = { BERN_nc3_loac_resistance < 15 } } localization_key = BERN_BAR_RED_10 }
+	text = { trigger = { check_variable = { BERN_nc3_loac_resistance < 25 } } localization_key = BERN_BAR_RED_20 }
+	text = { trigger = { check_variable = { BERN_nc3_loac_resistance < 35 } } localization_key = BERN_BAR_RED_30 }
+	text = { trigger = { check_variable = { BERN_nc3_loac_resistance < 45 } } localization_key = BERN_BAR_RED_40 }
+	text = { trigger = { check_variable = { BERN_nc3_loac_resistance < 55 } } localization_key = BERN_BAR_RED_50 }
+	text = { trigger = { check_variable = { BERN_nc3_loac_resistance < 65 } } localization_key = BERN_BAR_RED_60 }
+	text = { trigger = { check_variable = { BERN_nc3_loac_resistance < 75 } } localization_key = BERN_BAR_RED_70 }
+	text = { trigger = { check_variable = { BERN_nc3_loac_resistance < 85 } } localization_key = BERN_BAR_RED_80 }
+	text = { trigger = { check_variable = { BERN_nc3_loac_resistance < 95 } } localization_key = BERN_BAR_RED_90 }
+	text = { localization_key = BERN_BAR_RED_100 }
+}
+
+defined_text = {
+	name = BERN_GetFedCoinStatusText
+	text = {
+		trigger = { check_variable = { BERN_fomc_compliance > 59.9 } }
+		localization_key = BERN_STATUS_FED_COIN_OK
+	}
+	text = {
+		localization_key = BERN_STATUS_FED_COIN_NO
+	}
+}
+
+defined_text = {
+	name = BERN_GetTariffStageText
+	text = { trigger = { check_variable = { BERN_tariff_stage = 4 } } localization_key = BERN_TARIFF_STAGE_4 }
+	text = { trigger = { check_variable = { BERN_tariff_stage = 3 } } localization_key = BERN_TARIFF_STAGE_3 }
+	text = { trigger = { check_variable = { BERN_tariff_stage = 2 } } localization_key = BERN_TARIFF_STAGE_2 }
+	text = { trigger = { check_variable = { BERN_tariff_stage = 1 } } localization_key = BERN_TARIFF_STAGE_1 }
+	text = { localization_key = BERN_TARIFF_STAGE_0 }
+}
+
+defined_text = {
+	name = BERN_GetAlliancesStatusText
+	text = {
+		trigger = { check_variable = { BERN_alliance_hollowing > 69 } }
+		localization_key = BERN_ALLIANCES_HOLLOWED_FULL
+	}
+	text = {
+		trigger = { check_variable = { BERN_alliance_hollowing > 29 } }
+		localization_key = BERN_ALLIANCES_HOLLOWED_PARTIAL
+	}
+	text = {
+		localization_key = BERN_ALLIANCES_HOLLOWED_BASE
+	}
+}
+
+defined_text = {
+	name = BERN_GetEndingsReadinessText
+	text = {
+		trigger = { BERN_is_military_black_blade_ready = yes }
+		localization_key = BERN_ENDING_READY_BLACK_BLADE
+	}
+	text = {
+		trigger = { BERN_is_gold_sunset_triggered = yes }
+		localization_key = BERN_ENDING_READY_GOLD_SUNSET
+	}
+	text = {
+		trigger = { BERN_is_logic_error_ending_ready = yes }
+		localization_key = BERN_ENDING_READY_LOGIC_ERROR
+	}
+	text = {
+		trigger = {
+			check_variable = { BERN_schelling_brinkmanship_risk > 89 }
+			check_variable = { BERN_nc3_loac_resistance < 55 }
+		}
+		localization_key = BERN_ENDING_READY_DOOMSDAY
+	}
+	text = {
+		localization_key = BERN_ENDING_READY_NONE
+	}
+}

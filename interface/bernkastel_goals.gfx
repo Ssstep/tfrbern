@@ -42,7 +42,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_knox_verdicts"
-		texturefile = "gfx/interface/goals/focus_bern_knox_verdicts.png"
+		texturefile = "gfx/interface/goals/focus_bern_knox_verdicts.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_logic_error"
@@ -54,7 +55,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_navy_v_egan"
-		texturefile = "gfx/interface/goals/focus_bern_navy_v_egan.png"
+		texturefile = "gfx/interface/goals/focus_bern_navy_v_egan.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_nea_136"
@@ -62,7 +64,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_no_planned_harmony"
-		texturefile = "gfx/interface/goals/focus_bern_no_planned_harmony.png"
+		texturefile = "gfx/interface/goals/focus_bern_no_planned_harmony.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_one_in_two_million"
@@ -70,7 +73,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_peads_blackbox"
-		texturefile = "gfx/interface/goals/focus_bern_peads_blackbox.png"
+		texturefile = "gfx/interface/goals/focus_bern_peads_blackbox.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_pocket_rescission"
@@ -78,7 +82,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_purple_truth"
-		texturefile = "gfx/interface/goals/focus_bern_purple_truth.png"
+		texturefile = "gfx/interface/goals/focus_bern_purple_truth.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_purse_shatter"
@@ -94,7 +99,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_sealed_room"
-		texturefile = "gfx/interface/goals/focus_bern_sealed_room.png"
+		texturefile = "gfx/interface/goals/focus_bern_sealed_room.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_senate_bypass"
@@ -114,7 +120,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_willard_audit"
-		texturefile = "gfx/interface/goals/focus_bern_willard_audit.png"
+		texturefile = "gfx/interface/goals/focus_bern_willard_audit.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_willard_rebellion"
@@ -164,7 +171,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_knox_verdicts_shine"
-		texturefile = "gfx/interface/goals/focus_bern_knox_verdicts.png"
+		texturefile = "gfx/interface/goals/focus_bern_knox_verdicts.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_logic_error_shine"
@@ -176,7 +184,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_navy_v_egan_shine"
-		texturefile = "gfx/interface/goals/focus_bern_navy_v_egan.png"
+		texturefile = "gfx/interface/goals/focus_bern_navy_v_egan.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_nea_136_shine"
@@ -184,7 +193,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_no_planned_harmony_shine"
-		texturefile = "gfx/interface/goals/focus_bern_no_planned_harmony.png"
+		texturefile = "gfx/interface/goals/focus_bern_no_planned_harmony.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_one_in_two_million_shine"
@@ -192,7 +202,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_peads_blackbox_shine"
-		texturefile = "gfx/interface/goals/focus_bern_peads_blackbox.png"
+		texturefile = "gfx/interface/goals/focus_bern_peads_blackbox.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_pocket_rescission_shine"
@@ -200,7 +211,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_purple_truth_shine"
-		texturefile = "gfx/interface/goals/focus_bern_purple_truth.png"
+		texturefile = "gfx/interface/goals/focus_bern_purple_truth.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_purse_shatter_shine"
@@ -216,7 +228,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_sealed_room_shine"
-		texturefile = "gfx/interface/goals/focus_bern_sealed_room.png"
+		texturefile = "gfx/interface/goals/focus_bern_sealed_room.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_senate_bypass_shine"
@@ -236,10 +249,85 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_willard_audit_shine"
-		texturefile = "gfx/interface/goals/focus_bern_willard_audit.png"
+		texturefile = "gfx/interface/goals/focus_bern_willard_audit.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_willard_rebellion_shine"
 		texturefile = "gfx/interface/goals/focus_bern_willard_rebellion.png"
 	}
+
+	# =========================================================================
+	# Expanded Refactor Focus Sprites & Shines (v2.0 Matrix - 35 New Icons)
+	# =========================================================================
+	spriteType = { name = "GFX_focus_bern_casa_injunction" texturefile = "gfx/interface/goals/focus_bern_casa_injunction.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_casa_injunction_shine" texturefile = "gfx/interface/goals/focus_bern_casa_injunction.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_slaughter_gavel" texturefile = "gfx/interface/goals/focus_bern_slaughter_gavel.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_slaughter_gavel_shine" texturefile = "gfx/interface/goals/focus_bern_slaughter_gavel.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_cook_fed_seal" texturefile = "gfx/interface/goals/focus_bern_cook_fed_seal.png" }
+	spriteType = { name = "GFX_focus_bern_cook_fed_seal_shine" texturefile = "gfx/interface/goals/focus_bern_cook_fed_seal.png" }
+	spriteType = { name = "GFX_focus_bern_fomc_tribunal" texturefile = "gfx/interface/goals/focus_bern_fomc_tribunal.png" }
+	spriteType = { name = "GFX_focus_bern_fomc_tribunal_shine" texturefile = "gfx/interface/goals/focus_bern_fomc_tribunal.png" }
+	spriteType = { name = "GFX_focus_bern_dpa_priority" texturefile = "gfx/interface/goals/focus_bern_dpa_priority.png" }
+	spriteType = { name = "GFX_focus_bern_dpa_priority_shine" texturefile = "gfx/interface/goals/focus_bern_dpa_priority.png" }
+	spriteType = { name = "GFX_focus_bern_exile_erika" texturefile = "gfx/interface/goals/focus_bern_exile_erika.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_exile_erika_shine" texturefile = "gfx/interface/goals/focus_bern_exile_erika.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_esf_vault" texturefile = "gfx/interface/goals/focus_bern_esf_vault.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_esf_vault_shine" texturefile = "gfx/interface/goals/focus_bern_esf_vault.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_aids_vaccine_bar" texturefile = "gfx/interface/goals/focus_bern_aids_vaccine_bar.png" }
+	spriteType = { name = "GFX_focus_bern_aids_vaccine_bar_shine" texturefile = "gfx/interface/goals/focus_bern_aids_vaccine_bar.png" }
+	spriteType = { name = "GFX_focus_bern_premium_bond" texturefile = "gfx/interface/goals/focus_bern_premium_bond.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_premium_bond_shine" texturefile = "gfx/interface/goals/focus_bern_premium_bond.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_fed_h41_loss" texturefile = "gfx/interface/goals/focus_bern_fed_h41_loss.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_fed_h41_loss_shine" texturefile = "gfx/interface/goals/focus_bern_fed_h41_loss.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_14th_amendment" texturefile = "gfx/interface/goals/focus_bern_14th_amendment.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_14th_amendment_shine" texturefile = "gfx/interface/goals/focus_bern_14th_amendment.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_eur_cds_short" texturefile = "gfx/interface/goals/focus_bern_eur_cds_short.png" }
+	spriteType = { name = "GFX_focus_bern_eur_cds_short_shine" texturefile = "gfx/interface/goals/focus_bern_eur_cds_short.png" }
+	spriteType = { name = "GFX_focus_bern_isda_repo_break" texturefile = "gfx/interface/goals/focus_bern_isda_repo_break.png" }
+	spriteType = { name = "GFX_focus_bern_isda_repo_break_shine" texturefile = "gfx/interface/goals/focus_bern_isda_repo_break.png" }
+	spriteType = { name = "GFX_focus_bern_ieepa_collapse" texturefile = "gfx/interface/goals/focus_bern_ieepa_collapse.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_ieepa_collapse_shine" texturefile = "gfx/interface/goals/focus_bern_ieepa_collapse.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_sec_122" texturefile = "gfx/interface/goals/focus_bern_sec_122.png" }
+	spriteType = { name = "GFX_focus_bern_sec_122_shine" texturefile = "gfx/interface/goals/focus_bern_sec_122.png" }
+	spriteType = { name = "GFX_focus_bern_sec_232_301" texturefile = "gfx/interface/goals/focus_bern_sec_232_301.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_sec_232_301_shine" texturefile = "gfx/interface/goals/focus_bern_sec_232_301.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_section_338_anchor" texturefile = "gfx/interface/goals/focus_bern_section_338_anchor.png" }
+	spriteType = { name = "GFX_focus_bern_section_338_anchor_shine" texturefile = "gfx/interface/goals/focus_bern_section_338_anchor.png" }
+	spriteType = { name = "GFX_focus_bern_ofac_sanctions" texturefile = "gfx/interface/goals/focus_bern_ofac_sanctions.png" }
+	spriteType = { name = "GFX_focus_bern_ofac_sanctions_shine" texturefile = "gfx/interface/goals/focus_bern_ofac_sanctions.png" }
+	spriteType = { name = "GFX_focus_bern_gold_flight_bullion" texturefile = "gfx/interface/goals/focus_bern_gold_flight_bullion.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_gold_flight_bullion_shine" texturefile = "gfx/interface/goals/focus_bern_gold_flight_bullion.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_gold_autarky" texturefile = "gfx/interface/goals/focus_bern_gold_autarky.png" }
+	spriteType = { name = "GFX_focus_bern_gold_autarky_shine" texturefile = "gfx/interface/goals/focus_bern_gold_autarky.png" }
+	spriteType = { name = "GFX_focus_bern_nato_veto" texturefile = "gfx/interface/goals/focus_bern_nato_veto.png" }
+	spriteType = { name = "GFX_focus_bern_nato_veto_shine" texturefile = "gfx/interface/goals/focus_bern_nato_veto.png" }
+	spriteType = { name = "GFX_focus_bern_pacific_umbrella" texturefile = "gfx/interface/goals/focus_bern_pacific_umbrella.png" }
+	spriteType = { name = "GFX_focus_bern_pacific_umbrella_shine" texturefile = "gfx/interface/goals/focus_bern_pacific_umbrella.png" }
+	spriteType = { name = "GFX_focus_bern_korea_1954" texturefile = "gfx/interface/goals/focus_bern_korea_1954.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_korea_1954_shine" texturefile = "gfx/interface/goals/focus_bern_korea_1954.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_rio_veto" texturefile = "gfx/interface/goals/focus_bern_rio_veto.png" }
+	spriteType = { name = "GFX_focus_bern_rio_veto_shine" texturefile = "gfx/interface/goals/focus_bern_rio_veto.png" }
+	spriteType = { name = "GFX_focus_bern_wto_void" texturefile = "gfx/interface/goals/focus_bern_wto_void.png" }
+	spriteType = { name = "GFX_focus_bern_wto_void_shine" texturefile = "gfx/interface/goals/focus_bern_wto_void.png" }
+	spriteType = { name = "GFX_focus_bern_unsc_vienna" texturefile = "gfx/interface/goals/focus_bern_unsc_vienna.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_unsc_vienna_shine" texturefile = "gfx/interface/goals/focus_bern_unsc_vienna.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_kahn_ladder" texturefile = "gfx/interface/goals/focus_bern_kahn_ladder.png" }
+	spriteType = { name = "GFX_focus_bern_kahn_ladder_shine" texturefile = "gfx/interface/goals/focus_bern_kahn_ladder.png" }
+	spriteType = { name = "GFX_focus_bern_nixon_doomsday" texturefile = "gfx/interface/goals/focus_bern_nixon_doomsday.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_nixon_doomsday_shine" texturefile = "gfx/interface/goals/focus_bern_nixon_doomsday.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_nmcc_biscuit" texturefile = "gfx/interface/goals/focus_bern_nmcc_biscuit.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_nmcc_biscuit_shine" texturefile = "gfx/interface/goals/focus_bern_nmcc_biscuit.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_aehf_satellite" texturefile = "gfx/interface/goals/focus_bern_aehf_satellite.png" }
+	spriteType = { name = "GFX_focus_bern_aehf_satellite_shine" texturefile = "gfx/interface/goals/focus_bern_aehf_satellite.png" }
+	spriteType = { name = "GFX_focus_bern_loac_scale" texturefile = "gfx/interface/goals/focus_bern_loac_scale.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_loac_scale_shine" texturefile = "gfx/interface/goals/focus_bern_loac_scale.dds" legacy_lazy_load = no }
+	spriteType = { name = "GFX_focus_bern_willard_offutt" texturefile = "gfx/interface/goals/focus_bern_willard_offutt.png" }
+	spriteType = { name = "GFX_focus_bern_willard_offutt_shine" texturefile = "gfx/interface/goals/focus_bern_willard_offutt.png" }
+	spriteType = { name = "GFX_focus_bern_apex_catbox" texturefile = "gfx/interface/goals/focus_bern_apex_catbox.png" }
+	spriteType = { name = "GFX_focus_bern_apex_catbox_shine" texturefile = "gfx/interface/goals/focus_bern_apex_catbox.png" }
+	spriteType = { name = "GFX_focus_bern_golden_sunset" texturefile = "gfx/interface/goals/focus_bern_golden_sunset.png" }
+	spriteType = { name = "GFX_focus_bern_golden_sunset_shine" texturefile = "gfx/interface/goals/focus_bern_golden_sunset.png" }
+	spriteType = { name = "GFX_focus_bern_doomsday_2578916" texturefile = "gfx/interface/goals/focus_bern_doomsday_2578916.png" }
+	spriteType = { name = "GFX_focus_bern_doomsday_2578916_shine" texturefile = "gfx/interface/goals/focus_bern_doomsday_2578916.png" }
 }

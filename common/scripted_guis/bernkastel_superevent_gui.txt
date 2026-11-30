@@ -7,6 +7,16 @@ scripted_gui = {
 			OR = {
 				has_country_flag = BERN_se_inauguration_active
 				has_country_flag = BERN_se_logic_error_active
+				has_country_flag = BERN_se_doomsday_2578916_active
+			}
+		}
+
+		triggers = {
+			superevent_image_visible = {
+				NOT = { has_country_flag = BERN_se_doomsday_2578916_active }
+			}
+			superevent_doomsday_image_visible = {
+				has_country_flag = BERN_se_doomsday_2578916_active
 			}
 		}
 
@@ -14,6 +24,7 @@ scripted_gui = {
 			superevent_close_btn_click = {
 				clr_country_flag = BERN_se_inauguration_active
 				clr_country_flag = BERN_se_logic_error_active
+				clr_country_flag = BERN_se_doomsday_2578916_active
 			}
 		}
 	}

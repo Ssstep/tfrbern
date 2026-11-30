@@ -207,4 +207,46 @@ spriteTypes = {
 		name = "GFX_bern_boredom_stage_4_small"
 		texturefile = "gfx/interface/decisions/bern_boredom_stage_4_small.png"
 	}
+
+	# 3-Tab Cosmolot 2.0 HUD Buttons & Contour Panels
+	spriteType = {
+		name = "GFX_bern_gui_tab_1_btn"
+		texturefile = "gfx/interface/decisions/bern_gui_tab_1_btn.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_gui_tab_1_glow"
+		texturefile = "gfx/interface/decisions/bern_gui_tab_1_glow.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_gui_tab_2_btn"
+		texturefile = "gfx/interface/decisions/bern_gui_tab_2_btn.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_gui_tab_2_glow"
+		texturefile = "gfx/interface/decisions/bern_gui_tab_2_glow.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_gui_tab_3_btn"
+		texturefile = "gfx/interface/decisions/bern_gui_tab_3_btn.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_gui_tab_3_glow"
+		texturefile = "gfx/interface/decisions/bern_gui_tab_3_glow.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_gui_contours_econ_bg"
+		texturefile = "gfx/interface/decisions/bern_gui_contours_econ_bg.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_gui_contours_nc3_bg"
+		texturefile = "gfx/interface/decisions/bern_gui_contours_nc3_bg.png"
+		legacy_lazy_load = no
+	}
 }

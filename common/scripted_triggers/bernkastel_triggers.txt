@@ -53,3 +53,53 @@ BERN_is_october_window = {
 		}
 	}
 }
+
+# Контроль над Советом управляющих ФРС (порог акцепта монеты в $1 трлн после Trump v. Cook)
+BERN_has_fomc_coin_majority = {
+	custom_trigger_tooltip = {
+		tooltip = BERN_fomc_majority_tt
+		check_variable = { BERN_fomc_compliance > 59.9 }
+	}
+}
+
+# Крах гегемонии доллара (COFER USD < 35%)
+BERN_is_dollar_hegemony_collapsed = {
+	check_variable = { BERN_usd_reserve_share < 35 }
+}
+
+# Условие концовки «Золотой Закат» (Доллар < 35% ИЛИ Золото в резервах ЦБ >= 45%)
+BERN_is_gold_sunset_triggered = {
+	custom_trigger_tooltip = {
+		tooltip = BERN_gold_sunset_trigger_tt
+		OR = {
+			check_variable = { BERN_usd_reserve_share < 35 }
+			check_variable = { BERN_global_gold_flight > 44.9 }
+		}
+	}
+}
+
+# Порог «Военного Чёрного Клинка» (Сопротивление LOAC/NC3 + Сердце Уилларда >= 100)
+BERN_is_military_black_blade_ready = {
+	custom_trigger_tooltip = {
+		tooltip = BERN_black_blade_trigger_tt
+		check_variable = { BERN_loac_plus_willard > 99.9 }
+	}
+}
+
+# Подавленная доктрина LOAC в STRATCOM/NMCC (допуск к запуску «Исхода 2 578 916»)
+BERN_can_bypass_loac_doctrine = {
+	custom_trigger_tooltip = {
+		tooltip = BERN_loac_suppressed_tt
+		check_variable = { BERN_nc3_loac_resistance < 50 }
+	}
+}
+
+# Условие Триумфа Ведьмы («Логическая Ошибка»)
+BERN_is_logic_error_ending_ready = {
+	custom_trigger_tooltip = {
+		tooltip = BERN_logic_error_ending_tt
+		check_variable = { BERN_logic_error_progress > 94.9 }
+		check_variable = { BERN_existential_boredom < 75 }
+		check_variable = { BERN_nc3_loac_resistance < 50 }
+	}
+}

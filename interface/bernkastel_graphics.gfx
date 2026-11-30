@@ -205,4 +205,72 @@ spriteTypes = {
 		name = "GFX_report_event_logic_error"
 		texturefile = "gfx/event_pictures/report_event_logic_error.png"
 	}
+	spriteType = {
+		name = "GFX_report_event_bern_slaughter_scotus"
+		texturefile = "gfx/event_pictures/report_event_bern_slaughter_scotus.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_cook_fed_hearing"
+		texturefile = "gfx/event_pictures/report_event_bern_cook_fed_hearing.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_premium_bonds"
+		texturefile = "gfx/event_pictures/report_event_bern_premium_bonds.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_repo_default"
+		texturefile = "gfx/event_pictures/report_event_bern_repo_default.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_section_338"
+		texturefile = "gfx/event_pictures/report_event_bern_section_338.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_wto_void"
+		texturefile = "gfx/event_pictures/report_event_bern_wto_void.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_nato_veto"
+		texturefile = "gfx/event_pictures/report_event_bern_nato_veto.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_pacific_treaties"
+		texturefile = "gfx/event_pictures/report_event_bern_pacific_treaties.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_kahn_nc3"
+		texturefile = "gfx/event_pictures/report_event_bern_kahn_nc3.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_loac_refusal"
+		texturefile = "gfx/event_pictures/report_event_bern_loac_refusal.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_gold_flight"
+		texturefile = "gfx/event_pictures/report_event_bern_gold_flight.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_pocket_midnight"
+		texturefile = "gfx/event_pictures/report_event_bern_pocket_midnight.png"
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_cit_customs_refund"
+		texturefile = "gfx/event_pictures/report_event_bern_cit_customs_refund.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_iorb_fed_ledger"
+		texturefile = "gfx/event_pictures/report_event_bern_iorb_fed_ledger.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_seventh_fleet_mist"
+		texturefile = "gfx/event_pictures/report_event_bern_seventh_fleet_mist.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_olc_pentagon_rift"
+		texturefile = "gfx/event_pictures/report_event_bern_olc_pentagon_rift.dds"
+		legacy_lazy_load = no
+	}
 }

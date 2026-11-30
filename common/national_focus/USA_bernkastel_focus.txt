@@ -8,33 +8,33 @@ focus_tree = {
 		}
 	}
 	default = no
-	continuous_focus_position = { x = 50 y = 1300 }
+	continuous_focus_position = { x = 50 y = 1250 }
 
 	# =========================================================================
-	# НАЧАЛО: ИНАУГУРАЦИЯ ГЕЙММАСТЕРА (ОСКОЛОК 1 ИЗ 2 578 917)
+	# КОРЕНЬ ДРЕВА: ПРОКЛАМАЦИЯ ИГРОВОЙ ДОСКИ («КОСМОЛЁТ 2.0»)
 	# =========================================================================
 	focus = {
 		id = BERN_proclaim_the_gameboard
 		icon = GFX_focus_bern_gameboard
-		x = 15
+		x = 28
 		y = 0
 		cost = 5
 		ai_will_do = { factor = 100 }
 		completion_reward = {
 			add_political_power = 100
-			add_ideas = BERN_dev_hermetic_gameboard_society
+			if = {
+				limit = { NOT = { has_idea = BERN_dev_hermetic_gameboard_society } }
+				add_ideas = BERN_dev_hermetic_gameboard_society
+			}
 			BERN_initialize_catbox_matrix = yes
-			add_to_variable = { BERN_logic_error_progress = 5 }
+			add_to_variable = { BERN_logic_error_progress = 6 }
 			subtract_from_variable = { BERN_existential_boredom = 10 }
 			add_to_variable = { BERN_pp_gain = 0.05 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
 			if = {
 				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.05
-				}
+				add_power_balance_value = { id = BERN_boredom_bop value = 0.05 }
 			}
 			BERN_recalculate_catbox_modifiers = yes
 			custom_effect_tooltip = BERN_gameboard_inaugurated_tt
@@ -42,208 +42,53 @@ focus_tree = {
 	}
 
 	# =========================================================================
-	# ВЕТКА I: ЗАКРЫТАЯ КОМНАТА И ЧРЕЗВЫЧАЙНЫЙ РЕЖИМ (PEADs, NEA, 47 U.S.C. 606)
+	# БЛОК I: ИСПОЛНИТЕЛЬНАЯ ШКАТУЛКА И РАЗГРОМ РЕГУЛЯТОРОВ (CASA / SLAUGHTER / COOK)
 	# =========================================================================
 	focus = {
-		id = BERN_seal_the_doors
-		icon = GFX_focus_bern_sealed_room
+		id = BERN_trump_v_casa_injunction_ban
+		icon = GFX_focus_bern_casa_injunction
 		prerequisite = { focus = BERN_proclaim_the_gameboard }
-		x = 5
+		relative_position_id = BERN_proclaim_the_gameboard
+		x = -24
 		y = 1
-		cost = 6
-		ai_will_do = { factor = 50 }
+		cost = 5
+		ai_will_do = { factor = 30 }
 		completion_reward = {
-			add_ideas = USA_catbox_republic
-			add_ideas = BERN_law_sealed_catbox_trade
-			add_to_variable = { BERN_duct_tape_seal_integrity = 15 }
-			add_to_variable = { BERN_logic_error_progress = 5 }
-			subtract_from_variable = { BERN_existential_boredom = 5 }
-			add_to_variable = { BERN_subversion_cost = -0.10 }
-			add_to_variable = { BERN_encryption_factor = 0.05 }
-			clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
-			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.06
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_erika_duct_tape_tt
+			country_event = { id = bern_dom.1 }
 		}
 	}
 
-	focus = {
-		id = BERN_communications_act_706
-		icon = GFX_focus_bern_comm_killswitch
-		prerequisite = { focus = BERN_seal_the_doors }
-		x = 4
-		y = 2
-		cost = 7
-		ai_will_do = { factor = 40 }
-		completion_reward = {
-			# Активация 47 U.S.C. § 606 (Internet Kill Switch и опечатывание станций связи)
-			add_ideas = BERN_law_erika_606_censorship
-			add_to_variable = { BERN_duct_tape_seal_integrity = 25 }
-			subtract_from_variable = { BERN_anti_magic_toxin = 10 }
-			add_to_variable = { BERN_willard_heart_resistance = 5 }
-			add_to_variable = { BERN_subversion_cost = -0.15 }
-			add_to_variable = { BERN_resistance_target = -0.05 }
-			clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.06
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_comm_act_706_tt
-		}
-	}
-
-	focus = {
-		id = BERN_national_emergencies_act
-		icon = GFX_focus_bern_nea_136
-		prerequisite = { focus = BERN_seal_the_doors }
-		x = 6
-		y = 2
-		cost = 7
-		ai_will_do = { factor = 40 }
-		completion_reward = {
-			# 50 U.S.C. § 1621 + ловушка вето по INS v. Chadha (§ 1622(a)) — активация 136 статутов
-			add_command_power = 40
-			add_to_variable = { BERN_logic_error_progress = 8 }
-			add_to_variable = { BERN_anti_magic_toxin = 8 }
-			subtract_from_variable = { BERN_existential_boredom = 8 }
-			add_to_variable = { BERN_pp_gain = 0.08 }
-			add_to_variable = { BERN_war_support_factor = 0.05 }
-			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.05
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.5 days = 2 } # Кризис преодоления вето в Конгрессе
-			custom_effect_tooltip = BERN_nea_veto_lock_tt
-		}
-	}
-
-	focus = {
-		id = BERN_unseal_peads
-		icon = GFX_focus_bern_peads_blackbox
-		prerequisite = { focus = BERN_communications_act_706 }
-		prerequisite = { focus = BERN_national_emergencies_act }
-		x = 5
-		y = 3
-		cost = 8
-		ai_will_do = { factor = 40 }
-		completion_reward = {
-			# Вскрытие первых 14 из 56 секретных документов FEMA/OLC (приостановка Habeas Corpus)
-			add_to_variable = { BERN_active_peads_count = 14 }
-			add_to_variable = { BERN_logic_error_progress = 10 }
-			subtract_from_variable = { BERN_anti_magic_toxin = 15 }
-			add_to_variable = { BERN_willard_heart_resistance = 10 }
-			add_to_variable = { BERN_conscription = 0.015 }
-			add_to_variable = { BERN_war_support_factor = 0.08 }
-			add_manpower = 250000
-			clamp_variable = { var = BERN_active_peads_count min = 0 max = 56 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.08
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_peads_unsealed_tt
-		}
-	}
-
-	focus = {
-		id = BERN_main_core_index
-		icon = GFX_focus_bern_main_core
-		prerequisite = { focus = BERN_unseal_peads }
-		x = 5
-		y = 4
-		cost = 8
-		ai_will_do = { factor = 40 }
-		completion_reward = {
-			# Развертывание программы DETPRO и базы индекса безопасности Main Core (8 000 000 граждан)
-			add_ideas = BERN_law_main_core_conscription
-			add_to_variable = { BERN_main_core_indexed_millions = 3.5 }
-			add_to_variable = { BERN_duct_tape_seal_integrity = 20 }
-			subtract_from_variable = { BERN_anti_magic_toxin = 12 }
-			add_to_variable = { BERN_logic_error_progress = 8 }
-			add_to_variable = { BERN_stability_factor = 0.05 }
-			add_to_variable = { BERN_compliance_growth = 0.08 }
-			add_to_variable = { BERN_resistance_target = -0.06 }
-			clamp_variable = { var = BERN_main_core_indexed_millions min = 0 max = 8 }
-			clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			every_owned_state = {
-				limit = {
-					NOT = { is_core_of = ROOT }
-					has_resistance = yes
-				}
-				add_compliance = 15
-				add_resistance = -20
-			}
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.06
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_main_core_index_tt
-		}
-	}
-
-	# =========================================================================
-	# ВЕТКА II: ЛОТОК ДЛЯ ФИГУР И СТАТУС МЕБЕЛИ (5 U.S.C. 3345, 3348, 7511)
-	# =========================================================================
 	focus = {
 		id = BERN_fvra_loophole
 		icon = GFX_focus_bern_fvra_loophole
-		prerequisite = { focus = BERN_proclaim_the_gameboard }
-		x = 11
+		prerequisite = { focus = BERN_trump_v_casa_injunction_ban }
+		relative_position_id = BERN_trump_v_casa_injunction_ban
+		x = -2
 		y = 1
-		cost = 6
-		ai_will_do = { factor = 50 }
+		cost = 5
+		ai_will_do = { factor = 25 }
 		completion_reward = {
-			# Эксплуатация лазейки неэксклюзивных обязанностей в Законе о вакансиях 1998 года
-			add_to_variable = { BERN_non_exclusive_delegation = 20 }
-			add_to_variable = { BERN_logic_error_progress = 5 }
-			add_to_variable = { BERN_pp_gain = 0.08 }
-			if = {
-				limit = { has_active_mission = BERN_fvra_210_day_statutory_clock }
-				add_days_mission_timeout = {
-					mission = BERN_fvra_210_day_statutory_clock
-					days = 90
-				}
-			}
-			else = {
-				activate_mission = BERN_fvra_210_day_statutory_clock
-			}
-			clamp_variable = { var = BERN_non_exclusive_delegation min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.05
-				}
-			}
+			add_political_power = 60
+			add_to_variable = { BERN_acting_cabinet_slots = 3 }
+			subtract_from_variable = { BERN_existential_boredom = 6 }
+			clamp_variable = { var = BERN_acting_cabinet_slots min = 0 max = 15 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_reset_fvra_mission_effect = yes
 			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_fvra_loophole_tt
+		}
+	}
+
+	focus = {
+		id = BERN_trump_v_slaughter_purge
+		icon = GFX_focus_bern_slaughter_gavel
+		prerequisite = { focus = BERN_trump_v_casa_injunction_ban }
+		relative_position_id = BERN_trump_v_casa_injunction_ban
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 35 }
+		completion_reward = {
+			country_event = { id = bern_dom.2 }
 		}
 	}
 
@@ -251,185 +96,146 @@ focus_tree = {
 		id = BERN_neutralize_senate_confirmation
 		icon = GFX_focus_bern_senate_bypass
 		prerequisite = { focus = BERN_fvra_loophole }
-		x = 10
-		y = 2
-		cost = 7
-		ai_will_do = { factor = 40 }
+		relative_position_id = BERN_fvra_loophole
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 20 }
 		completion_reward = {
-			# Полный обход процедуры Advice and Consent через субделегирование на уровень GS-15
+			add_political_power = 50
 			add_to_variable = { BERN_non_exclusive_delegation = 25 }
-			subtract_from_variable = { BERN_anti_magic_toxin = 8 }
-			add_to_variable = { BERN_pp_gain = 0.10 }
-			add_to_variable = { BERN_stability_factor = -0.02 }
-			add_popularity = { ideology = nationalist popularity = 0.08 }
+			add_to_variable = { BERN_logic_error_progress = 6 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
 			clamp_variable = { var = BERN_non_exclusive_delegation min = 0 max = 100 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.06
-				}
-			}
+			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_senate_bypassed_tt
-		}
-	}
-
-	focus = {
-		id = BERN_nullify_25th_amendment
-		icon = GFX_focus_bern_amendment_25
-		prerequisite = { focus = BERN_fvra_loophole }
-		x = 12
-		y = 2
-		cost = 7
-		ai_will_do = { factor = 40 }
-		completion_reward = {
-			# Паралич Раздела 4 Двадцать пятой поправки: все 15 членов Кабинета (5 U.S.C. 101) — временные фигуры
-			set_variable = { BERN_acting_cabinet_slots = 15 }
-			add_to_variable = { BERN_logic_error_progress = 8 }
-			subtract_from_variable = { BERN_anti_magic_toxin = 10 }
-			add_to_variable = { BERN_stability_factor = 0.06 }
-			add_to_variable = { BERN_pp_gain = 0.06 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.06
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_amendment_25_paralyzed_tt
 		}
 	}
 
 	focus = {
 		id = BERN_schedule_policy_career
 		icon = GFX_focus_bern_schedule_policy
-		prerequisite = { focus = BERN_neutralize_senate_confirmation }
-		prerequisite = { focus = BERN_nullify_25th_amendment }
-		x = 11
-		y = 3
-		cost = 8
-		ai_will_do = { factor = 40 }
+		prerequisite = { focus = BERN_fvra_loophole }
+		prerequisite = { focus = BERN_trump_v_slaughter_purge }
+		relative_position_id = BERN_trump_v_slaughter_purge
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
 		completion_reward = {
-			# 5 U.S.C. § 7511 и Указ № 13957: перевод карьерных служащих в статус «Мебели»
-			add_ideas = USA_schedule_policy_furniture
-			add_ideas = BERN_law_schedule_f_furniture_state
-			add_to_variable = { BERN_schedule_f_furniture_ratio = 35 }
-			subtract_from_variable = { BERN_anti_magic_toxin = 15 }
-			add_to_variable = { BERN_void_ab_initio_charges = 2 }
-			add_to_variable = { BERN_efficiency_gain_factor = 0.12 }
-			add_to_variable = { BERN_factory_output = 0.10 }
-			clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
 			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.08
-				}
+				limit = { NOT = { has_idea = USA_schedule_policy_furniture } }
+				add_ideas = USA_schedule_policy_furniture
 			}
+			add_to_variable = { BERN_schedule_f_furniture_ratio = 25 }
+			add_to_variable = { BERN_willard_heart_resistance = 6 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
+			clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.8 days = 2 } # Забастовка профсоюзов MSPB
-			custom_effect_tooltip = BERN_schedule_policy_furniture_tt
+			custom_effect_tooltip = BERN_unlock_schedule_f_law_tt
 		}
 	}
 
 	focus = {
 		id = BERN_cler_vessel_spokesperson
 		icon = GFX_focus_bern_clair_vessel
-		prerequisite = { focus = BERN_schedule_policy_career }
-		x = 10
-		y = 4
-		cost = 6
-		ai_will_do = { factor = 40 }
+		prerequisite = { focus = BERN_trump_v_slaughter_purge }
+		relative_position_id = BERN_trump_v_slaughter_purge
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 20 }
 		completion_reward = {
-			# Клер Во Бернардус как безмолвный сосуд для зачитывания «исповедей» ведомств
 			if = {
 				limit = { NOT = { has_idea = BERN_clair_vaux_bernardus_for } }
 				add_ideas = BERN_clair_vaux_bernardus_for
 			}
-			add_to_variable = { BERN_schedule_f_furniture_ratio = 20 }
-			add_to_variable = { BERN_void_ab_initio_charges = 2 }
+			add_political_power = 55
+			add_to_variable = { BERN_purple_contradictions = 2 }
 			subtract_from_variable = { BERN_existential_boredom = 8 }
-			add_to_variable = { BERN_stability_factor = 0.04 }
-			clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.04
-				}
-			}
 			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_clair_appointed_tt
+		}
+	}
+
+	focus = {
+		id = BERN_nullify_25th_amendment
+		icon = GFX_focus_bern_amendment_25
+		prerequisite = { focus = BERN_neutralize_senate_confirmation }
+		relative_position_id = BERN_neutralize_senate_confirmation
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			add_stability = 0.05
+			add_to_variable = { BERN_duct_tape_seal_integrity = 12 }
+			add_to_variable = { BERN_acting_cabinet_slots = 2 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+			clamp_variable = { var = BERN_acting_cabinet_slots min = 0 max = 15 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_dlanor_attorney_general
+		icon = GFX_focus_bern_dlanor_ag
+		prerequisite = { focus = BERN_schedule_policy_career }
+		relative_position_id = BERN_schedule_policy_career
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 35 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = BERN_dlanor_a_knox_sec } }
+				add_ideas = BERN_dlanor_a_knox_sec
+			}
+			add_to_variable = { BERN_red_truth_dossiers = 3 }
+			subtract_from_variable = { BERN_existential_boredom = 10 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+			custom_effect_tooltip = BERN_unlock_knox_law_tt
+		}
+	}
+
+	focus = {
+		id = BERN_trump_v_cook_fed_test
+		icon = GFX_focus_bern_cook_fed_seal
+		prerequisite = { focus = BERN_cler_vessel_spokesperson }
+		relative_position_id = BERN_cler_vessel_spokesperson
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 40 }
+		completion_reward = {
+			country_event = { id = bern_dom.3 }
 		}
 	}
 
 	focus = {
 		id = BERN_void_ab_initio_purges
 		icon = GFX_focus_bern_void_ab_initio
-		prerequisite = { focus = BERN_schedule_policy_career }
-		x = 12
-		y = 4
-		cost = 8
-		ai_will_do = { factor = 40 }
-		completion_reward = {
-			# 5 U.S.C. § 3348(d)(1)-(2): Юридическое стирание актов проигравших фигур без права ратификации
-			add_to_variable = { BERN_void_ab_initio_charges = 3 }
-			add_to_variable = { BERN_logic_error_progress = 8 }
-			subtract_from_variable = { BERN_anti_magic_toxin = 12 }
-			subtract_from_variable = { BERN_existential_boredom = 10 }
-			add_to_variable = { BERN_pp_gain = 0.06 }
-			add_to_variable = { BERN_resistance_target = -0.04 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			BERN_reset_fvra_mission_effect = yes
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.08
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.6 days = 1 } # Первое показательное стирание в «Море Забвения»
-			custom_effect_tooltip = BERN_void_ab_initio_tt
-		}
-	}
-
-	# =========================================================================
-	# ВЕТКА III: СУДЕБНЫЙ ФУНДАМЕНТАЛИЗМ И ЦВЕТНЫЕ ИСТИНЫ (EGAN, KNOX, VAN DINE)
-	# =========================================================================
-	focus = {
-		id = BERN_dlanor_attorney_general
-		icon = GFX_focus_bern_dlanor_ag
-		prerequisite = { focus = BERN_proclaim_the_gameboard }
-		x = 19
+		prerequisite = { focus = BERN_nullify_25th_amendment }
+		prerequisite = { focus = BERN_dlanor_attorney_general }
+		relative_position_id = BERN_nullify_25th_amendment
+		x = 2
 		y = 1
-		cost = 6
-		ai_will_do = { factor = 50 }
+		cost = 5
+		ai_will_do = { factor = 25 }
 		completion_reward = {
-			if = {
-				limit = { NOT = { has_idea = BERN_dlanor_a_knox_sec } }
-				add_ideas = BERN_dlanor_a_knox_sec
-			}
-			add_ideas = BERN_law_knox_military_inquisition
-			add_to_variable = { BERN_red_truth_dossiers = 3 }
-			add_to_variable = { BERN_logic_error_progress = 5 }
-			add_to_variable = { BERN_subversion_cost = -0.05 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.05
-				}
-			}
+			add_to_variable = { BERN_void_ab_initio_charges = 20 }
+			add_to_variable = { BERN_logic_error_progress = 8 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 100 }
+			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_dlanor_inauguration_tt
 		}
 	}
 
@@ -437,247 +243,329 @@ focus_tree = {
 		id = BERN_ashcroft_mandate
 		icon = GFX_focus_bern_ashcroft_memo
 		prerequisite = { focus = BERN_dlanor_attorney_general }
-		x = 18
-		y = 2
-		cost = 7
-		ai_will_do = { factor = 40 }
+		relative_position_id = BERN_dlanor_attorney_general
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 20 }
 		completion_reward = {
-			# DOJ Manual § 9-27.430 + 1-я, 2-я и 6-я заповеди Нокса (запрет сделок со следствием)
-			subtract_from_variable = { BERN_anti_magic_toxin = 12 }
-			add_to_variable = { BERN_logic_error_progress = 6 }
-			add_to_variable = { BERN_willard_heart_resistance = 8 }
-			add_to_variable = { BERN_subversion_cost = -0.10 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.06
-				}
-			}
+			add_political_power = 40
+			add_to_variable = { BERN_non_exclusive_delegation = 15 }
+			add_to_variable = { BERN_red_truth_dossiers = 2 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_non_exclusive_delegation min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_ashcroft_mandate_tt
 		}
 	}
 
 	focus = {
-		id = BERN_navy_v_egan_monopoly
-		icon = GFX_focus_bern_navy_v_egan
+		id = BERN_fomc_for_cause_tribunal
+		icon = GFX_focus_bern_fomc_tribunal
 		prerequisite = { focus = BERN_dlanor_attorney_general }
-		x = 20
-		y = 2
-		cost = 7
-		ai_will_do = { factor = 40 }
+		prerequisite = { focus = BERN_trump_v_cook_fed_test }
+		relative_position_id = BERN_trump_v_cook_fed_test
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 45 }
 		completion_reward = {
-			# Прецедент 484 U.S. 518 (1988) и Указ № 13526: монополия на Красную Истину
-			add_ideas = USA_red_truth_monopoly
-			add_to_variable = { BERN_red_truth_dossiers = 6 }
-			subtract_from_variable = { BERN_anti_magic_toxin = 10 }
-			add_to_variable = { BERN_encryption_factor = 0.10 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.07
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_red_truth_monopoly_tt
-		}
-	}
-
-	focus = {
-		id = BERN_purple_truth_trials
-		icon = GFX_focus_bern_purple_truth
-		prerequisite = { focus = BERN_ashcroft_mandate }
-		prerequisite = { focus = BERN_navy_v_egan_monopoly }
-		x = 19
-		y = 3
-		cost = 8
-		ai_will_do = { factor = 40 }
-		completion_reward = {
-			# Запуск трёхступенчатого трибунала Пурпурных утверждений (18 U.S.C. § 1001)
-			add_to_variable = { BERN_purple_contradictions = 2 }
-			add_to_variable = { BERN_logic_error_progress = 10 }
-			subtract_from_variable = { BERN_existential_boredom = 15 }
+			add_to_variable = { BERN_fomc_compliance = 28 }
+			add_to_variable = { BERN_red_truth_dossiers = 2 }
+			add_to_variable = { BERN_global_gold_flight = 1.5 }
+			subtract_from_variable = { BERN_usd_reserve_share = 1.6 }
+			subtract_from_variable = { BERN_existential_boredom = 10 }
+			clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.08
-				}
-			}
 			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.10 days = 1 } # Старт 3-этапного процесса в Сенате (.10 -> .11 -> .12)
-			custom_effect_tooltip = BERN_purple_paradox_tt
-		}
-	}
-
-	# РАЗВИЛКА ИНКВИЗИЦИИ: ПУТЬ УИЛЛАРДА (20 ПРАВИЛ ВАН ДАЙНА) vs ПУТЬ ДЛАНОР И ЭРИКИ (ДЕКАЛОГ НОКСА)
-	focus = {
-		id = BERN_willard_audit
-		icon = GFX_focus_bern_willard_audit
-		prerequisite = { focus = BERN_purple_truth_trials }
-		mutually_exclusive = { focus = BERN_knox_death_sentences }
-		x = 18
-		y = 4
-		cost = 7
-		ai_will_do = { factor = 25 }
-		completion_reward = {
-			# Полномочия Театрала, Правило 11 и Правило 18 Ван Дайна: защита клерков и поиск «Сердца»
-			add_ideas = BERN_willard_h_wright_theorist
-			add_research_slot = 1
-			add_to_variable = { BERN_willard_heart_resistance = 30 }
-			subtract_from_variable = { BERN_anti_magic_toxin = 20 }
-			add_to_variable = { BERN_existential_boredom = 15 }
-			add_to_variable = { BERN_stability_factor = 0.06 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = -0.10
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_willard_appointed_tt
 		}
 	}
 
 	focus = {
 		id = BERN_knox_death_sentences
 		icon = GFX_focus_bern_knox_verdicts
-		prerequisite = { focus = BERN_purple_truth_trials }
-		mutually_exclusive = { focus = BERN_willard_audit }
-		x = 20
-		y = 4
-		cost = 8
-		ai_will_do = { factor = 75 }
+		prerequisite = { focus = BERN_void_ab_initio_purges }
+		prerequisite = { focus = BERN_ashcroft_mandate }
+		relative_position_id = BERN_ashcroft_mandate
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 35 }
 		completion_reward = {
-			# 8-я заповедь Нокса + засекречивание оправдательных улик по Egan = триумф инквизиции Эрики и Дланор
-			set_country_flag = BERN_willard_purged_flag
 			if = {
-				limit = { has_idea = BERN_willard_h_wright_theorist }
-				remove_ideas = BERN_willard_h_wright_theorist
+				limit = { NOT = { has_idea = BERN_knox_inquisition_idea } }
+				add_ideas = BERN_knox_inquisition_idea
 			}
-			add_ideas = BERN_knox_inquisition_idea
-			add_ideas = BERN_law_knox_military_inquisition
-			set_variable = { BERN_willard_heart_resistance = 0 }
-			add_to_variable = { BERN_purple_contradictions = 4 }
-			add_to_variable = { BERN_logic_error_progress = 15 }
-			subtract_from_variable = { BERN_existential_boredom = 20 }
-			add_to_variable = { BERN_duct_tape_seal_integrity = 15 }
-			add_to_variable = { BERN_subversion_cost = -0.15 }
-			add_to_variable = { BERN_encryption_factor = 0.08 }
+			add_to_variable = { BERN_anti_magic_toxin = 14 }
+			add_to_variable = { BERN_logic_error_progress = 10 }
+			subtract_from_variable = { BERN_existential_boredom = 12 }
+			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.18
-				}
-			}
 			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.4 days = 1 }
-			custom_effect_tooltip = BERN_knox_death_sentence_tt
+		}
+	}
+
+	# =========================================================================
+	# БЛОК II: ЗАКРЫТАЯ КОМНАТА, ПРОПАГАНДА И БУНТ УИЛЛАРДА Х. РАЙТА
+	# =========================================================================
+	focus = {
+		id = BERN_seal_the_doors
+		icon = GFX_focus_bern_sealed_room
+		prerequisite = { focus = BERN_proclaim_the_gameboard }
+		relative_position_id = BERN_proclaim_the_gameboard
+		x = -16
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			add_to_variable = { BERN_duct_tape_seal_integrity = 20 }
+			add_political_power = 50
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+			custom_effect_tooltip = BERN_unlock_sealed_trade_law_tt
+		}
+	}
+
+	focus = {
+		id = BERN_communications_act_706
+		icon = GFX_focus_bern_comm_killswitch
+		prerequisite = { focus = BERN_seal_the_doors }
+		relative_position_id = BERN_seal_the_doors
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_to_variable = { BERN_anti_magic_toxin = 12 }
+			add_to_variable = { BERN_duct_tape_seal_integrity = 10 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+			clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+			custom_effect_tooltip = BERN_unlock_censorship_law_tt
+		}
+	}
+
+	focus = {
+		id = BERN_national_emergencies_act
+		icon = GFX_focus_bern_nea_136
+		prerequisite = { focus = BERN_seal_the_doors }
+		relative_position_id = BERN_seal_the_doors
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_war_support = 0.06
+			add_to_variable = { BERN_active_peads_count = 6 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_active_peads_count min = 0 max = 56 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_navy_v_egan_monopoly
+		icon = GFX_focus_bern_navy_v_egan
+		prerequisite = { focus = BERN_communications_act_706 }
+		relative_position_id = BERN_communications_act_706
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = USA_red_truth_monopoly } }
+				add_ideas = USA_red_truth_monopoly
+			}
+			country_event = { id = bern_dom.7 }
+		}
+	}
+
+	focus = {
+		id = BERN_unseal_peads
+		icon = GFX_focus_bern_peads_blackbox
+		prerequisite = { focus = BERN_national_emergencies_act }
+		relative_position_id = BERN_national_emergencies_act
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_to_variable = { BERN_active_peads_count = 8 }
+			add_political_power = 45
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_active_peads_count min = 0 max = 56 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_main_core_index
+		icon = GFX_focus_bern_main_core
+		prerequisite = { focus = BERN_national_emergencies_act }
+		relative_position_id = BERN_national_emergencies_act
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			add_to_variable = { BERN_main_core_indexed_millions = 12 }
+			add_to_variable = { BERN_willard_heart_resistance = 8 }
+			subtract_from_variable = { BERN_existential_boredom = 10 }
+			clamp_variable = { var = BERN_main_core_indexed_millions min = 0 max = 100 }
+			clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+			custom_effect_tooltip = BERN_unlock_main_core_law_tt
+		}
+	}
+
+	focus = {
+		id = BERN_dpa_priority_ratings
+		icon = GFX_focus_bern_dpa_priority
+		prerequisite = { focus = BERN_unseal_peads }
+		relative_position_id = BERN_unseal_peads
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			country_event = { id = bern_dom.5 }
+		}
+	}
+
+	focus = {
+		id = BERN_purple_truth_trials
+		icon = GFX_focus_bern_purple_truth
+		prerequisite = { focus = BERN_main_core_index }
+		relative_position_id = BERN_main_core_index
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			add_to_variable = { BERN_purple_contradictions = 4 }
+			add_to_variable = { BERN_main_core_indexed_millions = 10 }
+			subtract_from_variable = { BERN_existential_boredom = 10 }
+			clamp_variable = { var = BERN_main_core_indexed_millions min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_exile_erika_sea_of_oblivion
+		icon = GFX_focus_bern_exile_erika
+		prerequisite = { focus = BERN_navy_v_egan_monopoly }
+		prerequisite = { focus = BERN_dpa_priority_ratings }
+		relative_position_id = BERN_navy_v_egan_monopoly
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 15 }
+		completion_reward = {
+			BERN_exile_erika_sea_of_oblivion_effect = yes
 		}
 	}
 
 	focus = {
 		id = BERN_willard_rebellion_for_heart
 		icon = GFX_focus_bern_willard_rebellion
-		prerequisite = { focus = BERN_willard_audit }
-		x = 18
-		y = 5
-		cost = 7
-		ai_will_do = { factor = 40 }
+		prerequisite = { focus = BERN_dpa_priority_ratings }
+		relative_position_id = BERN_dpa_priority_ratings
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 20 }
 		completion_reward = {
-			# Бунт Уилларда: 20 правил Ван Дайна, изгнание Эрики в «Море Забвения» по 5 U.S.C. § 3348
-			BERN_exile_erika_sea_of_oblivion_effect = yes
-			if = {
-				limit = { NOT = { has_idea = BERN_willard_golden_rule_idea } }
-				add_ideas = BERN_willard_golden_rule_idea
-			}
 			if = {
 				limit = { has_idea = BERN_law_schedule_f_furniture_state }
 				swap_ideas = {
 					remove_idea = BERN_law_schedule_f_furniture_state
-					add_idea = BERN_law_van_dine_fair_play
+					add_idea = high_police
 				}
 			}
-			else = {
-				add_ideas = BERN_law_van_dine_fair_play
+			country_event = { id = bernkastel_events.24 }
+		}
+	}
+
+	focus = {
+		id = BERN_willard_audit
+		icon = GFX_focus_bern_willard_audit
+		prerequisite = { focus = BERN_dpa_priority_ratings }
+		prerequisite = { focus = BERN_purple_truth_trials }
+		relative_position_id = BERN_purple_truth_trials
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 20 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = BERN_willard_h_wright_theorist } }
+				add_ideas = BERN_willard_h_wright_theorist
 			}
-			add_to_variable = { BERN_stability_factor = 0.10 }
-			add_to_variable = { BERN_compliance_growth = 0.10 }
-			add_to_variable = { BERN_resistance_target = -0.08 }
+			add_to_variable = { BERN_willard_heart_resistance = 16 }
+			add_to_variable = { BERN_nc3_loac_resistance = 10 }
+			subtract_from_variable = { BERN_anti_magic_toxin = 12 }
+			clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+			clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.24 days = 2 }
-			custom_effect_tooltip = BERN_willard_rebellion_tt
+			custom_effect_tooltip = BERN_unlock_van_dine_law_tt
+		}
+	}
+
+	focus = {
+		id = BERN_eradicate_planned_harmony
+		icon = GFX_focus_bern_no_planned_harmony
+		prerequisite = { focus = BERN_willard_rebellion_for_heart }
+		relative_position_id = BERN_willard_rebellion_for_heart
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			if = {
+				limit = { has_power_balance = { id = BERN_boredom_bop } }
+				add_power_balance_value = { id = BERN_boredom_bop value = 0.20 }
+			}
+			add_to_variable = { BERN_logic_error_progress = 15 }
+			subtract_from_variable = { BERN_existential_boredom = 12 }
+			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
 		}
 	}
 
 	# =========================================================================
-	# ВЕТКА IV: МОНЕТАРНАЯ МАГИЯ И БЮДЖЕТНАЯ ПЕТЛЯ (31 U.S.C. 5112(k) & ICA)
+	# БЛОК III: МОНЕТАРНЫЙ ГИПЕРФОРМАЛИЗМ, ФРС H.4.1 И ОРУЖЕЙНЫЙ ДЕФОЛТ
 	# =========================================================================
 	focus = {
 		id = BERN_power_of_the_purse_shatter
 		icon = GFX_focus_bern_purse_shatter
 		prerequisite = { focus = BERN_proclaim_the_gameboard }
-		x = 25
+		relative_position_id = BERN_proclaim_the_gameboard
+		x = -6
 		y = 1
-		cost = 6
-		ai_will_do = { factor = 50 }
+		cost = 5
+		ai_will_do = { factor = 35 }
 		completion_reward = {
-			# Подготовка к взлому Статьи I, Раздела 9, Пункта 7 Конституции США
-			add_political_power = 100
-			add_to_variable = { BERN_logic_error_progress = 5 }
-			subtract_from_variable = { BERN_existential_boredom = 5 }
-			add_to_variable = { BERN_econ_pp_factor = 0.05 }
+			add_political_power = 65
+			add_to_variable = { BERN_impounded_appropriations_b = 15 }
+			add_to_variable = { BERN_logic_error_progress = 8 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.04
-				}
-			}
 			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_power_of_purse_tt
-		}
-	}
-
-	focus = {
-		id = BERN_mint_the_trillion_coin
-		icon = GFX_focus_bern_trillion_coin
-		prerequisite = { focus = BERN_power_of_the_purse_shatter }
-		x = 24
-		y = 2
-		cost = 8
-		ai_will_do = { factor = 50 }
-		completion_reward = {
-			# Выпуск первой платиновой монеты в $1 трлн через United States Mint (PEF) + экономика TFR
-			add_ideas = USA_platinum_seigniorage
-			add_ideas = BERN_law_platinum_seigniorage
-			BERN_mint_trillion_coin_effect = yes
-			add_to_variable = { BERN_anti_magic_toxin = 10 }
-			subtract_from_variable = { BERN_existential_boredom = 12 }
-			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.06
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.2 days = 1 }
-			custom_effect_tooltip = BERN_trillion_coin_minted_tt
 		}
 	}
 
@@ -685,134 +573,380 @@ focus_tree = {
 		id = BERN_pocket_rescissions
 		icon = GFX_focus_bern_pocket_rescission
 		prerequisite = { focus = BERN_power_of_the_purse_shatter }
-		x = 26
-		y = 2
-		cost = 8
-		ai_will_do = { factor = 40 }
+		relative_position_id = BERN_power_of_the_purse_shatter
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
 		completion_reward = {
-			# Раздел 1012 ICA (2 U.S.C. § 683): 45-дневный замораживающий капкан перед 30 сентября
-			add_ideas = USA_pocket_rescissions_spirit
-			add_to_variable = { BERN_impounded_appropriations_b = 30 }
-			subtract_from_variable = { BERN_seigniorage_inflation = 3.5 }
-			add_to_variable = { BERN_logic_error_progress = 8 }
-			add_to_variable = { BERN_econ_pp_factor = 0.05 }
-			clamp_variable = { var = BERN_seigniorage_inflation min = 0 max = 100 }
+			country_event = { id = bern_econ.6 }
+		}
+	}
+
+	focus = {
+		id = BERN_esf_slush_fund
+		icon = GFX_focus_bern_esf_vault
+		prerequisite = { focus = BERN_power_of_the_purse_shatter }
+		relative_position_id = BERN_power_of_the_purse_shatter
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 35 }
+		completion_reward = {
 			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.06
-				}
+				limit = { NOT = { has_idea = BERN_esf_secret_treasury_idea } }
+				add_ideas = BERN_esf_secret_treasury_idea
 			}
+			add_to_variable = { BERN_esf_slush_fund_b = 50 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.7 days = 2 } # Предупреждение Счётной палаты (GAO)
-			custom_effect_tooltip = BERN_pocket_rescission_tt
+		}
+	}
+
+	focus = {
+		id = BERN_aids_vaccine_pocket_rescission
+		icon = GFX_focus_bern_aids_vaccine_bar
+		prerequisite = { focus = BERN_pocket_rescissions }
+		relative_position_id = BERN_pocket_rescissions
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_to_variable = { BERN_impounded_appropriations_b = 20 }
+			add_to_variable = { BERN_duct_tape_seal_integrity = 10 }
+			add_to_variable = { BERN_logic_error_progress = 8 }
+			clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+			BERN_burn_congressional_appropriations_effect = yes
+		}
+	}
+
+	focus = {
+		id = BERN_mint_the_trillion_coin
+		icon = GFX_focus_bern_trillion_coin
+		prerequisite = { focus = BERN_pocket_rescissions }
+		relative_position_id = BERN_pocket_rescissions
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 45 }
+		completion_reward = {
+			BERN_mint_trillion_coin_effect = yes
+			custom_effect_tooltip = BERN_unlock_platinum_law_tt
+		}
+	}
+
+	focus = {
+		id = BERN_premium_bonds_consols
+		icon = GFX_focus_bern_premium_bond
+		prerequisite = { focus = BERN_esf_slush_fund }
+		relative_position_id = BERN_esf_slush_fund
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 35 }
+		completion_reward = {
+			country_event = { id = bern_econ.3 }
+		}
+	}
+
+	focus = {
+		id = BERN_fed_deferred_asset_exploitation
+		icon = GFX_focus_bern_fed_h41_loss
+		prerequisite = { focus = BERN_mint_the_trillion_coin }
+		relative_position_id = BERN_mint_the_trillion_coin
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			add_to_variable = { BERN_fed_deferred_asset_b = 25.0 }
+			add_to_variable = { BERN_iorb_sterilization_cost_b = 14 }
+			add_to_variable = { BERN_logic_error_progress = 10 }
+			subtract_from_variable = { BERN_existential_boredom = 10 }
+			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_fourteenth_amendment_red_truth
+		icon = GFX_focus_bern_14th_amendment
+		prerequisite = { focus = BERN_premium_bonds_consols }
+		relative_position_id = BERN_premium_bonds_consols
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 35 }
+		completion_reward = {
+			country_event = { id = bern_econ.4 }
 		}
 	}
 
 	focus = {
 		id = BERN_burn_the_appropriations
 		icon = GFX_focus_bern_burn_appropriations
-		prerequisite = { focus = BERN_mint_the_trillion_coin }
-		prerequisite = { focus = BERN_pocket_rescissions }
-		x = 25
-		y = 3
-		cost = 8
-		ai_will_do = { factor = 40 }
+		prerequisite = { focus = BERN_aids_vaccine_pocket_rescission }
+		relative_position_id = BERN_aids_vaccine_pocket_rescission
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
 		completion_reward = {
-			add_to_variable = { BERN_impounded_appropriations_b = 65 }
-			subtract_from_variable = { BERN_anti_magic_toxin = 10 }
-			add_to_variable = { BERN_logic_error_progress = 8 }
-			add_to_variable = { BERN_inflation_shock = -0.02 }
-			clamp_variable = { var = BERN_inflation_shock min = -0.08 max = 0.60 }
-			random_owned_controlled_state = {
-				limit = { free_building_slots = { building = industrial_complex size > 1 include_locked = yes } }
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = industrial_complex level = 3 instant_build = yes }
-			}
-			random_owned_controlled_state = {
-				limit = { free_building_slots = { building = arms_factory size > 1 include_locked = yes } }
-				add_extra_state_shared_building_slots = 3
-				add_building_construction = { type = arms_factory level = 3 instant_build = yes }
-			}
 			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.08
-				}
+				limit = { NOT = { has_idea = USA_pocket_rescissions_spirit } }
+				add_ideas = USA_pocket_rescissions_spirit
 			}
+			add_to_variable = { BERN_impounded_appropriations_b = 25 }
+			subtract_from_variable = { BERN_existential_boredom = 10 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.9 days = 1 } # Полночь 1 октября: бюджет Конгресса сгорает дотла
-			custom_effect_tooltip = BERN_burn_appropriations_tt
+		}
+	}
+
+	focus = {
+		id = BERN_cheapest_to_deliver_short
+		icon = GFX_focus_bern_eur_cds_short
+		prerequisite = { focus = BERN_fed_deferred_asset_exploitation }
+		prerequisite = { focus = BERN_fourteenth_amendment_red_truth }
+		relative_position_id = BERN_fed_deferred_asset_exploitation
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { gdp_total_var > 0 } }
+				set_temp_variable = { income_var_temp = 150 }
+				add_income = yes
+			}
+			add_to_variable = { BERN_esf_slush_fund_b = 20 }
+			subtract_from_variable = { BERN_usd_reserve_share = 2.8 }
+			add_to_variable = { BERN_global_gold_flight = 2.2 }
+			subtract_from_variable = { BERN_existential_boredom = 10 }
+			clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_weaponized_isda_default
+		icon = GFX_focus_bern_isda_repo_break
+		prerequisite = { focus = BERN_fourteenth_amendment_red_truth }
+		relative_position_id = BERN_fourteenth_amendment_red_truth
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			BERN_trigger_repo_default_effect = yes
+			country_event = { id = bern_econ.5 days = 1 }
 		}
 	}
 
 	# =========================================================================
-	# ВЕТКА V: ВНЕШНЯЯ ПОЛИТИКА И ПРЕДЕЛ ШЕЛЛИНГА (СТАТЬЯ 5 & 1 ИЗ 2 578 917)
+	# БЛОК IV: ТОРГОВЫЙ ЛАБИРИНТ ПОСЛЕ IEEPA И БЕГСТВО В ЗОЛОТО (Секция 338 / COFER)
+	# =========================================================================
+	focus = {
+		id = BERN_ieepa_refund_collapse
+		icon = GFX_focus_bern_ieepa_collapse
+		prerequisite = { focus = BERN_proclaim_the_gameboard }
+		relative_position_id = BERN_proclaim_the_gameboard
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			set_variable = { BERN_tariff_stage = 1 }
+			if = {
+				limit = { check_variable = { gdp_total_var > 0 } }
+				set_temp_variable = { debt_var_temp = 100 }
+				add_debt = yes
+			}
+			subtract_from_variable = { BERN_usd_reserve_share = 1.6 }
+			add_to_variable = { BERN_global_gold_flight = 1.4 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_section_122_emergency_shock
+		icon = GFX_focus_bern_sec_122
+		prerequisite = { focus = BERN_ieepa_refund_collapse }
+		relative_position_id = BERN_ieepa_refund_collapse
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			set_variable = { BERN_tariff_stage = 2 }
+			if = {
+				limit = { check_variable = { gdp_total_var > 0 } }
+				set_temp_variable = { income_var_temp = 75 }
+				add_income = yes
+			}
+			subtract_from_variable = { BERN_usd_reserve_share = 1.2 }
+			add_to_variable = { BERN_global_gold_flight = 1.0 }
+			subtract_from_variable = { BERN_existential_boredom = 6 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_sections_232_301_carousel
+		icon = GFX_focus_bern_sec_232_301
+		prerequisite = { focus = BERN_ieepa_refund_collapse }
+		relative_position_id = BERN_ieepa_refund_collapse
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			set_variable = { BERN_tariff_stage = 3 }
+			add_offsite_building = { type = industrial_complex level = 2 }
+			add_offsite_building = { type = arms_factory level = 1 }
+			subtract_from_variable = { BERN_usd_reserve_share = 1.4 }
+			add_to_variable = { BERN_global_gold_flight = 1.1 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_resurrect_smoot_hawley_338
+		icon = GFX_focus_bern_section_338_anchor
+		prerequisite = { focus = BERN_section_122_emergency_shock }
+		prerequisite = { focus = BERN_sections_232_301_carousel }
+		relative_position_id = BERN_section_122_emergency_shock
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 35 }
+		completion_reward = {
+			if = {
+				limit = { check_variable = { gdp_total_var > 0 } }
+				set_temp_variable = { income_var_temp = 90 }
+				add_income = yes
+			}
+			add_to_variable = { BERN_red_truth_dossiers = 2 }
+			country_event = { id = bern_econ.7 }
+			if = {
+				limit = { NOT = { has_country_flag = BERN_cit_refund_event_fired } }
+				set_country_flag = BERN_cit_refund_event_fired
+				country_event = { id = bern_econ.10 days = 6 }
+			}
+		}
+	}
+
+	focus = {
+		id = BERN_ofac_eo14114_secondary_sanctions
+		icon = GFX_focus_bern_ofac_sanctions
+		prerequisite = { focus = BERN_sections_232_301_carousel }
+		relative_position_id = BERN_sections_232_301_carousel
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			country_event = { id = bern_econ.8 }
+		}
+	}
+
+	focus = {
+		id = BERN_dollar_cofer_hollowing
+		icon = GFX_focus_bern_gold_flight_bullion
+		prerequisite = { focus = BERN_ofac_eo14114_secondary_sanctions }
+		relative_position_id = BERN_ofac_eo14114_secondary_sanctions
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			subtract_from_variable = { BERN_usd_reserve_share = 6.5 }
+			add_to_variable = { BERN_global_gold_flight = 6.0 }
+			subtract_from_variable = { BERN_existential_boredom = 10 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_post_bretton_woods_autarky
+		icon = GFX_focus_bern_gold_autarky
+		prerequisite = { focus = BERN_resurrect_smoot_hawley_338 }
+		prerequisite = { focus = BERN_dollar_cofer_hollowing }
+		relative_position_id = BERN_resurrect_smoot_hawley_338
+		x = 2
+		y = 2
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			subtract_from_variable = { BERN_usd_reserve_share = 6.0 }
+			add_to_variable = { BERN_global_gold_flight = 5.5 }
+			add_offsite_building = { type = industrial_complex level = 2 }
+			subtract_from_variable = { BERN_existential_boredom = 10 }
+			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# =========================================================================
+	# БЛОК V: СЕТЬ «БУМАЖНЫХ СОЮЗОВ» И МНОГОСТОРОННИЙ ПАРАЛИЧ (НАТО / АТР / РИО / ВТО)
 	# =========================================================================
 	focus = {
 		id = BERN_article_five_deconstruction
 		icon = GFX_focus_bern_article_5
-		prerequisite = { focus = BERN_main_core_index }
-		prerequisite = { focus = BERN_void_ab_initio_purges }
-		x = 8
-		y = 5
-		cost = 8
-		ai_will_do = { factor = 40 }
+		prerequisite = { focus = BERN_proclaim_the_gameboard }
+		relative_position_id = BERN_proclaim_the_gameboard
+		x = 10
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
 		completion_reward = {
-			# США сохраняют формальное лидерство в НАТО, но вешают на всех союзников дебафф «Блистательной двусмысленности»
 			if = {
-				limit = { is_in_faction = yes }
-				set_faction_leader = yes
+				limit = { NOT = { has_idea = USA_glorious_ambiguity_nato } }
+				add_ideas = USA_glorious_ambiguity_nato
 			}
-			else_if = {
-				limit = {
-					any_country = {
-						is_faction_leader = yes
-						OR = {
-							original_tag = ENG
-							original_tag = FRA
-							original_tag = GER
-						}
-						NOT = { has_war_with = ROOT }
-					}
-				}
-				random_country = {
-					limit = {
-						is_faction_leader = yes
-						OR = {
-							original_tag = ENG
-							original_tag = FRA
-							original_tag = GER
-						}
-						NOT = { has_war_with = ROOT }
-					}
-					add_to_faction = ROOT
-				}
-				set_faction_leader = yes
-			}
-			every_other_country = {
-				limit = { is_in_faction_with = ROOT }
-				if = {
-					limit = { NOT = { has_idea = BERN_glorious_ambiguity_nato } }
-					add_ideas = BERN_glorious_ambiguity_nato
-				}
-				country_event = { id = bernkastel_events.3 days = 1 } # Посылка союзникам по НАТО: «Чая и сушёных слив!»
-			}
-			add_to_variable = { BERN_logic_error_progress = 8 }
-			subtract_from_variable = { BERN_existential_boredom = 12 }
+			add_to_variable = { BERN_alliance_hollowing = 15 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.08
-				}
-			}
 			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.13 days = 1 } # Дебаты в Североатлантическом совете
-			custom_effect_tooltip = BERN_article_five_deconstruction_tt
+		}
+	}
+
+	focus = {
+		id = BERN_nato_sec_1250a_trap
+		icon = GFX_focus_bern_nato_veto
+		prerequisite = { focus = BERN_article_five_deconstruction }
+		relative_position_id = BERN_article_five_deconstruction
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			country_event = { id = bern_forpol.1 }
 		}
 	}
 
@@ -820,161 +954,362 @@ focus_tree = {
 		id = BERN_tea_and_plums_diplomacy
 		icon = GFX_focus_bern_tea_and_plums
 		prerequisite = { focus = BERN_article_five_deconstruction }
-		x = 8
-		y = 6
-		cost = 7
-		ai_will_do = { factor = 40 }
+		relative_position_id = BERN_article_five_deconstruction
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
 		completion_reward = {
-			# Отправка черного чая с сушеной сливой и бутилированной воды союзникам по НАТО
-			subtract_from_variable = { BERN_existential_boredom = 15 }
-			add_to_variable = { BERN_logic_error_progress = 7 }
+			country_event = { id = bernkastel_events.11 }
+			add_to_variable = { BERN_alliance_hollowing = 10 }
+			subtract_from_variable = { BERN_existential_boredom = 12 }
+			clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.06
-				}
-			}
 			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_tea_and_plums_tt
 		}
 	}
 
 	focus = {
-		id = BERN_schelling_inversion
-		icon = GFX_focus_bern_schelling_inversion
-		prerequisite = {
-			focus = BERN_willard_audit
-			focus = BERN_knox_death_sentences
-		}
-		prerequisite = { focus = BERN_burn_the_appropriations }
-		x = 22
-		y = 5
-		cost = 8
-		ai_will_do = { factor = 40 }
+		id = BERN_pacifica_constitutional_consultations
+		icon = GFX_focus_bern_pacific_umbrella
+		prerequisite = { focus = BERN_nato_sec_1250a_trap }
+		relative_position_id = BERN_nato_sec_1250a_trap
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
 		completion_reward = {
-			# Слом модели RAND 1959 года: подъем автономного риска войны с 5% до 50%
-			add_ideas = USA_the_threat_that_leaves_chance
-			add_ideas = BERN_dev_shard_probability_science
-			set_variable = { BERN_schelling_brinkmanship_risk = 50 }
-			subtract_from_variable = { BERN_existential_boredom = 20 }
-			add_to_variable = { BERN_logic_error_progress = 10 }
+			country_event = { id = bern_forpol.2 }
+			country_event = { id = bern_forpol.8 days = 5 }
+		}
+	}
+
+	focus = {
+		id = BERN_korea_1954_reservation
+		icon = GFX_focus_bern_korea_1954
+		prerequisite = { focus = BERN_tea_and_plums_diplomacy }
+		relative_position_id = BERN_tea_and_plums_diplomacy
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_political_power = 50
+			add_to_variable = { BERN_alliance_hollowing = 12 }
+			subtract_from_variable = { BERN_existential_boredom = 8 }
+			clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			add_tech_bonus = {
-				name = BERN_schelling_inversion
-				bonus = 1.0
-				uses = 2
-				category = nuclear
-			}
 			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.10
+				limit = {
+					country_exists = KOR
+					NOT = { KOR = { has_idea = BERN_korea_1954_reservation_debuff } }
 				}
+				KOR = { add_ideas = BERN_korea_1954_reservation_debuff }
 			}
 			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_schelling_inversion_tt
+		}
+	}
+
+	focus = {
+		id = BERN_rio_pact_article_20_veto
+		icon = GFX_focus_bern_rio_veto
+		prerequisite = { focus = BERN_pacifica_constitutional_consultations }
+		relative_position_id = BERN_pacifica_constitutional_consultations
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			country_event = { id = bern_forpol.3 }
+		}
+	}
+
+	focus = {
+		id = BERN_wto_appeal_into_the_void
+		icon = GFX_focus_bern_wto_void
+		prerequisite = { focus = BERN_pacifica_constitutional_consultations }
+		prerequisite = { focus = BERN_korea_1954_reservation }
+		relative_position_id = BERN_korea_1954_reservation
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			country_event = { id = bern_forpol.4 }
+		}
+	}
+
+	focus = {
+		id = BERN_unsc_art27_rebus_sic_stantibus
+		icon = GFX_focus_bern_unsc_vienna
+		prerequisite = { focus = BERN_rio_pact_article_20_veto }
+		prerequisite = { focus = BERN_wto_appeal_into_the_void }
+		relative_position_id = BERN_rio_pact_article_20_veto
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			country_event = { id = bern_forpol.5 }
+		}
+	}
+
+	# =========================================================================
+	# БЛОК VI: ЯДЕРНЫЙ ПРЕДЕЛ, КАН–НИКСОНА И БАРЬЕР LOAC / NC3
+	# =========================================================================
+	focus = {
+		id = BERN_schelling_inversion
+		icon = GFX_focus_bern_schelling_inversion
+		prerequisite = { focus = BERN_proclaim_the_gameboard }
+		relative_position_id = BERN_proclaim_the_gameboard
+		x = 18
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 35 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = USA_the_threat_that_leaves_chance } }
+				add_ideas = USA_the_threat_that_leaves_chance
+			}
+			set_variable = { BERN_schelling_brinkmanship_risk = 50 }
+			set_variable = { BERN_schelling_bar_frame = 50 }
+			subtract_from_variable = { BERN_existential_boredom = 12 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_collapse_kahns_44_rungs
+		icon = GFX_focus_bern_kahn_ladder
+		prerequisite = { focus = BERN_schelling_inversion }
+		relative_position_id = BERN_schelling_inversion
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			country_event = { id = bern_forpol.6 }
+		}
+	}
+
+	focus = {
+		id = BERN_nixon_madman_no_bluff
+		icon = GFX_focus_bern_nixon_doomsday
+		prerequisite = { focus = BERN_schelling_inversion }
+		relative_position_id = BERN_schelling_inversion
+		x = 2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 30 }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_idea = BERN_kahn_nixon_doomsday_idea } }
+				add_ideas = BERN_kahn_nixon_doomsday_idea
+			}
+			add_to_variable = { BERN_schelling_brinkmanship_risk = 12 }
+			clamp_variable = { var = BERN_schelling_brinkmanship_risk min = 5 max = 99.99996 }
+			set_variable = { BERN_schelling_bar_frame = BERN_schelling_brinkmanship_risk }
+			round_variable = BERN_schelling_bar_frame
+			subtract_from_variable = { BERN_existential_boredom = 14 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_sole_authority_biscuit
+		icon = GFX_focus_bern_nmcc_biscuit
+		prerequisite = { focus = BERN_collapse_kahns_44_rungs }
+		relative_position_id = BERN_collapse_kahns_44_rungs
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_to_variable = { BERN_schelling_brinkmanship_risk = 12 }
+			clamp_variable = { var = BERN_schelling_brinkmanship_risk min = 5 max = 99.99996 }
+			set_variable = { BERN_schelling_bar_frame = BERN_schelling_brinkmanship_risk }
+			round_variable = BERN_schelling_bar_frame
+			add_to_variable = { BERN_nc3_loac_resistance = 10 }
+			add_to_variable = { BERN_logic_error_progress = 8 }
+			clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+			country_event = { id = bern_dom.8 days = 3 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_aehf_launch_under_attack
+		icon = GFX_focus_bern_aehf_satellite
+		prerequisite = { focus = BERN_nixon_madman_no_bluff }
+		relative_position_id = BERN_nixon_madman_no_bluff
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			add_war_support = 0.08
+			add_to_variable = { BERN_schelling_brinkmanship_risk = 10 }
+			clamp_variable = { var = BERN_schelling_brinkmanship_risk min = 5 max = 99.99996 }
+			set_variable = { BERN_schelling_bar_frame = BERN_schelling_brinkmanship_risk }
+			round_variable = BERN_schelling_bar_frame
+			subtract_from_variable = { BERN_existential_boredom = 10 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	focus = {
+		id = BERN_ucmj_hyten_loac_doctrine
+		icon = GFX_focus_bern_loac_scale
+		prerequisite = { focus = BERN_sole_authority_biscuit }
+		relative_position_id = BERN_sole_authority_biscuit
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
+		completion_reward = {
+			country_event = { id = bern_forpol.7 }
 		}
 	}
 
 	focus = {
 		id = BERN_one_in_two_million
 		icon = GFX_focus_bern_one_in_two_million
-		prerequisite = { focus = BERN_schelling_inversion }
-		x = 22
-		y = 6
-		cost = 8
-		ai_will_do = { factor = 40 }
+		prerequisite = { focus = BERN_sole_authority_biscuit }
+		prerequisite = { focus = BERN_aehf_launch_under_attack }
+		relative_position_id = BERN_aehf_launch_under_attack
+		x = -2
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 35 }
 		completion_reward = {
-			# Казус Клер в СПРН: открывает целевой ядерный шантаж сверхдержав
 			set_variable = { BERN_schelling_brinkmanship_risk = 99.99996 }
-			subtract_from_variable = { BERN_existential_boredom = 30 }
-			add_to_variable = { BERN_logic_error_progress = 15 }
-			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
-			add_nuclear_bombs = 6
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.12
-				}
-			}
-			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.20 days = 1 }
-			custom_effect_tooltip = BERN_one_in_two_million_tt
-		}
-	}
-
-	# =========================================================================
-	# КУЛЬМИНАЦИЯ / ДВЕ РАЗВЯЗКИ ИГРОВОЙ ДОСКИ
-	# =========================================================================
-	focus = {
-		id = BERN_eradicate_planned_harmony
-		icon = GFX_focus_bern_no_planned_harmony
-		prerequisite = { focus = BERN_tea_and_plums_diplomacy }
-		prerequisite = { focus = BERN_one_in_two_million }
-		mutually_exclusive = { focus = BERN_golden_truth_consensus }
-		available = {
-			NOT = { has_completed_focus = BERN_willard_rebellion_for_heart }
-		}
-		x = 14
-		y = 7
-		cost = 10
-		ai_will_do = { factor = 100 }
-		completion_reward = {
-			add_political_power = 200
+			set_variable = { BERN_schelling_bar_frame = 100 }
 			add_to_variable = { BERN_logic_error_progress = 15 }
 			subtract_from_variable = { BERN_existential_boredom = 25 }
 			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			if = {
-				limit = { has_power_balance = { id = BERN_boredom_bop } }
-				add_power_balance_value = {
-					id = BERN_boredom_bop
-					value = 0.15
-				}
-			}
+			country_event = { id = bernkastel_events.20 }
 			BERN_recalculate_catbox_modifiers = yes
-			custom_effect_tooltip = BERN_no_planned_harmony_tt
 		}
 	}
 
 	focus = {
-		id = BERN_golden_truth_consensus
-		icon = GFX_focus_bern_golden_truth
-		prerequisite = { focus = BERN_willard_rebellion_for_heart }
-		prerequisite = { focus = BERN_tea_and_plums_diplomacy }
-		prerequisite = { focus = BERN_one_in_two_million }
-		mutually_exclusive = { focus = BERN_eradicate_planned_harmony }
-		x = 18
-		y = 7
-		cost = 10
-		ai_will_do = { factor = 100 }
+		id = BERN_willard_offutt_inspection
+		icon = GFX_focus_bern_willard_offutt
+		prerequisite = { focus = BERN_ucmj_hyten_loac_doctrine }
+		relative_position_id = BERN_ucmj_hyten_loac_doctrine
+		x = 0
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 25 }
 		completion_reward = {
-			# Мирный уход Бернкастель через «Золотую Истину» человеческого консенсуса и 20 правил Ван Дайна
-			add_stability = 0.15
-			add_to_variable = { BERN_existential_boredom = 40 }
-			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			BERN_recalculate_catbox_modifiers = yes
-			country_event = { id = bernkastel_events.19 days = 1 }
-			custom_effect_tooltip = BERN_golden_truth_consensus_tt
+			country_event = { id = bern_dom.6 }
 		}
 	}
 
+	# =========================================================================
+	# ФИНАЛ: СХОЖДЕНИЕ КОНТУРОВ И ЧЕТЫРЕ ИСТИННЫЕ КОНЦОВКИ (60-64)
+	# =========================================================================
+	focus = {
+		id = BERN_apex_closed_catbox
+		icon = GFX_focus_bern_apex_catbox
+		prerequisite = { focus = BERN_knox_death_sentences focus = BERN_fomc_for_cause_tribunal focus = BERN_eradicate_planned_harmony }
+		prerequisite = { focus = BERN_cheapest_to_deliver_short focus = BERN_weaponized_isda_default focus = BERN_post_bretton_woods_autarky }
+		prerequisite = { focus = BERN_unsc_art27_rebus_sic_stantibus focus = BERN_willard_offutt_inspection focus = BERN_one_in_two_million }
+		relative_position_id = BERN_proclaim_the_gameboard
+		x = -4
+		y = 7
+		cost = 5
+		ai_will_do = { factor = 50 }
+		completion_reward = {
+			add_political_power = 120
+			subtract_from_variable = { BERN_existential_boredom = 15 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# Концовка I: Триумф Логической Ошибки
 	focus = {
 		id = BERN_logic_error_republic
 		icon = GFX_focus_bern_logic_error
-		prerequisite = { focus = BERN_eradicate_planned_harmony }
-		x = 14
-		y = 8
-		cost = 10
-		ai_will_do = { factor = 100 }
+		prerequisite = { focus = BERN_apex_closed_catbox }
+		mutually_exclusive = { focus = BERN_golden_truth_consensus focus = BERN_ending_golden_sunset focus = BERN_ending_outcome_2578916 }
+		available = {
+			BERN_is_logic_error_ending_ready = yes
+		}
+		relative_position_id = BERN_apex_closed_catbox
+		x = -9
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 50 }
 		completion_reward = {
-			country_event = { id = bernkastel_events.100 days = 1 }
-			custom_effect_tooltip = BERN_logic_error_climax_tt
+			country_event = { id = bernkastel_events.100 }
+		}
+	}
+
+	# Концовка II: Военный Чёрный Клинок (LOAC / Уиллард Х. Райт)
+	focus = {
+		id = BERN_golden_truth_consensus
+		icon = GFX_focus_bern_golden_truth
+		prerequisite = { focus = BERN_apex_closed_catbox }
+		mutually_exclusive = { focus = BERN_logic_error_republic focus = BERN_ending_golden_sunset focus = BERN_ending_outcome_2578916 }
+		available = {
+			OR = {
+				BERN_is_military_black_blade_ready = yes
+				has_country_flag = BERN_willard_ascendant_flag
+			}
+		}
+		relative_position_id = BERN_apex_closed_catbox
+		x = -3
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 40 }
+		completion_reward = {
+			country_event = { id = bernkastel_events.101 }
+		}
+	}
+
+	# Концовка III: Золотой Закат Империи (Крах гегемонии доллара < 35% / Золото >= 45%)
+	focus = {
+		id = BERN_ending_golden_sunset
+		icon = GFX_focus_bern_golden_sunset
+		prerequisite = { focus = BERN_apex_closed_catbox }
+		mutually_exclusive = { focus = BERN_logic_error_republic focus = BERN_golden_truth_consensus focus = BERN_ending_outcome_2578916 }
+		available = {
+			BERN_is_gold_sunset_triggered = yes
+		}
+		relative_position_id = BERN_apex_closed_catbox
+		x = 3
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 40 }
+		completion_reward = {
+			country_event = { id = bernkastel_events.102 }
+		}
+	}
+
+	# Концовка IV: Исход 2 578 916 (Машина Судного Дня Кана — Никсона)
+	focus = {
+		id = BERN_ending_outcome_2578916
+		icon = GFX_focus_bern_doomsday_2578916
+		prerequisite = { focus = BERN_apex_closed_catbox }
+		mutually_exclusive = { focus = BERN_logic_error_republic focus = BERN_golden_truth_consensus focus = BERN_ending_golden_sunset }
+		available = {
+			check_variable = { BERN_schelling_brinkmanship_risk > 89 }
+			check_variable = { BERN_nc3_loac_resistance < 55 }
+		}
+		relative_position_id = BERN_apex_closed_catbox
+		x = 9
+		y = 1
+		cost = 5
+		ai_will_do = { factor = 35 }
+		completion_reward = {
+			country_event = { id = bernkastel_events.103 }
 		}
 	}
 }

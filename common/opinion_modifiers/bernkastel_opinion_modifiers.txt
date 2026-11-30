@@ -1,0 +1,11 @@
+opinion_modifiers = {
+	BERN_alliance_hollowed_opinion = {
+		value = -60
+	}
+	BERN_section_338_tariff_shock_opinion = {
+		value = -50
+	}
+	BERN_esf_swap_gratitude_opinion = {
+		value = 35
+	}
+}

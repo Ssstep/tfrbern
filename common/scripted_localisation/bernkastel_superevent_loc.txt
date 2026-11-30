@@ -1,6 +1,10 @@
 defined_text = {
 	name = BERN_GetSuperEventTitle
 	text = {
+		trigger = { has_country_flag = BERN_se_doomsday_2578916_active }
+		localization_key = BERN_SE_DOOMSDAY_TITLE
+	}
+	text = {
 		trigger = { has_country_flag = BERN_se_inauguration_active }
 		localization_key = BERN_SE_INAUGURATION_TITLE
 	}
@@ -13,6 +17,10 @@ defined_text = {
 defined_text = {
 	name = BERN_GetSuperEventQuote
 	text = {
+		trigger = { has_country_flag = BERN_se_doomsday_2578916_active }
+		localization_key = BERN_SE_DOOMSDAY_QUOTE
+	}
+	text = {
 		trigger = { has_country_flag = BERN_se_inauguration_active }
 		localization_key = BERN_SE_INAUGURATION_QUOTE
 	}
@@ -24,6 +32,10 @@ defined_text = {
 
 defined_text = {
 	name = BERN_GetSuperEventButton
+	text = {
+		trigger = { has_country_flag = BERN_se_doomsday_2578916_active }
+		localization_key = BERN_SE_DOOMSDAY_BTN
+	}
 	text = {
 		trigger = { has_country_flag = BERN_se_inauguration_active }
 		localization_key = BERN_SE_INAUGURATION_BTN

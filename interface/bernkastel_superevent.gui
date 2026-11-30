@@ -33,6 +33,13 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
+		iconType = {
+			name = "superevent_doomsday_image"
+			spriteType = "GFX_sp_event_bernkastel_doomsday"
+			position = { x = 12 y = 48 }
+			alwaystransparent = yes
+		}
+
 		# 2. Superevent Title
 		instantTextBoxType = {
 			name = "superevent_title"
