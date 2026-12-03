@@ -7,13 +7,27 @@ scripted_gui = {
 			OR = {
 				has_country_flag = BERN_se_inauguration_active
 				has_country_flag = BERN_se_logic_error_active
+				has_country_flag = BERN_se_doomsday_2578916_active
+			}
+			NOT = {
+				has_global_flag = super_events_off_flag
+			}
+		}
+
+		triggers = {
+			superevent_image_visible = {
+				NOT = { has_country_flag = BERN_se_doomsday_2578916_active }
+			}
+			superevent_doomsday_image_visible = {
+				has_country_flag = BERN_se_doomsday_2578916_active
 			}
 		}
 
 		effects = {
-			superevent_close_btn_click = {
+			Super_Event_Close_click = {
 				clr_country_flag = BERN_se_inauguration_active
 				clr_country_flag = BERN_se_logic_error_active
+				clr_country_flag = BERN_se_doomsday_2578916_active
 			}
 		}
 	}

@@ -3,3 +3,9 @@ music = {
 	file = "bern_superevent_theme.ogg"
 	volume = 0.90
 }
+
+music = {
+	name = "bern_doomsday_theme"
+	file = "bern_doomsday_theme.ogg"
+	volume = 0.90
+}

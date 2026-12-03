@@ -1,0 +1,423 @@
+add_namespace = bern_dom
+
+# 1. Дело Trump v. CASA, Inc. (6-3): запрет универсальных судебных запретов
+country_event = {
+	id = bern_dom.1
+	title = bern_dom.1.t
+	desc = bern_dom.1.d
+	picture = GFX_report_event_bern_slaughter_scotus
+
+	is_triggered_only = yes
+
+	option = {
+		name = bern_dom.1.a
+		add_political_power = 60
+		add_stability = -0.03
+		add_to_variable = { var = BERN_void_ab_initio_charges value = 1 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = 6 }
+		add_to_variable = { var = BERN_logic_error_progress value = 5 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 10 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		add_power_balance_value = {
+			id = BERN_boredom_bop
+			value = 0.05
+		}
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	option = {
+		name = bern_dom.1.b
+		add_political_power = 30
+		add_stability = 0.03
+		add_to_variable = { var = BERN_duct_tape_seal_integrity value = 10 }
+		add_to_variable = { var = BERN_red_truth_dossiers value = 2 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 5 }
+		clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 2. Прецедент Trump v. Slaughter (6-3): отмена Humphrey's Executor (1935)
+country_event = {
+	id = bern_dom.2
+	title = bern_dom.2.t
+	desc = bern_dom.2.d
+	picture = GFX_report_event_bern_slaughter_scotus
+
+	is_triggered_only = yes
+
+	option = {
+		name = bern_dom.2.a
+		set_country_flag = BERN_slaughter_enacted_flag
+		add_ideas = BERN_slaughter_at_will_idea
+		add_political_power = 75
+		add_to_variable = { var = BERN_schedule_f_furniture_ratio value = 20 }
+		add_to_variable = { var = BERN_acting_cabinet_slots value = 3 }
+		add_to_variable = { var = BERN_logic_error_progress value = 8 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 12 }
+		clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
+		clamp_variable = { var = BERN_acting_cabinet_slots min = 0 max = 15 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	option = {
+		name = bern_dom.2.b
+		set_country_flag = BERN_slaughter_enacted_flag
+		add_ideas = BERN_slaughter_at_will_idea
+		add_stability = -0.05
+		add_to_variable = { var = BERN_schedule_f_furniture_ratio value = 28 }
+		add_to_variable = { var = BERN_void_ab_initio_charges value = 2 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = 8 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 14 }
+		clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
+		clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 10 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 3. Дело Trump v. Cook и меморандум от 7 октября 2026: Последний остров ФРС
+country_event = {
+	id = bern_dom.3
+	title = bern_dom.3.t
+	desc = bern_dom.3.d
+	picture = GFX_report_event_bern_cook_fed_hearing
+
+	is_triggered_only = yes
+
+	option = {
+		name = bern_dom.3.a
+		add_political_power = -25
+		add_to_variable = { var = BERN_fomc_compliance value = 15 }
+		add_to_variable = { var = BERN_red_truth_dossiers value = 2 }
+		add_to_variable = { var = BERN_fed_deferred_asset_b value = 2.4 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 8 }
+		clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		country_event = { id = bern_dom.4 days = 10 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	option = {
+		name = bern_dom.3.b
+		add_political_power = 20
+		add_to_variable = { var = BERN_fomc_compliance value = 8 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 4 }
+		add_to_variable = { var = BERN_duct_tape_seal_integrity value = 8 }
+		clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+		country_event = { id = bern_dom.4 days = 18 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 4. Слушания комитета трех: Трибунал Дланор А. Нокс "по уважительной причине" (12 U.S.C. § 242)
+country_event = {
+	id = bern_dom.4
+	title = bern_dom.4.t
+	desc = bern_dom.4.d
+	picture = GFX_report_event_bern_cook_fed_hearing
+
+	is_triggered_only = yes
+
+	# Жесткий разбор ипотечных и налоговых анкет по процедуре Cook
+	option = {
+		name = bern_dom.4.a
+		add_political_power = 50
+		add_stability = -0.05
+		add_to_variable = { var = BERN_fomc_compliance value = 28 }
+		add_to_variable = { var = BERN_red_truth_dossiers value = 3 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = 8 }
+		add_to_variable = { var = BERN_global_gold_flight value = 1.8 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 1.6 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 12 }
+		clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Точечное принуждение голубей FOMC без массовых отставок
+	option = {
+		name = bern_dom.4.b
+		add_political_power = 25
+		add_to_variable = { var = BERN_fomc_compliance value = 18 }
+		add_to_variable = { var = BERN_global_gold_flight value = 0.7 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 0.6 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 3 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 6 }
+		clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 5. Расширение DPA Раздел I (50 U.S.C. § 4511) на всю цепочку поставок: Модель Указа № 14387
+country_event = {
+	id = bern_dom.5
+	title = bern_dom.5.t
+	desc = bern_dom.5.d
+	picture = GFX_report_event_bernkastel_inauguration
+
+	is_triggered_only = yes
+
+	option = {
+		name = bern_dom.5.a
+		set_country_flag = BERN_dpa_priority_flag
+		if = {
+			limit = { NOT = { has_idea = BERN_dpa_priority_allocations_idea } }
+			add_ideas = BERN_dpa_priority_allocations_idea
+		}
+		add_war_support = 0.05
+		add_to_variable = { var = BERN_schedule_f_furniture_ratio value = 10 }
+		add_to_variable = { var = BERN_esf_slush_fund_b value = 15 }
+		add_to_variable = { var = BERN_logic_error_progress value = 5 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	option = {
+		name = bern_dom.5.b
+		set_country_flag = BERN_dpa_priority_flag
+		add_political_power = 45
+		add_to_variable = { var = BERN_esf_slush_fund_b value = 25 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 5 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 6 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 6. Тайный визит Уилларда Х. Райта в штаб STRATCOM (Оффутт): Принцип LOAC / UCMJ
+country_event = {
+	id = bern_dom.6
+	title = bern_dom.6.t
+	desc = bern_dom.6.d
+	picture = GFX_report_event_bern_loac_refusal
+
+	is_triggered_only = yes
+
+	# Эрика Фурудо требует трибунала UCMJ за саботаж приказа и усиливает чистку NMCC
+	option = {
+		name = bern_dom.6.a
+		add_political_power = -35
+		add_stability = -0.05
+		subtract_from_variable = { var = BERN_nc3_loac_resistance value = 12 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = 14 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 10 }
+		add_to_variable = { var = BERN_logic_error_progress value = 8 }
+		clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Дежурные офицеры NMCC принимают памятку о незаконных приказах (Келер/Хайтен)
+	option = {
+		name = bern_dom.6.b
+		add_stability = 0.04
+		army_experience = 25
+		add_to_variable = { var = BERN_nc3_loac_resistance value = 18 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 16 }
+		subtract_from_variable = { var = BERN_anti_magic_toxin value = 10 }
+		add_to_variable = { var = BERN_existential_boredom value = 5 }
+		clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 7. Доктрина Egan и Красный ключ E.O. 13526: Запечатывание директив PEAD и ESF
+country_event = {
+	id = bern_dom.7
+	title = bern_dom.7.t
+	desc = bern_dom.7.d
+	picture = GFX_report_event_bernkastel_inauguration
+
+	is_triggered_only = yes
+
+	option = {
+		name = bern_dom.7.a
+		add_political_power = 40
+		add_to_variable = { var = BERN_duct_tape_seal_integrity value = 20 }
+		add_to_variable = { var = BERN_red_truth_dossiers value = 3 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = 8 }
+		subtract_from_variable = { var = BERN_nc3_loac_resistance value = 6 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	option = {
+		name = bern_dom.7.b
+		add_to_variable = { var = BERN_purple_contradictions value = 4 }
+		add_to_variable = { var = BERN_schelling_brinkmanship_risk value = 12 }
+		add_to_variable = { var = BERN_logic_error_progress value = 6 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 15 }
+		clamp_variable = { var = BERN_schelling_brinkmanship_risk min = 0 max = 99.99996 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 8. Бунт в «Танке» Пентагона: секретный меморандум OLC против доктрины КНШ и ядерного «Бисквита»
+country_event = {
+	id = bern_dom.8
+	title = bern_dom.8.t
+	desc = bern_dom.8.d
+	picture = GFX_report_event_bern_olc_pentagon_rift
+
+	is_triggered_only = yes
+
+	# Засекретить заключение OLC по Navy v. Egan и пригрозить генералам трибуналом ВРИО
+	option = {
+		name = bern_dom.8.a
+		add_political_power = 45
+		add_to_variable = { var = BERN_red_truth_dossiers value = 2 }
+		add_to_variable = { var = BERN_acting_cabinet_slots value = 1 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = 10 }
+		subtract_from_variable = { var = BERN_nc3_loac_resistance value = 10 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 8 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_acting_cabinet_slots min = 0 max = 15 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Допустить юридическую оговорку Уилларда и КНШ в протокол двух ключей NMCC
+	option = {
+		name = bern_dom.8.b
+		add_stability = 0.03
+		add_to_variable = { var = BERN_nc3_loac_resistance value = 15 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 12 }
+		subtract_from_variable = { var = BERN_schelling_brinkmanship_risk value = 6 }
+		subtract_from_variable = { var = BERN_anti_magic_toxin value = 8 }
+		add_to_variable = { var = BERN_existential_boredom value = 5 }
+		clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_schelling_brinkmanship_risk min = 5 max = 99.99996 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+
+# 9. Эхо Хинамидзавы: Карантин Кошачьего Ящика при COVID-19 (42 U.S.C. § 264)
+country_event = {
+	id = bern_dom.9
+	title = bern_dom.9.t
+	desc = bern_dom.9.d
+	picture = GFX_report_event_bern_hinamizawa_quarantine
+
+	is_triggered_only = yes
+
+	# Изолировать очаги по § 264 и заклеить границы штатов серебряным скотчем Эрики
+	option = {
+		name = bern_dom.9.a
+		add_political_power = 40
+		add_stability = -0.04
+		set_country_flag = BERN_hinamizawa_protocol_enabled
+		if = {
+			limit = { check_variable = { USA_covid_states_var > 0 } }
+			USA_covid_reduction = yes
+		}
+		random_owned_controlled_state = {
+			limit = {
+				has_state_flag = USA_coronavirus_affected_state
+				NOT = { has_state_flag = USA_coronavirus_protected_state }
+			}
+			remove_dynamic_modifier = { modifier = USA_coronavirus_state }
+			clr_state_flag = USA_coronavirus_affected_state
+			set_state_flag = USA_coronavirus_protected_state
+		}
+		if = {
+			limit = { has_active_mission = USA_coronavirus_outbreak_in_state_mission }
+			set_temp_variable = {
+				var = USA_coronavirus_outbreak_in_state_mission_var_temp
+				value = 10
+			}
+			USA_add_covid_growth_time = yes
+		}
+		add_to_variable = { var = BERN_duct_tape_seal_integrity value = 12 }
+		add_to_variable = { var = BERN_red_truth_dossiers value = 2 }
+		add_to_variable = { var = BERN_logic_error_progress value = 6 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 6 }
+		clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Конфисковать линии СИЗ через DPA § 4511 и скрыть статистику госпитализаций (PEAD)
+	option = {
+		name = bern_dom.9.b
+		add_war_support = 0.03
+		set_temp_variable = {
+			var = mask_supply_var
+			value = 25000
+		}
+		add_mask_supply = yes
+		add_to_variable = { var = BERN_schedule_f_furniture_ratio value = 10 }
+		add_to_variable = { var = BERN_active_peads_count value = 2 }
+		subtract_from_variable = { var = BERN_anti_magic_toxin value = 8 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 8 }
+		clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
+		clamp_variable = { var = BERN_active_peads_count min = 0 max = 30 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Протокол Уилларда (Правило Ван Дайна № 18): открытые реестры CDC и снятие локдауна
+	option = {
+		name = bern_dom.9.c
+		trigger = {
+			NOT = { has_country_flag = BERN_willard_purged_flag }
+		}
+		add_stability = 0.06
+		if = {
+			limit = { check_variable = { USA_covid_states_var > 0 } }
+			USA_covid_reduction = yes
+		}
+		USA_reduce_locked_down_economy = yes
+		add_to_variable = { var = BERN_willard_heart_resistance value = 12 }
+		add_to_variable = { var = BERN_existential_boredom value = 10 }
+		subtract_from_variable = { var = BERN_anti_magic_toxin value = 5 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}

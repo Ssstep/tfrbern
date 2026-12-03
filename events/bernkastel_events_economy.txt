@@ -1,0 +1,503 @@
+add_namespace = bern_econ
+
+# 1. Фискальный урон балансу ФРС (H.4.1 / RESPPLLOPNWW и стоимость стерилизации IORB)
+country_event = {
+	id = bern_econ.1
+	title = bern_econ.1.t
+	desc = bern_econ.1.d
+	picture = GFX_report_event_trillion_coin
+
+	is_triggered_only = yes
+
+	# Принять разрушение баланса ФРС как эталонную "Ошибку Логики"
+	option = {
+		name = bern_econ.1.a
+		add_to_variable = { var = BERN_logic_error_progress value = 10 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		add_to_variable = { var = BERN_global_gold_flight value = 1.2 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 1.5 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Задействовать буферные свопы Валютного стабилизационного фонда (ESF)
+	option = {
+		name = bern_econ.1.b
+		subtract_from_variable = { var = BERN_esf_slush_fund_b value = 15 }
+		add_to_variable = { var = BERN_debt_ceiling_headroom value = 4 }
+		subtract_from_variable = { var = BERN_seigniorage_inflation value = 0.5 }
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { inflation_var_temp = -0.015 }
+			add_inflation = yes
+		}
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
+		clamp_variable = { var = BERN_seigniorage_inflation min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 2. Бастион ФРС отказывается принимать платиновую монету (отсутствие императивной нормы по Селгину)
+country_event = {
+	id = bern_econ.2
+	title = bern_econ.2.t
+	desc = bern_econ.2.d
+	picture = GFX_report_event_bern_cook_fed_hearing
+
+	is_triggered_only = yes
+
+	# Активировать резервный эксплойт: 30-летние премиальные облигации 31 U.S.C. § 3101(b)
+	option = {
+		name = bern_econ.2.a
+		BERN_issue_premium_bonds_effect = yes
+	}
+
+	# Бросить Дланор А. Нокс на ускоренную зачистку FOMC по процедуре Cook
+	option = {
+		name = bern_econ.2.b
+		add_political_power = -40
+		add_to_variable = { var = BERN_fomc_compliance value = 20 }
+		add_to_variable = { var = BERN_red_truth_dossiers value = 2 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 8 }
+		clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 3. Премиальные облигации и бессрочные консоли по 31 U.S.C. § 3101(b)
+country_event = {
+	id = bern_econ.3
+	title = bern_econ.3.t
+	desc = bern_econ.3.d
+	picture = GFX_report_event_bern_premium_bonds
+
+	is_triggered_only = yes
+
+	# Выпуск 30-летних облигаций со 100% купоном ($16,64 млрд за $1 млрд лимита)
+	option = {
+		name = bern_econ.3.a
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { income_var_temp = 240 }
+			add_income = yes
+			set_temp_variable = { debt_var_temp = 15 }
+			add_debt = yes
+			set_temp_variable = { inflation_var_temp = 0.015 }
+			add_inflation = yes
+		}
+		add_to_variable = { var = BERN_debt_ceiling_headroom value = 16.6 }
+		add_to_variable = { var = BERN_fed_deferred_asset_b value = 4.5 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 1.8 }
+		add_to_variable = { var = BERN_global_gold_flight value = 1.2 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Выпуск бессрочных консолей с купоном 50% ($11,11 млрд за $1 млрд лимита)
+	option = {
+		name = bern_econ.3.b
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { income_var_temp = 160 }
+			add_income = yes
+			set_temp_variable = { debt_var_temp = 10 }
+			add_debt = yes
+		}
+		add_stability = 0.02
+		add_to_variable = { var = BERN_debt_ceiling_headroom value = 11.1 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 0.9 }
+		add_to_variable = { var = BERN_global_gold_flight value = 0.7 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 3 }
+		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 4. Потолок $41,1 трлн (OBBBA) и Контр-Истина Раздела 4 Четырнадцатой поправки
+country_event = {
+	id = bern_econ.4
+	title = bern_econ.4.t
+	desc = bern_econ.4.d
+	picture = GFX_report_event_bern_premium_bonds
+
+	is_triggered_only = yes
+
+	# Провозгласить "Действительность государственного долга" как Красную Истину
+	option = {
+		name = bern_econ.4.a
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { debt_var_temp = 250 }
+			add_debt = yes
+		}
+		set_variable = { var = BERN_debt_ceiling_headroom value = 25 }
+		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
+		add_to_variable = { var = BERN_purple_contradictions value = 3 }
+		add_to_variable = { var = BERN_logic_error_progress value = 10 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 2.5 }
+		add_to_variable = { var = BERN_global_gold_flight value = 2.0 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 12 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Задержать купонный платеж на 4 дня (Оружейный технический дефолт ISDA)
+	option = {
+		name = bern_econ.4.b
+		BERN_trigger_repo_default_effect = yes
+		country_event = { id = bern_econ.5 days = 2 }
+	}
+}
+
+# 5. Детонация ISDA CDS (3-дневный льготный период) и клиринга Трежерис-Репо
+country_event = {
+	id = bern_econ.5
+	title = bern_econ.5.t
+	desc = bern_econ.5.d
+	picture = GFX_report_event_bern_repo_default
+
+	is_triggered_only = yes
+
+	# Экстренное принуждение клиринга OFR/DTCC через мандаты DPA и ESF
+	option = {
+		name = bern_econ.5.a
+		subtract_from_variable = { var = BERN_esf_slush_fund_b value = 20 }
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { inflation_var_temp = 0.025 }
+			add_inflation = yes
+		}
+		add_to_variable = { var = BERN_logic_error_progress value = 8 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Позволить держателям евро-CDS и cheapest-to-deliver бумаг разрушить безрисковый эталон
+	option = {
+		name = bern_econ.5.b
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 4.2 }
+		add_to_variable = { var = BERN_global_gold_flight value = 3.4 }
+		add_to_variable = { var = BERN_schelling_brinkmanship_risk value = 15 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 20 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_schelling_brinkmanship_risk min = 0 max = 99.99996 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 6. «Карманная аннуляция» в полночь 30 сентября (AIDS Vaccine & GAO B-338788)
+country_event = {
+	id = bern_econ.6
+	title = bern_econ.6.t
+	desc = bern_econ.6.d
+	picture = GFX_report_event_bern_pocket_midnight
+
+	is_triggered_only = yes
+
+	# Сжечь срочные ассигнования за 25-дневным лагом GAO (2 U.S.C. § 687)
+	option = {
+		name = bern_econ.6.a
+		BERN_burn_congressional_appropriations_effect = yes
+	}
+
+	# Перенаправить сгорающие лимиты в Валютный стабилизационный фонд (ESF § 5302)
+	option = {
+		name = bern_econ.6.b
+		add_to_variable = { var = BERN_esf_slush_fund_b value = 25 }
+		add_to_variable = { var = BERN_red_truth_dossiers value = 2 }
+		add_to_variable = { var = BERN_duct_tape_seal_integrity value = 10 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 8 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 7. Ротация тарифов после краха IEEPA: Воскрешение Секции 338 Закона Смута — Хоули (1930)
+country_event = {
+	id = bern_econ.7
+	title = bern_econ.7.t
+	desc = bern_econ.7.d
+	picture = GFX_report_event_bern_section_338
+
+	is_triggered_only = yes
+
+	# Полное введение Секции 338 (19 U.S.C. § 1338): 50% пошлины, конфискация и санкции против третьих стран
+	option = {
+		name = bern_econ.7.a
+		set_variable = { var = BERN_tariff_stage value = 4 }
+		if = {
+			limit = { NOT = { has_idea = BERN_section_338_smoot_hawley_idea } }
+			add_ideas = BERN_section_338_smoot_hawley_idea
+		}
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 2.6 }
+		add_to_variable = { var = BERN_global_gold_flight value = 2.1 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 14 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		every_country = {
+			limit = {
+				OR = {
+					tag = CAN
+					tag = MEX
+					tag = GER
+					tag = FRA
+					tag = ENG
+					tag = JAP
+				}
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+			ROOT = {
+				send_embargo = PREV
+			}
+			add_timed_idea = {
+				idea = BERN_section_338_trade_shock_debuff
+				days = 240
+			}
+			add_opinion_modifier = {
+				target = ROOT
+				modifier = BERN_section_338_tariff_shock_opinion
+			}
+		}
+		if = {
+			limit = { NOT = { has_country_flag = BERN_gold_cartel_retaliation_fired } }
+			set_country_flag = BERN_gold_cartel_retaliation_fired
+			country_event = { id = bern_econ.11 days = 4 }
+		}
+		if = {
+			limit = { NOT = { has_global_flag = BERN_news_4_fired } }
+			set_global_flag = BERN_news_4_fired
+			news_event = { id = bern_news.4 days = 1 }
+		}
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Ограничиться Секциями 232 / 301 под прикрытием прецедентов Algonquin и AIIS
+	option = {
+		name = bern_econ.7.b
+		set_variable = { var = BERN_tariff_stage value = 3 }
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { income_var_temp = 80 }
+			add_income = yes
+		}
+		add_to_variable = { var = BERN_fomc_compliance value = 5 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 0.8 }
+		add_to_variable = { var = BERN_global_gold_flight value = 0.5 }
+		clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 8. Бегство центробанков из трежерис в физическое золото (COFER Q2 2026 & OFAC Указ № 14114)
+country_event = {
+	id = bern_econ.8
+	title = bern_econ.8.t
+	desc = bern_econ.8.d
+	picture = GFX_report_event_bern_gold_flight
+
+	is_triggered_only = yes
+
+	# Усилить вторичные санкции OFAC против иностранных банков по модели Указа № 14114
+	option = {
+		name = bern_econ.8.a
+		add_named_threat = {
+			threat = 5
+			name = BERN_ofac_secondary_threat
+		}
+		subtract_from_variable = { var = BERN_esf_slush_fund_b value = 18 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 3.8 }
+		add_to_variable = { var = BERN_global_gold_flight value = 3.2 }
+		add_to_variable = { var = BERN_logic_error_progress value = 10 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Погрузиться в созерцание распада долларовой монополии как угасающей "Иллюзии Ведьмы"
+	option = {
+		name = bern_econ.8.b
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 5.0 }
+		add_to_variable = { var = BERN_global_gold_flight value = 4.2 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 16 }
+		add_to_variable = { var = BERN_red_truth_dossiers value = 2 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 9. Ночное заседание ФРС Нью-Йорка: принудительное подавление ставки стерилизации IORB / ON RRP
+country_event = {
+	id = bern_econ.9
+	title = bern_econ.9.t
+	desc = bern_econ.9.d
+	picture = GFX_report_event_bern_iorb_fed_ledger
+
+	is_triggered_only = yes
+
+	# Зафиксировать потолок ставки IORB директивно, заморозив учет убытков H.4.1
+	option = {
+		name = bern_econ.9.a
+		set_country_flag = BERN_iorb_suppressed_flag
+		add_to_variable = { var = BERN_seigniorage_inflation value = 8 }
+		subtract_from_variable = { var = BERN_fed_deferred_asset_b value = 25 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 2.4 }
+		add_to_variable = { var = BERN_global_gold_flight value = 2.0 }
+		add_to_variable = { var = BERN_logic_error_progress value = 7 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { inflation_var_temp = 0.02 }
+			add_inflation = yes
+			set_temp_variable = { income_var_temp = 120 }
+			add_income = yes
+		}
+		clamp_variable = { var = BERN_seigniorage_inflation min = 0 max = 100 }
+		clamp_variable = { var = BERN_fed_deferred_asset_b min = 0 max = 5000 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Покрыть текущий разрыв H.4.1 прямым займом Казначейства через счет TGA и свопы ESF
+	option = {
+		name = bern_econ.9.b
+		subtract_from_variable = { var = BERN_esf_slush_fund_b value = 20 }
+		subtract_from_variable = { var = BERN_fed_deferred_asset_b value = 35 }
+		subtract_from_variable = { var = BERN_fomc_compliance value = 5 }
+		add_to_variable = { var = BERN_debt_ceiling_headroom value = 3 }
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { debt_var_temp = 180 }
+			add_debt = yes
+		}
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_fed_deferred_asset_b min = 0 max = 5000 }
+		clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 10. Кризис в Суде международной торговли (CIT): иски импортеров на $100B+ возвратов по IEEPA
+country_event = {
+	id = bern_econ.10
+	title = bern_econ.10.t
+	desc = bern_econ.10.d
+	picture = GFX_report_event_bern_cit_customs_refund
+
+	is_triggered_only = yes
+
+	# Переквалифицировать сборы IEEPA в таможенные залоги по Секции 338 и затянуть процесс в пустоте апелляций
+	option = {
+		name = bern_econ.10.a
+		set_country_flag = BERN_cit_refund_event_fired
+		add_political_power = 65
+		add_to_variable = { var = BERN_wto_void_appeals value = 2 }
+		add_to_variable = { var = BERN_esf_slush_fund_b value = 25 }
+		add_to_variable = { var = BERN_logic_error_progress value = 8 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 1.6 }
+		add_to_variable = { var = BERN_global_gold_flight value = 1.4 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Выпустить целевые таможенные сертификаты зачета и избежать бегства торговых партнеров
+	option = {
+		name = bern_econ.10.b
+		set_country_flag = BERN_cit_refund_event_fired
+		subtract_from_variable = { var = BERN_debt_ceiling_headroom value = 2 }
+		add_to_variable = { var = BERN_usd_reserve_share value = 1.2 }
+		subtract_from_variable = { var = BERN_global_gold_flight value = 0.8 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = -6 }
+		add_to_variable = { var = BERN_existential_boredom value = 5 }
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { income_var_temp = -100 }
+			add_income = yes
+			set_temp_variable = { debt_var_temp = 100 }
+			add_debt = yes
+		}
+		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+
+# 11. Брюссельско-Пекинский золотой картель: ответное бегство от доллара после Секции 338
+country_event = {
+	id = bern_econ.11
+	title = bern_econ.11.t
+	desc = bern_econ.11.d
+	picture = GFX_report_event_bern_gold_flight
+
+	is_triggered_only = yes
+
+	# Позволить мировым ЦБ уйти в физическое золото, зафиксировав новые ставки пошлин Красной Истиной
+	option = {
+		name = bern_econ.11.a
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 4.0 }
+		add_to_variable = { var = BERN_global_gold_flight value = 4.5 }
+		add_to_variable = { var = BERN_logic_error_progress value = 6 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Задействовать своп-резервы ESF и вторичные санкции OFAC против расчетных центров
+	option = {
+		name = bern_econ.11.b
+		subtract_from_variable = { var = BERN_esf_slush_fund_b value = 20 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 1.5 }
+		add_to_variable = { var = BERN_global_gold_flight value = 1.5 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = 5 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}

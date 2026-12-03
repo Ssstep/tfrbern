@@ -189,6 +189,241 @@ ideas = {
 				surrender_limit = -0.10
 			}
 		}
+
+		# Новые духи и дебаффы рефакторинга «Космолёт 2.0» (Slaughter, DPA, ESF, § 338, Пакты, Репо, LOAC)
+		BERN_slaughter_at_will_idea = {
+			name = BERN_slaughter_at_will_idea
+			picture = schedule_policy_furniture
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.15
+				production_factory_efficiency_gain_factor = 0.10
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		BERN_dpa_priority_allocations_idea = {
+			name = BERN_dpa_priority_allocations_idea
+			picture = platinum_seigniorage
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.10
+				local_resources_factor = 0.15
+				conversion_cost_civ_to_mil_factor = -0.20
+			}
+		}
+
+		BERN_esf_secret_treasury_idea = {
+			name = BERN_esf_secret_treasury_idea
+			picture = pocket_rescissions
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+				production_speed_arms_factory_factor = 0.10
+				subversive_activites_upkeep = -0.25
+			}
+		}
+
+		BERN_section_338_smoot_hawley_idea = {
+			name = BERN_section_338_smoot_hawley_idea
+			picture = catbox_republic
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.12
+				production_speed_buildings_factor = 0.10
+				trade_opinion_factor = -0.45
+				consumer_goods_factor = 0.04
+			}
+		}
+
+		BERN_dollar_hegemony_collapse_idea = {
+			name = BERN_dollar_hegemony_collapse_idea
+			picture = existential_boredom
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.12
+				trade_opinion_factor = -0.60
+				local_resources_factor = -0.25
+				stability_factor = -0.15
+				industrial_capacity_factory = -0.15
+			}
+		}
+
+		BERN_repo_default_aftershock_idea = {
+			name = BERN_repo_default_aftershock_idea
+			picture = existential_boredom
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.12
+				consumer_goods_factor = 0.08
+				production_speed_buildings_factor = -0.15
+				political_power_factor = -0.10
+			}
+		}
+
+		BERN_kahn_nixon_doomsday_idea = {
+			name = BERN_kahn_nixon_doomsday_idea
+			picture = the_threat_that_leaves_chance
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.25
+				nuclear_production_factor = 0.40
+				command_power_gain_mult = 0.25
+				justify_war_goal_time = -0.35
+				army_attack_factor = 0.08
+			}
+		}
+
+		BERN_pacific_paper_treaty_debuff = {
+			name = BERN_pacific_paper_treaty_debuff
+			picture = glorious_ambiguity_nato
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = -0.15
+				political_power_factor = -0.15
+				ai_join_ally_desire_factor = -500
+				stability_factor = -0.08
+			}
+		}
+
+		BERN_korea_1954_reservation_debuff = {
+			name = BERN_korea_1954_reservation_debuff
+			picture = glorious_ambiguity_nato
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = -0.20
+				army_core_defence_factor = -0.10
+				political_power_gain = -0.15
+			}
+		}
+
+		BERN_rio_pact_veto_debuff = {
+			name = BERN_rio_pact_veto_debuff
+			picture = glorious_ambiguity_nato
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.12
+				war_support_factor = -0.12
+				ai_call_ally_desire_factor = -400
+			}
+		}
+
+		BERN_wto_multilateral_paralysis_debuff = {
+			name = BERN_wto_multilateral_paralysis_debuff
+			picture = red_truth_monopoly
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = -0.35
+				consumer_goods_factor = 0.05
+			}
+		}
+
+		BERN_zombie_nato_paralysis_idea = {
+			name = BERN_zombie_nato_paralysis_idea
+			picture = glorious_ambiguity_nato
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				political_power_factor = -0.15
+				war_support_factor = -0.15
+				ai_call_ally_desire_factor = -600
+				ai_join_ally_desire_factor = -600
+				mobilization_speed = -0.15
+			}
+		}
+
+		BERN_euro_emergency_defense_idea = {
+			name = BERN_euro_emergency_defense_idea
+			picture = knox_inquisition
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.15
+				industrial_capacity_factory = 0.10
+				war_support_factor = 0.12
+				conscription_factor = 0.08
+				stability_factor = -0.05
+			}
+		}
+
+		BERN_sov_opportunity_idea = {
+			name = BERN_sov_opportunity_idea
+			picture = the_threat_that_leaves_chance
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.10
+				justify_war_goal_time = -0.25
+				planning_speed = 0.15
+				army_attack_factor = 0.10
+			}
+		}
+
+		BERN_pacific_remilitarization_idea = {
+			name = BERN_pacific_remilitarization_idea
+			picture = schedule_policy_furniture
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.15
+				production_speed_arms_factory_factor = 0.12
+				production_speed_dockyard_factor = 0.15
+				conscription_factor = 0.10
+				stability_factor = -0.06
+			}
+		}
+
+		BERN_prc_strait_opportunity_idea = {
+			name = BERN_prc_strait_opportunity_idea
+			picture = red_truth_monopoly
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				amphibious_invasion = 0.15
+				invasion_preparation = -0.20
+				justify_war_goal_time = -0.25
+				war_support_factor = 0.08
+				industrial_capacity_dockyard = 0.10
+			}
+		}
+
+		BERN_section_338_trade_shock_debuff = {
+			name = BERN_section_338_trade_shock_debuff
+			picture = existential_boredom
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.08
+				industrial_capacity_factory = -0.12
+				production_speed_buildings_factor = -0.10
+				trade_opinion_factor = -0.40
+			}
+		}
+
+		BERN_schelling_reparations_payer = {
+			name = BERN_schelling_reparations_payer
+			picture = pocket_rescissions
+			allowed = { always = yes }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.15
+				consumer_goods_factor = 0.10
+				political_power_factor = -0.20
+				war_support_factor = -0.15
+			}
+		}
 	}
 
 	# Кабинет Гейммастера (Слоты министров TFR)
@@ -292,27 +527,40 @@ ideas = {
 		}
 	}
 
-	intelligence_minister = {
-		BERN_erika_furudo_int = {
-			picture = erika_furudo
-			name = USA_erika_furudo
+	economic_minister = {
+		BERN_acting_substitute_eco = {
+			picture = acting_substitute_eco
+			name = BERN_acting_substitute_eco
 			allowed = {
 				always = yes
 			}
 			visible = {
 				has_country_flag = BERN_bernkastel_ruling_flag
-				NOT = { has_country_flag = BERN_erika_exiled_flag }
 			}
 			allowed_to_remove = {
 				always = yes
 			}
 			traits = {
-				trait_erika_white_house_counsel
+				trait_acting_treasury_seignior
 			}
-			modifier = {
-				agency_upgrade_time = -0.25
-				enemy_operative_detection_chance_factor = 0.35
-				decryption_factor = 0.25
+		}
+	}
+
+	intelligence_minister = {
+		BERN_ssvd_apparatus_int = {
+			picture = ssvd_apparatus
+			name = BERN_ssvd_apparatus_int
+			allowed = {
+				always = yes
+			}
+			visible = {
+				has_country_flag = BERN_bernkastel_ruling_flag
+			}
+			allowed_to_remove = {
+				always = yes
+			}
+			traits = {
+				trait_ssvd_panopticon_apparatus
 			}
 		}
 	}

@@ -1,0 +1,11 @@
+# Exclude development, tooling, and raw source assets from git archive / Workshop ZIP builds
+tools/ export-ignore
+gfx/leaders/USA/raw/ export-ignore
+gfx/interface/goals/raw/ export-ignore
+gfx/superevents/*_original.dds export-ignore
+gfx/source_sprites/ export-ignore
+scratch/ export-ignore
+AGENTS.md export-ignore
+.gitignore export-ignore
+.gitattributes export-ignore
+repomix-output.* export-ignore

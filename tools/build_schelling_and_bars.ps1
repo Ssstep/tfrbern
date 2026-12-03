@@ -3,9 +3,9 @@ Add-Type -AssemblyName System.Drawing
 $decDir = "c:\Users\ssste\Desktop\The fire rises Bernkastel USA\gfx\interface\decisions"
 $fmt = [System.Drawing.Imaging.ImageFormat]::Png
 
-# 1. bern_schelling_bg.png (500x410) - High-tech USSTRATCOM DEFCON War Room CRT screen
+# 1. bern_schelling_bg.png (500x430) - High-tech USSTRATCOM DEFCON War Room CRT screen
 $w = 500
-$h = 410
+$h = 430
 $bmp = New-Object System.Drawing.Bitmap($w, $h, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
 $g = [System.Drawing.Graphics]::FromImage($bmp)
 $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
@@ -222,3 +222,39 @@ foreach ($entry in $leds.GetEnumerator()) {
     $lbmp.Dispose()
     Write-Host "Created $name"
 }
+
+# 7. bern_gui_btn_wide_purple.png (600x34 - 2 horizontal frames 300x34 matching noOfFrames = 2!)
+$bw = 600; $bh = 34; $fw = 300
+$wbmp = New-Object System.Drawing.Bitmap($bw, $bh, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+$wg = [System.Drawing.Graphics]::FromImage($wbmp)
+$wg.Clear([System.Drawing.Color]::Transparent)
+$wg.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+
+# Frame 1 (Normal): x=0..299
+$bg1 = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
+    [System.Drawing.PointF]::new(0, 0), [System.Drawing.PointF]::new(0, $bh),
+    [System.Drawing.Color]::FromArgb(255, 68, 22, 108),
+    [System.Drawing.Color]::FromArgb(255, 36, 10, 62)
+)
+$wg.FillRectangle($bg1, 1, 1, $fw - 2, $bh - 2); $bg1.Dispose()
+$pOuter1 = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(255, 190, 75, 245), 1)
+$wg.DrawRectangle($pOuter1, 1, 1, $fw - 3, $bh - 3); $pOuter1.Dispose()
+$pInner1 = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(140, 255, 60, 120), 1)
+$wg.DrawRectangle($pInner1, 3, 3, $fw - 7, $bh - 7); $pInner1.Dispose()
+
+# Frame 2 (Hover / Active): x=300..599
+$bg2 = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
+    [System.Drawing.PointF]::new($fw, 0), [System.Drawing.PointF]::new($fw, $bh),
+    [System.Drawing.Color]::FromArgb(255, 108, 34, 158),
+    [System.Drawing.Color]::FromArgb(255, 58, 16, 94)
+)
+$wg.FillRectangle($bg2, $fw + 1, 1, $fw - 2, $bh - 2); $bg2.Dispose()
+$pOuter2 = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(255, 255, 215, 95), 1)
+$wg.DrawRectangle($pOuter2, $fw + 1, 1, $fw - 3, $bh - 3); $pOuter2.Dispose()
+$pInner2 = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(190, 255, 130, 255), 1)
+$wg.DrawRectangle($pInner2, $fw + 3, 3, $fw - 7, $bh - 7); $pInner2.Dispose()
+
+$wg.Dispose()
+$wbmp.Save("$decDir\bern_gui_btn_wide_purple.png", $fmt)
+$wbmp.Dispose()
+Write-Host "Created bern_gui_btn_wide_purple.png (600x34 horizontal 2-frame)"

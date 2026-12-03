@@ -4,7 +4,9 @@ guiTypes = {
 		position = { x = 0 y = 0 }
 		size = { width = 510 height = 790 }
 
-		# Главная фоновая иллюстрация: Купол Капитолия, Столпы Власти, Лоток и Нижняя Матрица Доски
+		# =====================================================================
+		# ВКЛАДКА I: АРХИТЕКТУРА ИСПОЛНИТЕЛЬНОЙ ВЛАСТИ (ПЛОСКИЙ КОНТЕЙНЕР)
+		# =====================================================================
 		iconType = {
 			name = "catbox_grand_bg"
 			spriteType = "GFX_bern_gui_catbox_grand_bg"
@@ -12,73 +14,47 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
-		# =====================================================================
-		# ЯРУС I: ВЕРШИНА ВЛАСТИ — ГЕЙММАСТЕР И МЕТА-ИНДИКАТОРЫ
-		# =====================================================================
-
-		# Портрет Гейммастера (Фредерика Бернкастель) на фоне Купола Капитолия
-		containerWindowType = {
-			name = "bernkastel_president_box"
+		iconType = {
+			name = "bernkastel_portrait"
+			spriteType = "GFX_portrait_frederica_bernkastel_small"
 			position = { x = 210 y = 50 }
-			size = { width = 80 height = 96 }
-
-			iconType = {
-				name = "bernkastel_portrait"
-				spriteType = "GFX_portrait_frederica_bernkastel_small"
-				position = { x = 0 y = 0 }
-				pdx_tooltip = "BERN_GUI_GAMEMASTER_TT"
-			}
+			pdx_tooltip = "BERN_GUI_GAMEMASTER_TT"
 		}
 
-		# Левый мета-индикатор: Экзистенциальная Скука Ведьмы
-		containerWindowType = {
-			name = "boredom_meta_box"
-			position = { x = 12 y = 75 }
-			size = { width = 185 height = 50 }
-
-			iconType = {
-				name = "boredom_icon"
-				spriteType = "GFX_decision_boredom"
-				position = { x = 4 y = 5 }
-			}
-
-			instantTextBoxType = {
-				name = "boredom_readout_box"
-				position = { x = 32 y = 2 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_BOREDOM_READOUT"
-				maxWidth = 150
-				maxHeight = 44
-				format = left
-				pdx_tooltip = "BERN_GUI_BOREDOM_TT"
-			}
+		iconType = {
+			name = "boredom_icon"
+			spriteType = "GFX_decision_boredom"
+			position = { x = 16 y = 80 }
 		}
 
-		# Правый мета-индикатор: Логическая Ошибка (Замыкание Кошачьего Ящика)
-		containerWindowType = {
-			name = "logic_error_meta_box"
-			position = { x = 312 y = 75 }
-			size = { width = 185 height = 50 }
-
-			iconType = {
-				name = "logic_error_icon"
-				spriteType = "GFX_decision_void_ab_initio"
-				position = { x = 4 y = 5 }
-			}
-
-			instantTextBoxType = {
-				name = "logic_error_readout_box"
-				position = { x = 32 y = 2 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_LOGIC_ERROR_READOUT"
-				maxWidth = 150
-				maxHeight = 44
-				format = left
-				pdx_tooltip = "BERN_GUI_LOGIC_ERROR_TT"
-			}
+		instantTextBoxType = {
+			name = "boredom_readout_box"
+			position = { x = 44 y = 77 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_BOREDOM_READOUT"
+			maxWidth = 150
+			maxHeight = 44
+			format = left
+			pdx_tooltip = "BERN_GUI_BOREDOM_TT"
 		}
 
-		# Шапка-баннер под куполом Капитолия
+		iconType = {
+			name = "logic_error_icon"
+			spriteType = "GFX_decision_void_ab_initio"
+			position = { x = 316 y = 80 }
+		}
+
+		instantTextBoxType = {
+			name = "logic_error_readout_box"
+			position = { x = 344 y = 77 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_LOGIC_ERROR_READOUT"
+			maxWidth = 150
+			maxHeight = 44
+			format = left
+			pdx_tooltip = "BERN_GUI_LOGIC_ERROR_TT"
+		}
+
 		instantTextBoxType = {
 			name = "president_banner_title"
 			position = { x = 50 y = 186 }
@@ -90,441 +66,744 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
-		# Центральный индикатор под куполом: Антимагический Токсин
-		containerWindowType = {
-			name = "toxin_meta_box"
-			position = { x = 125 y = 212 }
-			size = { width = 260 height = 22 }
+		instantTextBoxType = {
+			name = "toxin_text"
+			position = { x = 132 y = 213 }
+			font = "hoi_16mbs"
+			text = "BERN_TEL_TOXIN_TEXT"
+			maxWidth = 252
+			maxHeight = 20
+			pdx_tooltip = "BERN_TEL_TOXIN_TT"
+		}
 
-			iconType = {
-				name = "toxin_led"
-				spriteType = "GFX_bern_led_purple"
-				position = { x = 2 y = 2 }
-			}
+		# --- 1. СТОЛП: ЭРИКА ФУРУДО ---
+		iconType = {
+			name = "erika_portrait"
+			spriteType = "GFX_bern_gui_portrait_erika"
+			position = { x = 56 y = 244 }
+			pdx_tooltip = "BERN_GUI_ERIKA_TT"
+		}
+		iconType = {
+			name = "erika_voided_overlay"
+			spriteType = "GFX_bern_void_ab_initio_stamp"
+			position = { x = 36 y = 258 }
+			pdx_tooltip = "BERN_GUI_ERIKA_VOIDED_TT"
+		}
+		instantTextBoxType = {
+			name = "erika_pillar_label"
+			position = { x = 22 y = 334 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_ERIKA_LABEL"
+			maxWidth = 148
+			maxHeight = 18
+			format = center
+		}
+		instantTextBoxType = {
+			name = "erika_meter_readout"
+			position = { x = 22 y = 352 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_ERIKA_METER_TEXT"
+			maxWidth = 148
+			maxHeight = 18
+			format = center
+			pdx_tooltip = "BERN_GUI_ERIKA_TT"
+		}
+		instantTextBoxType = {
+			name = "erika_contra_txt"
+			position = { x = 22 y = 372 }
+			font = "hoi_16mbs"
+			text = "BERN_TEL_CONTRADICTIONS_TEXT"
+			maxWidth = 148
+			maxHeight = 18
+			format = center
+			pdx_tooltip = "BERN_TEL_CONTRADICTIONS_TT"
+		}
+		buttonType = {
+			name = "erika_action_btn"
+			position = { x = 31 y = 396 }
+			spriteType = "GFX_bern_gui_btn_blue"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_GUI_BTN_DUCT_TAPE"
+			pdx_tooltip = "BERN_GUI_BTN_DUCT_TAPE_TT"
+			clicksound = click_default
+		}
 
-			instantTextBoxType = {
-				name = "toxin_text"
-				position = { x = 22 y = 1 }
-				font = "hoi_16mbs"
-				text = "BERN_TEL_TOXIN_TEXT"
-				maxWidth = 236
-				maxHeight = 20
-				pdx_tooltip = "BERN_TEL_TOXIN_TT"
-			}
+		# --- 2. СТОЛП: ДЛАНОР А. НОКС ---
+		iconType = {
+			name = "dlanor_portrait"
+			spriteType = "GFX_bern_gui_portrait_dlanor"
+			position = { x = 220 y = 244 }
+			pdx_tooltip = "BERN_GUI_DLANOR_TT"
+		}
+		instantTextBoxType = {
+			name = "dlanor_pillar_label"
+			position = { x = 186 y = 334 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_DLANOR_LABEL"
+			maxWidth = 148
+			maxHeight = 18
+			format = center
+		}
+		instantTextBoxType = {
+			name = "dlanor_meter_readout"
+			position = { x = 186 y = 352 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_DLANOR_METER_TEXT"
+			maxWidth = 148
+			maxHeight = 18
+			format = center
+			pdx_tooltip = "BERN_GUI_DLANOR_TT"
+		}
+		instantTextBoxType = {
+			name = "dlanor_egan_txt"
+			position = { x = 186 y = 372 }
+			font = "hoi_16mbs"
+			text = "BERN_TEL_RED_TRUTH_TEXT"
+			maxWidth = 148
+			maxHeight = 18
+			format = center
+			pdx_tooltip = "BERN_TEL_RED_TRUTH_TT"
+		}
+		buttonType = {
+			name = "dlanor_action_btn"
+			position = { x = 195 y = 396 }
+			spriteType = "GFX_bern_gui_btn_red"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_GUI_BTN_KNOX_VERDICT"
+			pdx_tooltip = "BERN_GUI_BTN_KNOX_VERDICT_TT"
+			clicksound = click_default
+		}
+
+		# --- 3. СТОЛП: УИЛЛАРД Х. РАЙТ ---
+		iconType = {
+			name = "willard_portrait"
+			spriteType = "GFX_bern_gui_portrait_willard"
+			position = { x = 384 y = 244 }
+			pdx_tooltip = "BERN_GUI_WILLARD_TT"
+		}
+		iconType = {
+			name = "willard_voided_overlay"
+			spriteType = "GFX_bern_void_ab_initio_stamp"
+			position = { x = 364 y = 258 }
+			pdx_tooltip = "BERN_GUI_WILLARD_VOIDED_TT"
+		}
+		instantTextBoxType = {
+			name = "willard_pillar_label"
+			position = { x = 350 y = 334 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_WILLARD_LABEL"
+			maxWidth = 148
+			maxHeight = 18
+			format = center
+		}
+		instantTextBoxType = {
+			name = "willard_meter_readout"
+			position = { x = 350 y = 352 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_WILLARD_METER_TEXT"
+			maxWidth = 148
+			maxHeight = 18
+			format = center
+			pdx_tooltip = "BERN_GUI_WILLARD_TT"
+		}
+		instantTextBoxType = {
+			name = "willard_fair_txt"
+			position = { x = 350 y = 372 }
+			font = "hoi_16mbs"
+			text = "BERN_TEL_WILLARD_TEXT"
+			maxWidth = 148
+			maxHeight = 18
+			format = center
+			pdx_tooltip = "BERN_TEL_WILLARD_TT"
+		}
+		buttonType = {
+			name = "willard_action_btn"
+			position = { x = 359 y = 396 }
+			spriteType = "GFX_bern_gui_btn_grey"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_GUI_BTN_VAN_DINE"
+			pdx_tooltip = "BERN_GUI_BTN_VAN_DINE_TT"
+			clicksound = click_default
+		}
+
+		# --- ЯРУС III: ШАХМАТНЫЙ ЛОТОК И КЛЕР ---
+		iconType = {
+			name = "clair_portrait"
+			spriteType = "GFX_bern_gui_portrait_clair"
+			position = { x = 18 y = 454 }
+			pdx_tooltip = "BERN_GUI_CLAIR_TT"
+		}
+		instantTextBoxType = {
+			name = "tray_header_title"
+			position = { x = 102 y = 447 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_TRAY_TITLE"
+			maxWidth = 382
+			maxHeight = 20
+			format = left
+		}
+		instantTextBoxType = {
+			name = "meter_furniture_txt"
+			position = { x = 102 y = 472 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_METER_FURNITURE_TEXT"
+			maxWidth = 280
+			maxHeight = 20
+			format = left
+			pdx_tooltip = "BERN_GUI_FURNITURE_TT"
+		}
+		instantTextBoxType = {
+			name = "meter_cabinet_txt"
+			position = { x = 102 y = 497 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_METER_CABINET_TEXT"
+			maxWidth = 280
+			maxHeight = 20
+			format = left
+			pdx_tooltip = "BERN_GUI_FVRA_ACTING_TT"
+		}
+		instantTextBoxType = {
+			name = "meter_void_txt"
+			position = { x = 102 y = 522 }
+			font = "hoi_16mbs"
+			text = "BERN_GUI_METER_VOID_TEXT"
+			maxWidth = 280
+			maxHeight = 20
+			format = left
+			pdx_tooltip = "BERN_GUI_FVRA_TRAY_TT"
+		}
+		buttonType = {
+			name = "tumbler_furniture_btn"
+			position = { x = 397 y = 470 }
+			quadTextureSprite = "GFX_bern_tumbler_purple"
+			buttonFont = "hoi_16mbs"
+			buttonText = ""
+			pdx_tooltip = "BERN_TUMBLER_FURNITURE_TT"
+			clicksound = click_default
+		}
+		buttonType = {
+			name = "purge_tray_btn"
+			position = { x = 384 y = 504 }
+			spriteType = "GFX_bern_gui_btn_purple"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_GUI_BTN_VOID_PURGE"
+			pdx_tooltip = "BERN_GUI_BTN_VOID_PURGE_TT"
+			clicksound = click_default
+		}
+
+		# --- ЯРУС IV: НИЖНЯЯ МАТРИЦА ДОСКИ ---
+		instantTextBoxType = {
+			name = "mat_core_txt"
+			position = { x = 22 y = 572 }
+			font = "hoi_16mbs"
+			text = "BERN_TEL_MAIN_CORE_TEXT"
+			maxWidth = 372
+			maxHeight = 22
+			pdx_tooltip = "BERN_TEL_MAIN_CORE_TT"
+		}
+		buttonType = {
+			name = "tumbler_core_btn"
+			position = { x = 402 y = 571 }
+			quadTextureSprite = "GFX_bern_tumbler_blue"
+			buttonFont = "hoi_16mbs"
+			buttonText = ""
+			pdx_tooltip = "BERN_TUMBLER_CORE_TT"
+			clicksound = click_default
+		}
+
+		instantTextBoxType = {
+			name = "mat_pead_txt"
+			position = { x = 22 y = 615 }
+			font = "hoi_16mbs"
+			text = "BERN_TEL_PEADS_TEXT"
+			maxWidth = 372
+			maxHeight = 22
+			pdx_tooltip = "BERN_TEL_PEADS_TT"
+		}
+		buttonType = {
+			name = "tumbler_pead_btn"
+			position = { x = 402 y = 613 }
+			quadTextureSprite = "GFX_bern_tumbler_purple"
+			buttonFont = "hoi_16mbs"
+			buttonText = ""
+			pdx_tooltip = "BERN_TUMBLER_PEAD_TT"
+			clicksound = click_default
+		}
+
+		instantTextBoxType = {
+			name = "mat_mint_txt"
+			position = { x = 22 y = 657 }
+			font = "hoi_16mbs"
+			text = "BERN_TEL_PLATINUM_COMBINED_TEXT"
+			maxWidth = 372
+			maxHeight = 22
+			pdx_tooltip = "BERN_TEL_PLATINUM_TT"
+		}
+		buttonType = {
+			name = "tumbler_mint_btn"
+			position = { x = 402 y = 655 }
+			quadTextureSprite = "GFX_bern_tumbler_gold"
+			buttonFont = "hoi_16mbs"
+			buttonText = ""
+			pdx_tooltip = "BERN_TUMBLER_MINT_TT"
+			clicksound = click_default
+		}
+
+		instantTextBoxType = {
+			name = "mat_impound_txt"
+			position = { x = 22 y = 699 }
+			font = "hoi_16mbs"
+			text = "BERN_TEL_IMPOUND_COMBINED_TEXT"
+			maxWidth = 372
+			maxHeight = 22
+			pdx_tooltip = "BERN_TEL_IMPOUND_TT"
+		}
+		buttonType = {
+			name = "tumbler_impound_btn"
+			position = { x = 402 y = 697 }
+			quadTextureSprite = "GFX_bern_tumbler_purple"
+			buttonFont = "hoi_16mbs"
+			buttonText = ""
+			pdx_tooltip = "BERN_TUMBLER_IMPOUND_TT"
+			clicksound = click_default
+		}
+
+		instantTextBoxType = {
+			name = "mat_schelling_txt"
+			position = { x = 22 y = 741 }
+			font = "hoi_16mbs"
+			text = "BERN_TEL_SCHELLING_TEXT"
+			maxWidth = 372
+			maxHeight = 22
+			pdx_tooltip = "BERN_TEL_SCHELLING_TT"
+		}
+		buttonType = {
+			name = "tumbler_schelling_btn"
+			position = { x = 402 y = 739 }
+			quadTextureSprite = "GFX_bern_tumbler_red"
+			buttonFont = "hoi_16mbs"
+			buttonText = ""
+			pdx_tooltip = "BERN_TUMBLER_SCHELLING_TT"
+			clicksound = click_default
 		}
 
 		# =====================================================================
-		# ЯРУС II: ТРИ СТОЛПА ИНКВИЗИЦИИ (ЭРИКА / ДЛАНОР / УИЛЛАРД)
+		# ВКЛАДКА II: КОНТУР ФРС, ГОСДОЛГА ($41.1 ТРЛН), COFER И ТАРИФОВ
 		# =====================================================================
-
-		# --- 1. ЛЕВЫЙ СТОЛП: ЭРИКА ФУРУДО (Синий Дом / Юрисконсульт и Детектив) ---
-		containerWindowType = {
-			name = "erika_pillar_container"
-			position = { x = 22 y = 240 }
-			size = { width = 148 height = 195 }
-
-			iconType = {
-				name = "erika_portrait"
-				spriteType = "GFX_bern_gui_portrait_erika"
-				position = { x = 34 y = 4 }
-				pdx_tooltip = "BERN_GUI_ERIKA_TT"
-			}
-
-			iconType = {
-				name = "erika_voided_overlay"
-				spriteType = "GFX_bern_void_ab_initio_stamp"
-				position = { x = 14 y = 18 }
-				pdx_tooltip = "BERN_GUI_ERIKA_VOIDED_TT"
-			}
-
-			instantTextBoxType = {
-				name = "erika_pillar_label"
-				position = { x = 0 y = 94 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_ERIKA_LABEL"
-				maxWidth = 148
-				maxHeight = 18
-				format = center
-			}
-
-			instantTextBoxType = {
-				name = "erika_meter_readout"
-				position = { x = 0 y = 112 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_ERIKA_METER_TEXT"
-				maxWidth = 148
-				maxHeight = 18
-				format = center
-				pdx_tooltip = "BERN_GUI_ERIKA_TT"
-			}
-
-			instantTextBoxType = {
-				name = "erika_contra_txt"
-				position = { x = 0 y = 132 }
-				font = "hoi_16mbs"
-				text = "BERN_TEL_CONTRADICTIONS_TEXT"
-				maxWidth = 148
-				maxHeight = 18
-				format = center
-				pdx_tooltip = "BERN_TEL_CONTRADICTIONS_TT"
-			}
-
-			buttonType = {
-				name = "erika_action_btn"
-				position = { x = 9 y = 156 }
-				spriteType = "GFX_bern_gui_btn_blue"
-				buttonFont = "hoi_16mbs"
-				buttonText = "BERN_GUI_BTN_DUCT_TAPE"
-				pdx_tooltip = "BERN_GUI_BTN_DUCT_TAPE_TT"
-				clicksound = click_default
-			}
+		iconType = {
+			name = "contours_econ_bg"
+			spriteType = "GFX_bern_gui_contours_econ_bg"
+			position = { x = 5 y = 0 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "econ_c1_title"
+			position = { x = 24 y = 50 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_FED_TITLE"
+			maxWidth = 452
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "econ_fed_loss_txt"
+			position = { x = 24 y = 72 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_FED_LOSS_TEXT"
+			maxWidth = 452
+			maxHeight = 38
+			format = left
+			pdx_tooltip = "BERN_HUD2_FED_LOSS_TT"
+		}
+		instantTextBoxType = {
+			name = "econ_fomc_txt"
+			position = { x = 24 y = 110 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_FOMC_TEXT"
+			maxWidth = 452
+			maxHeight = 38
+			format = left
+			pdx_tooltip = "BERN_HUD2_FOMC_TT"
+		}
+		instantTextBoxType = {
+			name = "econ_debt_txt"
+			position = { x = 24 y = 148 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_DEBT_TEXT"
+			maxWidth = 452
+			maxHeight = 38
+			format = left
+			pdx_tooltip = "BERN_HUD2_DEBT_TT"
+		}
+		instantTextBoxType = {
+			name = "econ_coin_status_txt"
+			position = { x = 24 y = 189 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_COIN_STATUS_TEXT"
+			maxWidth = 452
+			maxHeight = 24
+			format = center
+			pdx_tooltip = "BERN_HUD2_FOMC_TT"
 		}
 
-		# --- 2. ЦЕНТРАЛЬНЫЙ СТОЛП: ДЛАНОР А. НОКС (Красный Дом / Генеральный прокурор) ---
-		containerWindowType = {
-			name = "dlanor_pillar_container"
-			position = { x = 186 y = 240 }
-			size = { width = 148 height = 195 }
-
-			iconType = {
-				name = "dlanor_portrait"
-				spriteType = "GFX_bern_gui_portrait_dlanor"
-				position = { x = 34 y = 4 }
-				pdx_tooltip = "BERN_GUI_DLANOR_TT"
-			}
-
-			instantTextBoxType = {
-				name = "dlanor_pillar_label"
-				position = { x = 0 y = 94 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_DLANOR_LABEL"
-				maxWidth = 148
-				maxHeight = 18
-				format = center
-			}
-
-			instantTextBoxType = {
-				name = "dlanor_meter_readout"
-				position = { x = 0 y = 112 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_DLANOR_METER_TEXT"
-				maxWidth = 148
-				maxHeight = 18
-				format = center
-				pdx_tooltip = "BERN_GUI_DLANOR_TT"
-			}
-
-			instantTextBoxType = {
-				name = "dlanor_egan_txt"
-				position = { x = 0 y = 132 }
-				font = "hoi_16mbs"
-				text = "BERN_TEL_RED_TRUTH_TEXT"
-				maxWidth = 148
-				maxHeight = 18
-				format = center
-				pdx_tooltip = "BERN_TEL_RED_TRUTH_TT"
-			}
-
-			buttonType = {
-				name = "dlanor_action_btn"
-				position = { x = 9 y = 156 }
-				spriteType = "GFX_bern_gui_btn_red"
-				buttonFont = "hoi_16mbs"
-				buttonText = "BERN_GUI_BTN_KNOX_VERDICT"
-				pdx_tooltip = "BERN_GUI_BTN_KNOX_VERDICT_TT"
-				clicksound = click_default
-			}
+		instantTextBoxType = {
+			name = "econ_c2_title"
+			position = { x = 24 y = 231 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_COFER_TITLE"
+			maxWidth = 452
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "econ_usd_txt"
+			position = { x = 24 y = 254 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_USD_SHARE_TEXT"
+			maxWidth = 452
+			maxHeight = 38
+			format = left
+			pdx_tooltip = "BERN_HUD2_USD_TT"
+		}
+		instantTextBoxType = {
+			name = "econ_gold_txt"
+			position = { x = 24 y = 294 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_GOLD_FLIGHT_TEXT"
+			maxWidth = 452
+			maxHeight = 38
+			format = left
+			pdx_tooltip = "BERN_HUD2_GOLD_TT"
+		}
+		instantTextBoxType = {
+			name = "econ_tariff_txt"
+			position = { x = 24 y = 336 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_TARIFF_TEXT"
+			maxWidth = 452
+			maxHeight = 44
+			format = left
+			pdx_tooltip = "BERN_HUD2_TARIFF_TT"
+		}
+		instantTextBoxType = {
+			name = "econ_esf_txt"
+			position = { x = 24 y = 386 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_ESF_IMPOUND_TEXT"
+			maxWidth = 452
+			maxHeight = 44
+			format = left
+			pdx_tooltip = "BERN_HUD2_ESF_TT"
 		}
 
-		# --- 3. ПРАВЫЙ СТОЛП: УИЛЛАРД Х. РАЙТ (Серый Дом / Главный инспектор SSVD) ---
-		containerWindowType = {
-			name = "willard_pillar_container"
-			position = { x = 350 y = 240 }
-			size = { width = 148 height = 195 }
-
-			iconType = {
-				name = "willard_portrait"
-				spriteType = "GFX_bern_gui_portrait_willard"
-				position = { x = 34 y = 4 }
-				pdx_tooltip = "BERN_GUI_WILLARD_TT"
-			}
-
-			iconType = {
-				name = "willard_voided_overlay"
-				spriteType = "GFX_bern_void_ab_initio_stamp"
-				position = { x = 14 y = 18 }
-				pdx_tooltip = "BERN_GUI_WILLARD_VOIDED_TT"
-			}
-
-			instantTextBoxType = {
-				name = "willard_pillar_label"
-				position = { x = 0 y = 94 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_WILLARD_LABEL"
-				maxWidth = 148
-				maxHeight = 18
-				format = center
-			}
-
-			instantTextBoxType = {
-				name = "willard_meter_readout"
-				position = { x = 0 y = 112 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_WILLARD_METER_TEXT"
-				maxWidth = 148
-				maxHeight = 18
-				format = center
-				pdx_tooltip = "BERN_GUI_WILLARD_TT"
-			}
-
-			instantTextBoxType = {
-				name = "willard_fair_txt"
-				position = { x = 0 y = 132 }
-				font = "hoi_16mbs"
-				text = "BERN_TEL_WILLARD_TEXT"
-				maxWidth = 148
-				maxHeight = 18
-				format = center
-				pdx_tooltip = "BERN_TEL_WILLARD_TT"
-			}
-
-			buttonType = {
-				name = "willard_action_btn"
-				position = { x = 9 y = 156 }
-				spriteType = "GFX_bern_gui_btn_grey"
-				buttonFont = "hoi_16mbs"
-				buttonText = "BERN_GUI_BTN_VAN_DINE"
-				pdx_tooltip = "BERN_GUI_BTN_VAN_DINE_TT"
-				clicksound = click_default
-			}
+		instantTextBoxType = {
+			name = "econ_c3_title"
+			position = { x = 24 y = 462 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_ACTIONS_TITLE"
+			maxWidth = 452
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
 		}
-
-		# =====================================================================
-		# ЯРУС III: ШАХМАТНЫЙ ЛОТОК — SCHEDULE POLICY/CAREER И КЛЕР
-		# =====================================================================
-		containerWindowType = {
-			name = "chessboard_furniture_tray"
-			position = { x = 12 y = 442 }
-			size = { width = 486 height = 110 }
-
-			iconType = {
-				name = "clair_portrait"
-				spriteType = "GFX_bern_gui_portrait_clair"
-				position = { x = 6 y = 12 }
-				pdx_tooltip = "BERN_GUI_CLAIR_TT"
-			}
-
-			instantTextBoxType = {
-				name = "tray_header_title"
-				position = { x = 90 y = 6 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_TRAY_TITLE"
-				maxWidth = 380
-				maxHeight = 18
-				format = left
-			}
-
-			# Шкала 1: Статус «Мебели» Schedule F
-			instantTextBoxType = {
-				name = "meter_furniture_txt"
-				position = { x = 90 y = 28 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_METER_FURNITURE_TEXT"
-				maxWidth = 275
-				maxHeight = 18
-				format = left
-				pdx_tooltip = "BERN_GUI_FURNITURE_TT"
-			}
-
-			# Шкала 2: Вакансии FVRA / ИО Кабинета (5 U.S.C. § 3345)
-			instantTextBoxType = {
-				name = "meter_cabinet_txt"
-				position = { x = 90 y = 52 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_METER_CABINET_TEXT"
-				maxWidth = 275
-				maxHeight = 18
-				format = left
-				pdx_tooltip = "BERN_GUI_FVRA_ACTING_TT"
-			}
-
-			# Шкала 3: Ордера аннуляции Void Ab Initio (5 U.S.C. § 3348)
-			instantTextBoxType = {
-				name = "meter_void_txt"
-				position = { x = 90 y = 76 }
-				font = "hoi_16mbs"
-				text = "BERN_GUI_METER_VOID_TEXT"
-				maxWidth = 275
-				maxHeight = 18
-				format = left
-				pdx_tooltip = "BERN_GUI_FVRA_TRAY_TT"
-			}
-
-			# Активный тумблер селекции мебели
-			buttonType = {
-				name = "tumbler_furniture_btn"
-				position = { x = 385 y = 18 }
-				quadTextureSprite = "GFX_bern_tumbler_purple"
-				buttonFont = "hoi_16mbs"
-				buttonText = "BERN_TUMBLER_FURNITURE"
-				pdx_tooltip = "BERN_TUMBLER_FURNITURE_TT"
-				clicksound = click_default
-			}
-
-			# Кнопка сброса чиновников в Лоток Фигур (Void Ab Initio)
-			buttonType = {
-				name = "purge_tray_btn"
-				position = { x = 372 y = 54 }
-				spriteType = "GFX_bern_gui_btn_purple"
-				buttonFont = "hoi_16mbs"
-				buttonText = "BERN_GUI_BTN_VOID_PURGE"
-				pdx_tooltip = "BERN_GUI_BTN_VOID_PURGE_TT"
-				clicksound = click_default
-			}
+		instantTextBoxType = {
+			name = "econ_fomc_audit_desc"
+			position = { x = 24 y = 490 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_BTN1_DESC"
+			maxWidth = 312
+			maxHeight = 48
+			format = left
+			pdx_tooltip = "BERN_HUD2_BTN1_TT"
+		}
+		buttonType = {
+			name = "econ_fomc_audit_btn"
+			position = { x = 344 y = 496 }
+			spriteType = "GFX_bern_gui_btn_blue"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_HUD2_BTN1_LABEL"
+			pdx_tooltip = "BERN_HUD2_BTN1_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "econ_premium_bonds_desc"
+			position = { x = 24 y = 548 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_BTN2_DESC"
+			maxWidth = 312
+			maxHeight = 48
+			format = left
+			pdx_tooltip = "BERN_HUD2_BTN2_TT"
+		}
+		buttonType = {
+			name = "econ_premium_bonds_btn"
+			position = { x = 344 y = 554 }
+			spriteType = "GFX_bern_gui_btn_red"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_HUD2_BTN2_LABEL"
+			pdx_tooltip = "BERN_HUD2_BTN2_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "econ_esf_swap_desc"
+			position = { x = 24 y = 606 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_BTN3_DESC"
+			maxWidth = 312
+			maxHeight = 48
+			format = left
+			pdx_tooltip = "BERN_HUD2_BTN3_TT"
+		}
+		buttonType = {
+			name = "econ_esf_swap_btn"
+			position = { x = 344 y = 612 }
+			spriteType = "GFX_bern_gui_btn_purple"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_HUD2_BTN3_LABEL"
+			pdx_tooltip = "BERN_HUD2_BTN3_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "econ_fiscal_footnote"
+			position = { x = 24 y = 664 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD2_FISCAL_FOOTNOTE"
+			maxWidth = 456
+			maxHeight = 108
+			format = left
+			alwaystransparent = yes
 		}
 
 		# =====================================================================
-		# ЯРУС IV: ДОСКА СУДЕБ И АДМИНИСТРАТИВНАЯ МАТРИЦА ВЕДЬМЫ
+		# ВКЛАДКА III: БУМАЖНЫЕ СОЮЗЫ, ВТО/ООН И ЯДЕРНЫЙ БАРЬЕР NC3 / LOAC
 		# =====================================================================
-		containerWindowType = {
-			name = "grand_gameboard_matrix"
-			position = { x = 10 y = 558 }
-			size = { width = 490 height = 225 }
+		iconType = {
+			name = "contours_nc3_bg"
+			spriteType = "GFX_bern_gui_contours_nc3_bg"
+			position = { x = 5 y = 0 }
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "forpol_c1_title"
+			position = { x = 24 y = 50 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_ALLIANCES_TITLE"
+			maxWidth = 452
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "forpol_hollowing_txt"
+			position = { x = 24 y = 74 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_HOLLOWING_TEXT"
+			maxWidth = 452
+			maxHeight = 38
+			format = left
+			pdx_tooltip = "BERN_HUD3_HOLLOWING_TT"
+		}
+		instantTextBoxType = {
+			name = "forpol_treaties_txt"
+			position = { x = 24 y = 116 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_TREATIES_TEXT"
+			maxWidth = 452
+			maxHeight = 44
+			format = left
+			pdx_tooltip = "BERN_HUD3_TREATIES_TT"
+		}
+		instantTextBoxType = {
+			name = "forpol_wto_unsc_txt"
+			position = { x = 24 y = 166 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_WTO_UNSC_TEXT"
+			maxWidth = 452
+			maxHeight = 44
+			format = left
+			pdx_tooltip = "BERN_HUD3_WTO_TT"
+		}
 
-			# --- 1. Панель MAIN CORE (АНБ) ---
-			iconType = {
-				name = "mat_core_led"
-				spriteType = "GFX_bern_led_cyan"
-				position = { x = 6 y = 14 }
-			}
+		instantTextBoxType = {
+			name = "forpol_c2_title"
+			position = { x = 24 y = 231 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_NC3_TITLE"
+			maxWidth = 452
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "forpol_loac_txt"
+			position = { x = 24 y = 254 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_LOAC_TEXT"
+			maxWidth = 452
+			maxHeight = 38
+			format = left
+			pdx_tooltip = "BERN_HUD3_LOAC_TT"
+		}
+		instantTextBoxType = {
+			name = "forpol_combined_blade_txt"
+			position = { x = 24 y = 295 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_BLADE_SUM_TEXT"
+			maxWidth = 452
+			maxHeight = 26
+			format = left
+			pdx_tooltip = "BERN_HUD3_LOAC_TT"
+		}
+		instantTextBoxType = {
+			name = "forpol_schelling_txt"
+			position = { x = 24 y = 325 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_SCHELLING_TEXT"
+			maxWidth = 452
+			maxHeight = 38
+			format = left
+			pdx_tooltip = "BERN_TEL_SCHELLING_TT"
+		}
+		instantTextBoxType = {
+			name = "forpol_sole_auth_txt"
+			position = { x = 24 y = 367 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_NC3_DOCTRINE_TEXT"
+			maxWidth = 452
+			maxHeight = 68
+			format = left
+			alwaystransparent = yes
+		}
 
-			instantTextBoxType = {
-				name = "mat_core_txt"
-				position = { x = 28 y = 12 }
-				font = "hoi_16mbs"
-				text = "BERN_TEL_MAIN_CORE_TEXT"
-				maxWidth = 350
-				maxHeight = 20
-				pdx_tooltip = "BERN_TEL_MAIN_CORE_TT"
-			}
+		instantTextBoxType = {
+			name = "forpol_c3_title"
+			position = { x = 24 y = 462 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_ACTIONS_TITLE"
+			maxWidth = 452
+			maxHeight = 20
+			format = center
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "forpol_wto_desc"
+			position = { x = 24 y = 490 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_BTN1_DESC"
+			maxWidth = 312
+			maxHeight = 48
+			format = left
+			pdx_tooltip = "BERN_HUD3_BTN1_TT"
+		}
+		buttonType = {
+			name = "forpol_wto_void_btn"
+			position = { x = 344 y = 496 }
+			spriteType = "GFX_bern_gui_btn_purple"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_HUD3_BTN1_LABEL"
+			pdx_tooltip = "BERN_HUD3_BTN1_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "forpol_purge_desc"
+			position = { x = 24 y = 548 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_BTN2_DESC"
+			maxWidth = 312
+			maxHeight = 48
+			format = left
+			pdx_tooltip = "BERN_HUD3_BTN2_TT"
+		}
+		buttonType = {
+			name = "forpol_nc3_purge_btn"
+			position = { x = 344 y = 554 }
+			spriteType = "GFX_bern_gui_btn_red"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_HUD3_BTN2_LABEL"
+			pdx_tooltip = "BERN_HUD3_BTN2_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "forpol_willard_desc"
+			position = { x = 24 y = 606 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_BTN3_DESC"
+			maxWidth = 312
+			maxHeight = 48
+			format = left
+			pdx_tooltip = "BERN_HUD3_BTN3_TT"
+		}
+		buttonType = {
+			name = "forpol_loac_brief_btn"
+			position = { x = 344 y = 612 }
+			spriteType = "GFX_bern_gui_btn_grey"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_HUD3_BTN3_LABEL"
+			pdx_tooltip = "BERN_HUD3_BTN3_TT"
+			clicksound = click_default
+		}
+		instantTextBoxType = {
+			name = "forpol_endings_txt"
+			position = { x = 24 y = 664 }
+			font = "hoi_16mbs"
+			text = "BERN_HUD3_ENDINGS_TEXT"
+			maxWidth = 456
+			maxHeight = 112
+			format = left
+			alwaystransparent = yes
+		}
 
-			buttonType = {
-				name = "tumbler_core_btn"
-				position = { x = 392 y = 9 }
-				quadTextureSprite = "GFX_bern_tumbler_blue"
-				buttonFont = "hoi_16mbs"
-				buttonText = "BERN_TUMBLER_CORE"
-				pdx_tooltip = "BERN_TUMBLER_CORE_TT"
-				clicksound = click_default
-			}
+		# =====================================================================
+		# КНОПКИ ПЕРЕКЛЮЧЕНИЯ 3 ВКЛАДОК (ВСЕГДА ВИДИМЫ, ОДНОКАДРОВЫЕ + GLOW)
+		# =====================================================================
+		buttonType = {
+			name = "tab_btn_1"
+			position = { x = 12 y = 8 }
+			spriteType = "GFX_bern_gui_tab_1_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_GUI_TAB_1_LABEL"
+			pdx_tooltip = "BERN_GUI_TAB_1_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "tab_btn_1_glow"
+			spriteType = "GFX_bern_gui_tab_1_glow"
+			position = { x = 12 y = 8 }
+			alwaystransparent = yes
+		}
 
-			# --- 2. Панель Секретных Директив PEADs (FEMA) ---
-			iconType = {
-				name = "mat_pead_icon"
-				spriteType = "GFX_decision_pead"
-				position = { x = 4 y = 56 }
-			}
+		buttonType = {
+			name = "tab_btn_2"
+			position = { x = 175 y = 8 }
+			spriteType = "GFX_bern_gui_tab_2_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_GUI_TAB_2_LABEL"
+			pdx_tooltip = "BERN_GUI_TAB_2_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "tab_btn_2_glow"
+			spriteType = "GFX_bern_gui_tab_2_glow"
+			position = { x = 175 y = 8 }
+			alwaystransparent = yes
+		}
 
-			instantTextBoxType = {
-				name = "mat_pead_txt"
-				position = { x = 28 y = 56 }
-				font = "hoi_16mbs"
-				text = "BERN_TEL_PEADS_TEXT"
-				maxWidth = 350
-				maxHeight = 20
-				pdx_tooltip = "BERN_TEL_PEADS_TT"
-			}
-
-			buttonType = {
-				name = "tumbler_pead_btn"
-				position = { x = 392 y = 53 }
-				quadTextureSprite = "GFX_bern_tumbler_purple"
-				buttonFont = "hoi_16mbs"
-				buttonText = "BERN_TUMBLER_PEAD"
-				pdx_tooltip = "BERN_TUMBLER_PEAD_TT"
-				clicksound = click_default
-			}
-
-			# --- 3. Панель Платинового Сеньоража и Инфляции ---
-			iconType = {
-				name = "mat_mint_icon"
-				spriteType = "GFX_decision_trillion_coin"
-				position = { x = 4 y = 98 }
-			}
-
-			instantTextBoxType = {
-				name = "mat_mint_txt"
-				position = { x = 28 y = 98 }
-				font = "hoi_16mbs"
-				text = "BERN_TEL_PLATINUM_COMBINED_TEXT"
-				maxWidth = 350
-				maxHeight = 20
-				pdx_tooltip = "BERN_TEL_PLATINUM_TT"
-			}
-
-			buttonType = {
-				name = "tumbler_mint_btn"
-				position = { x = 392 y = 95 }
-				quadTextureSprite = "GFX_bern_tumbler_gold"
-				buttonFont = "hoi_16mbs"
-				buttonText = "BERN_TUMBLER_MINT"
-				pdx_tooltip = "BERN_TUMBLER_MINT_TT"
-				clicksound = click_default
-			}
-
-			# --- 4. Панель Заморозки ICA и Делегирования ---
-			iconType = {
-				name = "mat_impound_icon"
-				spriteType = "GFX_decision_void_ab_initio"
-				position = { x = 4 y = 140 }
-			}
-
-			instantTextBoxType = {
-				name = "mat_impound_txt"
-				position = { x = 28 y = 140 }
-				font = "hoi_16mbs"
-				text = "BERN_TEL_IMPOUND_COMBINED_TEXT"
-				maxWidth = 350
-				maxHeight = 20
-				pdx_tooltip = "BERN_TEL_IMPOUND_TT"
-			}
-
-			buttonType = {
-				name = "tumbler_impound_btn"
-				position = { x = 392 y = 137 }
-				quadTextureSprite = "GFX_bern_tumbler_purple"
-				buttonFont = "hoi_16mbs"
-				buttonText = "BERN_TUMBLER_IMPOUND"
-				pdx_tooltip = "BERN_TUMBLER_IMPOUND_TT"
-				clicksound = click_default
-			}
-
-			# --- 5. Панель Асимметричного Шантажа Шеллинга ---
-			iconType = {
-				name = "mat_schelling_icon"
-				spriteType = "GFX_decision_shard"
-				position = { x = 4 y = 182 }
-			}
-
-			instantTextBoxType = {
-				name = "mat_schelling_txt"
-				position = { x = 28 y = 182 }
-				font = "hoi_16mbs"
-				text = "BERN_TEL_SCHELLING_TEXT"
-				maxWidth = 350
-				maxHeight = 20
-				pdx_tooltip = "BERN_TEL_SCHELLING_TT"
-			}
-
-			buttonType = {
-				name = "tumbler_schelling_btn"
-				position = { x = 392 y = 179 }
-				quadTextureSprite = "GFX_bern_tumbler_red"
-				buttonFont = "hoi_16mbs"
-				buttonText = "BERN_TUMBLER_SCHELLING"
-				pdx_tooltip = "BERN_TUMBLER_SCHELLING_TT"
-				clicksound = click_default
-			}
+		buttonType = {
+			name = "tab_btn_3"
+			position = { x = 338 y = 8 }
+			spriteType = "GFX_bern_gui_tab_3_btn"
+			buttonFont = "hoi_16mbs"
+			buttonText = "BERN_GUI_TAB_3_LABEL"
+			pdx_tooltip = "BERN_GUI_TAB_3_TT"
+			clicksound = click_default
+		}
+		iconType = {
+			name = "tab_btn_3_glow"
+			spriteType = "GFX_bern_gui_tab_3_glow"
+			position = { x = 338 y = 8 }
+			alwaystransparent = yes
 		}
 	}
 }

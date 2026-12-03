@@ -13,7 +13,7 @@ BERN_remove_prior_usa_bops_effect = {
 	}
 }
 
-# Инициализация конституционных/монетарных динамических модификаторов и BoP
+# Инициализация конституционных/монетарных/внешнеполитических динамических модификаторов и BoP
 BERN_init_catbox_variables_effect = {
 	if = {
 		limit = { NOT = { has_country_flag = BERN_variables_initialized_flag } }
@@ -46,6 +46,10 @@ BERN_init_catbox_variables_effect = {
 		limit = { NOT = { has_dynamic_modifier = { modifier = BERN_witch_economics_dm } } }
 		add_dynamic_modifier = { modifier = BERN_witch_economics_dm }
 	}
+	if = {
+		limit = { NOT = { has_dynamic_modifier = { modifier = BERN_foreign_nc3_dm } } }
+		add_dynamic_modifier = { modifier = BERN_foreign_nc3_dm }
+	}
 	BERN_remove_prior_usa_bops_effect = yes
 	if = {
 		limit = { NOT = { has_power_balance = { id = BERN_boredom_bop } } }
@@ -58,159 +62,381 @@ BERN_init_catbox_variables_effect = {
 	}
 }
 
-# Инициализация всех систем управления и панели телеметрии при приходе Бернкастель к власти
+# Инициализация всех 5 контуров управления («Космолёт 2.0») и телеметрии при воцарении
 BERN_initialize_catbox_matrix = {
 	if = {
 		limit = { NOT = { has_country_flag = BERN_matrix_initialized_flag } }
 		set_country_flag = BERN_matrix_initialized_flag
+
 		# 1. Мета-индикаторы Гейммастера
-		set_variable = { BERN_existential_boredom = 35 }        # 0-100%: при 100% Бернкастель бросает доску и уходит
-		set_variable = { BERN_logic_error_progress = 25 }       # 0-100%: герметичность ловушки (при 100% — Триумф)
-		set_variable = { BERN_anti_magic_toxin = 65 }           # 0-100%: скептицизм судов, GAO и бюрократии
+		set_variable = { BERN_existential_boredom = 35 }         # 0-100%: при 100% Бернкастель бросает доску
+		set_variable = { BERN_logic_error_progress = 25 }        # 0-100%: герметичность ловушки (при >=95% Триумф)
+		set_variable = { BERN_anti_magic_toxin = 65 }            # 0-100%: скептицизм судов и агентств (снимается Trump v. Slaughter)
 
-		# 2. Кадровый аппарат (FVRA 5 U.S.C. 3345 & Schedule Policy/Career)
-		set_variable = { BERN_acting_cabinet_slots = 9 }        # Из 15 постов Кабинета (паралич 25-й поправки)
-		set_variable = { BERN_non_exclusive_delegation = 45 }   # % функций, переданных клеркам GS-15 в обход Сената
-		set_variable = { BERN_schedule_f_furniture_ratio = 30 } # % госслужащих в статусе безмолвной «Мебели»
-		set_variable = { BERN_void_ab_initio_charges = 4 }      # Готовые ордера компромата для стирания фигур
+		# 2. Кадровый аппарат (FVRA 5 U.S.C. § 3345/3348 & Schedule Policy/Career)
+		set_variable = { BERN_acting_cabinet_slots = 9 }         # Из 15 постов Кабинета (паралич 25-й поправки)
+		set_variable = { BERN_non_exclusive_delegation = 45 }    # % функций, переданных клеркам GS-15 в обход Сената
+		set_variable = { BERN_schedule_f_furniture_ratio = 30 }  # % госслужащих в статусе безмолвной «Мебели»
+		set_variable = { BERN_void_ab_initio_charges = 4 }       # Готовые ордера компромата Void Ab Initio
 
-		# 3. Контур Истин и ЧП (PEADs, 47 U.S.C. 606, Декалог Нокса)
-		set_variable = { BERN_red_truth_dossiers = 7 }          # Засекреченные архивы Navy v. Egan
-		set_variable = { BERN_purple_contradictions = 3 }       # Пойманные на лжи конгрессмены (18 U.S.C. 1001)
-		set_variable = { BERN_duct_tape_seal_integrity = 55 }   # Информационная блокада штатов (0-100%)
-		set_variable = { BERN_active_peads_count = 18 }         # Из 56 секретных директив FEMA/OLC
-		set_variable = { BERN_main_core_indexed_millions = 3.2 }# Из 8.0 млн граждан в индексе Main Core
-		set_variable = { BERN_willard_heart_resistance = 45 }   # Саботаж Уилларда Х. Райта внутри SSVD (0-100%)
+		# 3. Контур Истин и ЧП (PEADs, 47 U.S.C. § 606, Декалог Нокса vs Ван Дайн)
+		set_variable = { BERN_red_truth_dossiers = 7 }           # Засекреченные архивы Navy v. Egan
+		set_variable = { BERN_purple_contradictions = 3 }        # Пойманные на лжи конгрессмены (18 U.S.C. § 1001)
+		set_variable = { BERN_duct_tape_seal_integrity = 55 }    # Информационная блокада штатов (0-100%)
+		set_variable = { BERN_active_peads_count = 18 }          # Из 56 секретных директив FEMA/OLC
+		set_variable = { BERN_main_core_indexed_millions = 3.2 } # Из 8.0 млн граждан в индексе Main Core
+		set_variable = { BERN_willard_heart_resistance = 45 }    # Саботаж Уилларда Х. Райта внутри SSVD (0-100%)
 
-		# 4. Фискальный и ядерный контур (31 U.S.C. 5112(k), ICA, Шеллинг)
-		set_variable = { BERN_minted_platinum_trillions = 1 }   # Количество отчеканенных монет по $1 трлн
-		set_variable = { BERN_seigniorage_inflation = 18 }      # Инфляционный шок и обвал трежерис
-		set_variable = { BERN_impounded_appropriations_b = 140 }# Замороженные миллиарды Конгресса (2 U.S.C. 683)
-		set_variable = { BERN_schelling_brinkmanship_risk = 25 }# Риск войны: от 5% (Шеллинг) до 99.99996% (Казус Клер)
+		# 4. Контур ФРС, Госдолга ($41.1T OBBBA), Резервов и Торговли
+		set_variable = { BERN_minted_platinum_trillions = 0 }    # Принятые ФРС платиновые монеты $1T
+		set_variable = { BERN_seigniorage_inflation = 12 }       # Инфляционный шок и премия за риск трежерис
+		set_variable = { BERN_impounded_appropriations_b = 140 } # Замороженные миллиарды Конгресса (2 U.S.C. § 683)
+		set_variable = { BERN_fed_deferred_asset_b = 230.8 }     # Накопленный отложенный убыток ФРС H.4.1 (в $ млрд)
+		set_variable = { BERN_iorb_sterilization_cost_b = 0 }    # Ежегодные расходы IORB/ON RRP на стерилизацию монет ($42B/монета)
+		set_variable = { BERN_fomc_compliance = 20 }             # Контроль FOMC (0-100%: после Trump v. Cook нужно >=60%)
+		set_variable = { BERN_debt_ceiling_headroom = 10 }       # Буфер потолка госдолга $41.1T (при 0 — таймер дефолта ISDA 3d)
+		set_variable = { BERN_usd_reserve_share = 56.7 }         # Доля USD в мировых резервах (COFER Q2 2026)
+		set_variable = { BERN_global_gold_flight = 27.0 }        # Доля золота в резервах ЦБ (обошла 22% трежерис)
+		set_variable = { BERN_wto_void_appeals = 0 }             # Счетчик жалоб ВТО (DS544/Art XXI) в «апелляции в пустоту»
+		set_variable = { BERN_esf_slush_fund_b = 40 }            # Внебюджетный ESF (31 U.S.C. § 5302, exclusive control)
+		set_variable = { BERN_tariff_stage = 0 }                 # 0=IEEPA Отменён, 1=Сек.122(150d), 2=Сек.232/301, 3=Сек.338(50%)
+
+		# 5. Контур Союзов и NC3/LOAC
+		set_variable = { BERN_alliance_hollowing = 0 }           # 0-100%: обнуление НАТО, Японии V, РК 1954, ANZUS IV, Рио 20
+		set_variable = { BERN_nc3_loac_resistance = 30 }         # 0-100%: готовность офицеров USSTRATCOM/NMCC отказать по UCMJ/LOAC
+		set_variable = { BERN_loac_plus_willard = 75 }           # Синергия Военного Чёрного Клинка (LOAC + Уиллард >= 100)
+		set_variable = { BERN_schelling_brinkmanship_risk = 25 } # Риск войны: от 5% до 99.99996%
 		set_variable = { BERN_schelling_bar_frame = 25 }
 
-		# 5. Инициализация всех 6 интерактивных тумблеров (кадр 1 = выключен)
+		# 6. Тумблеры и вкладки интерфейса Космолёта 2.0
 		set_variable = { BERN_tumbler_furniture_frame = 1 }
 		set_variable = { BERN_tumbler_core_frame = 1 }
 		set_variable = { BERN_tumbler_pead_frame = 1 }
 		set_variable = { BERN_tumbler_mint_frame = 1 }
 		set_variable = { BERN_tumbler_impound_frame = 1 }
 		set_variable = { BERN_tumbler_schelling_frame = 1 }
+		set_variable = { BERN_active_hud_tab = 1 }
+		set_variable = { BERN_gui_tab_1_frame = 2 }
+		set_variable = { BERN_gui_tab_2_frame = 1 }
+		set_variable = { BERN_gui_tab_3_frame = 1 }
 	}
 
-	if = {
-		limit = { NOT = { has_dynamic_modifier = { modifier = BERN_gameboard_telemetry_dm } } }
-		add_dynamic_modifier = { modifier = BERN_gameboard_telemetry_dm }
-	}
 	BERN_init_catbox_variables_effect = yes
 	BERN_recalculate_catbox_modifiers = yes
 }
 
-# Пересчет влияния переменных на реальные статы страны
+# =============================================================================
+# ЕДИНЫЙ ПЕРЕСЧЁТ 5-КОНТУРНОЙ МАТРИЦЫ («КОСМОЛЁТ 2.0»)
+# Вызывается по событиям, фокусам, решениям, кликам GUI и раз в 30 дней (без on_daily!)
+# =============================================================================
 BERN_recalculate_catbox_modifiers = {
-	# Прирост ПП зависит от делегирования FVRA и страдает от Антимагического токсина
-	set_variable = { BERN_dm_pp_factor = BERN_non_exclusive_delegation }
-	multiply_variable = { BERN_dm_pp_factor = 0.004 }
-	set_temp_variable = { toxin_penalty = BERN_anti_magic_toxin }
-	multiply_temp_variable = { toxin_penalty = 0.005 }
-	subtract_from_variable = { BERN_dm_pp_factor = toxin_penalty }
+	# Самоисцеление старых сейвов: вкладка по умолчанию, рамки тумблеров и 3-й динамический модификатор NC3
+	if = {
+		limit = {
+			OR = {
+				check_variable = { BERN_active_hud_tab < 1 }
+				check_variable = { BERN_active_hud_tab > 3 }
+			}
+		}
+		set_variable = { BERN_active_hud_tab = 1 }
+	}
+	if = { limit = { check_variable = { BERN_tumbler_furniture_frame < 1 } } set_variable = { BERN_tumbler_furniture_frame = 1 } }
+	if = { limit = { check_variable = { BERN_tumbler_core_frame < 1 } } set_variable = { BERN_tumbler_core_frame = 1 } }
+	if = { limit = { check_variable = { BERN_tumbler_pead_frame < 1 } } set_variable = { BERN_tumbler_pead_frame = 1 } }
+	if = { limit = { check_variable = { BERN_tumbler_mint_frame < 1 } } set_variable = { BERN_tumbler_mint_frame = 1 } }
+	if = { limit = { check_variable = { BERN_tumbler_impound_frame < 1 } } set_variable = { BERN_tumbler_impound_frame = 1 } }
+	if = { limit = { check_variable = { BERN_tumbler_schelling_frame < 1 } } set_variable = { BERN_tumbler_schelling_frame = 1 } }
+	if = {
+		limit = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			NOT = { has_dynamic_modifier = { modifier = BERN_foreign_nc3_dm } }
+		}
+		add_dynamic_modifier = { modifier = BERN_foreign_nc3_dm }
+	}
 
-	# Стабильность растет от «Мебели» Schedule F и падает от инфляции платиновых монет и саботажа Уилларда
-	set_variable = { BERN_dm_stability = BERN_schedule_f_furniture_ratio }
-	multiply_variable = { BERN_dm_stability = 0.003 }
-	set_temp_variable = { inflation_stab_hit = BERN_seigniorage_inflation }
-	multiply_temp_variable = { inflation_stab_hit = 0.008 }
-	subtract_from_variable = { BERN_dm_stability = inflation_stab_hit }
-	set_temp_variable = { willard_stab_hit = BERN_willard_heart_resistance }
-	multiply_temp_variable = { willard_stab_hit = 0.0015 }
-	subtract_from_variable = { BERN_dm_stability = willard_stab_hit }
+	# Нормализация границ ключевых переменных
+	clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+	clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+	clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+	clamp_variable = { var = BERN_non_exclusive_delegation min = 0 max = 100 }
+	clamp_variable = { var = BERN_acting_cabinet_slots min = 0 max = 15 }
+	clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 10 }
+	clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
+	clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+	clamp_variable = { var = BERN_active_peads_count min = 0 max = 56 }
+	clamp_variable = { var = BERN_main_core_indexed_millions min = 0 max = 8 }
+	clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+	clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+	clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
+	clamp_variable = { var = BERN_usd_reserve_share min = 10 max = 75 }
+	clamp_variable = { var = BERN_global_gold_flight min = 15 max = 75 }
+	clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 250 }
+	clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+	clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+	clamp_variable = { var = BERN_seigniorage_inflation min = 0 max = 100 }
 
-	# Подавление сопротивления от армированного скотча Эрики (47 U.S.C. 606) и Main Core
-	set_variable = { BERN_dm_resistance_target = BERN_duct_tape_seal_integrity }
-	multiply_variable = { BERN_dm_resistance_target = -0.005 }
+	# Связка Военного Чёрного Клинка (NC3 LOAC + Сердце Уилларда)
+	set_variable = { BERN_loac_plus_willard = BERN_nc3_loac_resistance }
+	add_to_variable = { BERN_loac_plus_willard = BERN_willard_heart_resistance }
 
-	# Бонус к стройке от сеньоража и сожженных ассигнований Конгресса
-	set_variable = { BERN_dm_construction_speed = BERN_minted_platinum_trillions }
-	multiply_variable = { BERN_dm_construction_speed = 0.06 }
-	set_temp_variable = { inflation_prod_hit = BERN_seigniorage_inflation }
-	multiply_temp_variable = { inflation_prod_hit = 0.01 }
-	subtract_from_variable = { BERN_dm_construction_speed = inflation_prod_hit }
+	# --- 1. КОНТУР I-II: КОНСТИТУЦИЯ, КАБИНЕТ И ИНТРИГИ ---
+	set_variable = { BERN_dm_const_pp_factor = BERN_non_exclusive_delegation }
+	multiply_variable = { BERN_dm_const_pp_factor = 0.003 }
 
-	# Влияние стадий скуки Бернкастель (Этапы I..IV)
-	# Этап I (0-25%): Кровавый азарт (+15% ПП, +10% поддержка войны)
+	# Trump v. Slaughter (отмена Humphrey's Executor) снимает штраф токсина с агентств
+	if = {
+		limit = { NOT = { has_country_flag = BERN_slaughter_enacted_flag } }
+		set_temp_variable = { toxin_pen = BERN_anti_magic_toxin }
+		multiply_temp_variable = { toxin_pen = 0.004 }
+		subtract_from_variable = { BERN_dm_const_pp_factor = toxin_pen }
+	}
+
+	# Бонус Schedule F Мебели (+ускорение после Trump v. Slaughter)
+	set_variable = { BERN_dm_const_stability = BERN_stability_factor }
+	set_temp_variable = { furn_stab = BERN_schedule_f_furniture_ratio }
+	if = {
+		limit = { has_country_flag = BERN_slaughter_enacted_flag }
+		multiply_temp_variable = { furn_stab = 0.0035 }
+	}
+	else = {
+		multiply_temp_variable = { furn_stab = 0.002 }
+	}
+	add_to_variable = { BERN_dm_const_stability = furn_stab }
+
+	set_temp_variable = { willard_hit = BERN_willard_heart_resistance }
+	multiply_temp_variable = { willard_hit = 0.0015 }
+	subtract_from_variable = { BERN_dm_const_stability = willard_hit }
+
+	set_variable = { BERN_dm_const_resistance_target = BERN_resistance_target }
+	set_temp_variable = { tape_supp = BERN_duct_tape_seal_integrity }
+	multiply_temp_variable = { tape_supp = -0.004 }
+	add_to_variable = { BERN_dm_const_resistance_target = tape_supp }
+
+	set_variable = { BERN_dm_const_agency_defense = BERN_duct_tape_seal_integrity }
+	multiply_variable = { BERN_dm_const_agency_defense = 0.02 }
+	set_temp_variable = { core_ag = BERN_main_core_indexed_millions }
+	multiply_temp_variable = { core_ag = 0.15 }
+	add_to_variable = { BERN_dm_const_agency_defense = core_ag }
+
+	# Стадии Скуки Бернкастель (I..IV)
 	if = {
 		limit = { check_variable = { BERN_existential_boredom < 26 } }
-		add_to_variable = { BERN_dm_pp_factor = 0.15 }
-		add_to_variable = { BERN_dm_war_support = 0.10 }
+		add_to_variable = { BERN_dm_const_pp_factor = 0.15 }
 	}
-	# Этап III (51-75%): Ледяная пресыщенность (-10% ПП, -5% стабильность)
 	if = {
 		limit = {
 			check_variable = { BERN_existential_boredom > 50 }
 			check_variable = { BERN_existential_boredom < 76 }
 		}
-		subtract_from_variable = { BERN_dm_pp_factor = 0.10 }
-		subtract_from_variable = { BERN_dm_stability = 0.05 }
+		subtract_from_variable = { BERN_dm_const_pp_factor = 0.10 }
+		subtract_from_variable = { BERN_dm_const_stability = 0.05 }
 	}
-	# Этап IV (76-100%): Экзистенциальная апатия (-25% ПП, -15% стабильность)
 	if = {
 		limit = { check_variable = { BERN_existential_boredom > 75 } }
-		subtract_from_variable = { BERN_dm_pp_factor = 0.25 }
-		subtract_from_variable = { BERN_dm_stability = 0.15 }
+		subtract_from_variable = { BERN_dm_const_pp_factor = 0.25 }
+		subtract_from_variable = { BERN_dm_const_stability = 0.15 }
 	}
 
-	# Баффы от активных тумблеров (Interactive Umineko Levers)
-	set_variable = { BERN_dm_factory_output = 0.00 }
-	set_variable = { BERN_dm_decryption = 0.00 }
-	set_variable = { BERN_dm_mobilization = 0.00 }
-	set_variable = { BERN_dm_war_support = 0.00 }
+	# --- 2. КОНТУР III-IV: ЭКОНОМИКА ФРС, РЕЗЕРВЫ, ТАРИФЫ И ESF/DPA ---
+	set_variable = { BERN_dm_econ_build_speed = BERN_coin_build_speed }
+	set_temp_variable = { coin_spd = BERN_minted_platinum_trillions }
+	multiply_temp_variable = { coin_spd = 0.04 }
+	add_to_variable = { BERN_dm_econ_build_speed = coin_spd }
+	set_temp_variable = { infl_hit = BERN_seigniorage_inflation }
+	multiply_temp_variable = { infl_hit = 0.006 }
+	subtract_from_variable = { BERN_dm_econ_build_speed = infl_hit }
 
+	set_variable = { BERN_dm_econ_arms_build = BERN_esf_slush_fund_b }
+	multiply_variable = { BERN_dm_econ_arms_build = 0.0015 }
+	if = {
+		limit = { has_country_flag = BERN_dpa_priority_flag }
+		add_to_variable = { BERN_dm_econ_arms_build = 0.12 }
+	}
+
+	set_variable = { BERN_dm_econ_factory_output = BERN_coin_factory_output }
+	add_to_variable = { BERN_dm_econ_factory_output = BERN_factory_output }
+	set_variable = { BERN_dm_econ_dockyard_output = BERN_coin_factory_output }
+
+	set_variable = { BERN_dm_econ_consumer_goods = BERN_inflation_shock }
+	set_variable = { BERN_dm_econ_stability = BERN_econ_stability_penalty }
+	set_temp_variable = { stab_infl = BERN_seigniorage_inflation }
+	multiply_temp_variable = { stab_infl = 0.004 }
+	subtract_from_variable = { BERN_dm_econ_stability = stab_infl }
+
+	# Отложенный убыток ФРС свыше $230.8B (стерилизация IORB/ON RRP) давит на экономику
+	set_temp_variable = { excess_fed_loss = BERN_fed_deferred_asset_b }
+	subtract_from_temp_variable = { excess_fed_loss = 230.8 }
+	if = {
+		limit = { check_variable = { excess_fed_loss > 0 } }
+		set_temp_variable = { fed_cg = excess_fed_loss }
+		multiply_temp_variable = { fed_cg = 0.00025 }
+		add_to_variable = { BERN_dm_econ_consumer_goods = fed_cg }
+		set_temp_variable = { fed_stab = excess_fed_loss }
+		multiply_temp_variable = { fed_stab = 0.0002 }
+		subtract_from_variable = { BERN_dm_econ_stability = fed_stab }
+	}
+	# Принудительное подавление ставки IORB/ON RRP ФРС разгоняет заводы ценой скрытого перегрева спроса
+	if = {
+		limit = { has_country_flag = BERN_iorb_suppressed_flag }
+		add_to_variable = { BERN_dm_econ_factory_output = 0.05 }
+		add_to_variable = { BERN_dm_econ_build_speed = 0.05 }
+		add_to_variable = { BERN_dm_econ_consumer_goods = 0.03 }
+	}
+
+	set_variable = { BERN_dm_econ_pp_factor = BERN_econ_pp_factor }
+	if = {
+		limit = { has_country_flag = BERN_slaughter_enacted_flag }
+		add_to_variable = { BERN_dm_econ_pp_factor = 0.06 }
+	}
+	else = {
+		set_temp_variable = { econ_tox = BERN_anti_magic_toxin }
+		multiply_temp_variable = { econ_tox = 0.0015 }
+		subtract_from_variable = { BERN_dm_econ_pp_factor = econ_tox }
+	}
+
+	set_variable = { BERN_dm_econ_efficiency_cap = BERN_schedule_f_furniture_ratio }
+	multiply_variable = { BERN_dm_econ_efficiency_cap = 0.001 }
+	if = {
+		limit = { has_country_flag = BERN_dpa_priority_flag }
+		add_to_variable = { BERN_dm_econ_efficiency_cap = 0.08 }
+	}
+
+	set_variable = { BERN_dm_econ_trade_opinion = BERN_wto_void_appeals }
+	multiply_variable = { BERN_dm_econ_trade_opinion = -0.04 }
+	set_temp_variable = { tariff_op = BERN_tariff_stage }
+	multiply_temp_variable = { tariff_op = -0.08 }
+	add_to_variable = { BERN_dm_econ_trade_opinion = tariff_op }
+
+	set_variable = { BERN_dm_econ_local_resources = 0.00 }
+	if = {
+		limit = { has_country_flag = BERN_dpa_priority_flag }
+		add_to_variable = { BERN_dm_econ_local_resources = 0.12 }
+	}
+
+	# Тарифная Секция 338 дает протекционистский импульс заводам (Стадия 3 и усиленная Стадия 4)
+	if = {
+		limit = { check_variable = { BERN_tariff_stage > 2 } }
+		add_to_variable = { BERN_dm_econ_build_speed = 0.08 }
+		add_to_variable = { BERN_dm_econ_factory_output = 0.08 }
+	}
+	if = {
+		limit = { check_variable = { BERN_tariff_stage > 3 } }
+		add_to_variable = { BERN_dm_econ_factory_output = 0.06 }
+		add_to_variable = { BERN_dm_econ_local_resources = 0.06 }
+	}
+
+	# КРАХ ГЕГЕМОНИИ ДОЛЛАРА (COFER USD < 35%)
+	if = {
+		limit = { check_variable = { BERN_usd_reserve_share < 35 } }
+		add_to_variable = { BERN_dm_econ_consumer_goods = 0.10 }
+		subtract_from_variable = { BERN_dm_econ_factory_output = 0.15 }
+		subtract_from_variable = { BERN_dm_econ_dockyard_output = 0.12 }
+		subtract_from_variable = { BERN_dm_econ_stability = 0.10 }
+		subtract_from_variable = { BERN_dm_econ_trade_opinion = 0.35 }
+		subtract_from_variable = { BERN_dm_econ_local_resources = 0.20 }
+		if = {
+			limit = { NOT = { has_idea = BERN_dollar_hegemony_collapse_idea } }
+			add_ideas = BERN_dollar_hegemony_collapse_idea
+		}
+	}
+	else_if = {
+		limit = { has_idea = BERN_dollar_hegemony_collapse_idea }
+		remove_ideas = BERN_dollar_hegemony_collapse_idea
+	}
+
+	# --- 3. КОНТУР V: ВНЕШНЯЯ ПОЛИТИКА, СОЮЗЫ И NC3/LOAC ---
+	set_variable = { BERN_dm_forpol_war_support = BERN_war_support_factor }
+	if = {
+		limit = { check_variable = { BERN_existential_boredom < 26 } }
+		add_to_variable = { BERN_dm_forpol_war_support = 0.10 }
+	}
+	set_temp_variable = { hol_ws = BERN_alliance_hollowing }
+	multiply_temp_variable = { hol_ws = 0.0015 }
+	add_to_variable = { BERN_dm_forpol_war_support = hol_ws }
+
+	set_variable = { BERN_dm_forpol_mobilization = BERN_active_peads_count }
+	multiply_variable = { BERN_dm_forpol_mobilization = 0.004 }
+
+	set_variable = { BERN_dm_forpol_cp_mult = 0.25 }
+	set_temp_variable = { loac_cp = BERN_nc3_loac_resistance }
+	multiply_temp_variable = { loac_cp = 0.005 }
+	subtract_from_variable = { BERN_dm_forpol_cp_mult = loac_cp }
+
+	set_variable = { BERN_dm_forpol_justify_time = BERN_alliance_hollowing }
+	multiply_variable = { BERN_dm_forpol_justify_time = -0.0025 }
+
+	set_variable = { BERN_dm_forpol_decryption = 0.00 }
+	set_variable = { BERN_dm_forpol_planning_speed = 0.15 }
+	set_temp_variable = { loac_plan = BERN_nc3_loac_resistance }
+	multiply_temp_variable = { loac_plan = 0.003 }
+	subtract_from_variable = { BERN_dm_forpol_planning_speed = loac_plan }
+
+	set_variable = { BERN_dm_forpol_army_org = 0.05 }
+	if = {
+		limit = { check_variable = { BERN_nc3_loac_resistance > 65 } }
+		subtract_from_variable = { BERN_dm_forpol_army_org = 0.06 }
+	}
+
+	set_variable = { BERN_dm_forpol_nuclear_prod = BERN_schelling_brinkmanship_risk }
+	multiply_variable = { BERN_dm_forpol_nuclear_prod = 0.004 }
+
+	set_variable = { BERN_dm_forpol_stability = 0.00 }
+	set_variable = { BERN_dm_forpol_pp_factor = BERN_alliance_hollowing }
+	multiply_variable = { BERN_dm_forpol_pp_factor = 0.0015 }
+
+	# --- 4. АКТИВНЫЕ ИНТЕРАКТИВНЫЕ ТУМБЛЕРЫ ---
 	# Тумблер 1: Schedule F Мебель (+5% ПП, +5% стабильности)
 	if = {
 		limit = { check_variable = { BERN_tumbler_furniture_frame = 2 } }
-		add_to_variable = { BERN_dm_pp_factor = 0.05 }
-		add_to_variable = { BERN_dm_stability = 0.05 }
+		add_to_variable = { BERN_dm_const_pp_factor = 0.05 }
+		add_to_variable = { BERN_dm_const_stability = 0.05 }
 	}
-
-	# Тумблер 2: Main Core (+10% производительности фабрик, +10% расшифровка)
+	# Тумблер 2: Main Core (+10% производительность фабрик, +10% расшифровка)
 	if = {
 		limit = { check_variable = { BERN_tumbler_core_frame = 2 } }
-		add_to_variable = { BERN_dm_factory_output = 0.10 }
-		add_to_variable = { BERN_dm_decryption = 0.10 }
+		add_to_variable = { BERN_dm_econ_factory_output = 0.10 }
+		add_to_variable = { BERN_dm_forpol_decryption = 0.10 }
 	}
-
-	# Тумблер 3: PEADs (+15% расшифровка/шифрование, +10% поддержка войны)
+	# Тумблер 3: PEADs (+15% расшифровка, +10% поддержка войны)
 	if = {
 		limit = { check_variable = { BERN_tumbler_pead_frame = 2 } }
-		add_to_variable = { BERN_dm_decryption = 0.15 }
-		add_to_variable = { BERN_dm_war_support = 0.10 }
+		add_to_variable = { BERN_dm_forpol_decryption = 0.15 }
+		add_to_variable = { BERN_dm_forpol_war_support = 0.10 }
 	}
-
-	# Тумблер 4: Монетный двор ($1T монеты: +8% скорость стройки, -5% стабильность от инфляции)
+	# Тумблер 4: Монетный двор (+8% скорость стройки, -5% стабильность от инфляции)
 	if = {
 		limit = { check_variable = { BERN_tumbler_mint_frame = 2 } }
-		add_to_variable = { BERN_dm_construction_speed = 0.08 }
-		subtract_from_variable = { BERN_dm_stability = 0.05 }
+		add_to_variable = { BERN_dm_econ_build_speed = 0.08 }
+		subtract_from_variable = { BERN_dm_econ_stability = 0.05 }
 	}
-
-	# Тумблер 5: ICA Арест (+10% полит. власти, -3% сопротивление)
+	# Тумблер 5: ICA Арест (+10% ПП, -3% сопротивление)
 	if = {
 		limit = { check_variable = { BERN_tumbler_impound_frame = 2 } }
-		add_to_variable = { BERN_dm_pp_factor = 0.10 }
-		subtract_from_variable = { BERN_dm_resistance_target = 0.03 }
+		add_to_variable = { BERN_dm_const_pp_factor = 0.10 }
+		subtract_from_variable = { BERN_dm_const_resistance_target = 0.03 }
 	}
-
-	# Тумблер 6: Шеллинг (+10% скорости мобилизации, +10% поддержки войны, -5% стабильности)
+	# Тумблер 6: Шеллинг (+10% мобилизация, +10% поддержка войны, -5% стабильность)
 	if = {
 		limit = { check_variable = { BERN_tumbler_schelling_frame = 2 } }
-		add_to_variable = { BERN_dm_mobilization = 0.10 }
-		add_to_variable = { BERN_dm_war_support = 0.10 }
-		subtract_from_variable = { BERN_dm_stability = 0.05 }
+		add_to_variable = { BERN_dm_forpol_mobilization = 0.10 }
+		add_to_variable = { BERN_dm_forpol_war_support = 0.10 }
+		subtract_from_variable = { BERN_dm_forpol_stability = 0.05 }
 	}
 
-	# Синхронизация кадра прогресс-бара терминала Шеллинга
+	# Синхронизация прогресс-бара терминала Шеллинга
 	set_variable = { BERN_schelling_bar_frame = BERN_schelling_brinkmanship_risk }
 	round_variable = BERN_schelling_bar_frame
+
+	# Автоматический запуск 3-дневного таймера техдефолта ISDA при обнулении буфера потолка долга
+	if = {
+		limit = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			check_variable = { BERN_debt_ceiling_headroom < 1 }
+			NOT = { has_active_mission = BERN_debt_ceiling_isda_timer }
+			NOT = { has_completed_focus = BERN_fourteenth_amendment_red_truth }
+		}
+		activate_mission = BERN_debt_ceiling_isda_timer
+	}
 }
 
 # Сброс и перезапуск 210-дневного счетчика FVRA (5 U.S.C. § 3345)
@@ -225,45 +451,112 @@ BERN_reset_fvra_mission_effect = {
 	custom_effect_tooltip = BERN_fvra_timer_reset_tt
 }
 
-# Чеканка платиновой монеты в $1 триллион (31 U.S.C. § 5112(k) + интеграция с экономикой TFR)
+# Чеканка платиновой монеты в $1 триллион (31 U.S.C. § 5112(k)) со стресс-тестом FOMC и +$42B H.4.1
 BERN_mint_trillion_coin_effect = {
-	add_to_variable = { BERN_minted_platinum_trillions = 1 }
-	add_to_variable = { BERN_minted_trillions = 1 }
-	set_temp_variable = { new_inflation = BERN_minted_platinum_trillions }
-	multiply_temp_variable = { new_inflation = 3.5 }
-	add_to_variable = { BERN_seigniorage_inflation = new_inflation }
-	clamp_variable = { var = BERN_seigniorage_inflation min = 0 max = 100 }
-
-	add_to_variable = { BERN_coin_build_speed = 0.08 }
-	clamp_variable = { var = BERN_coin_build_speed min = 0 max = 0.40 }
-	add_to_variable = { BERN_coin_factory_output = 0.05 }
-	clamp_variable = { var = BERN_coin_factory_output min = 0 max = 0.25 }
-	add_to_variable = { BERN_inflation_shock = 0.04 }
-	add_to_variable = { BERN_econ_stability_penalty = -0.025 }
-	custom_effect_tooltip = BERN_mint_trillion_vars_tt
-
-	# Интеграция с экономикой TFR (ликвидность + госдолг + инфляция)
 	if = {
-		limit = {
-			check_variable = { gdp_total_var > 0 }
+		limit = { check_variable = { BERN_fomc_compliance > 59.9 } }
+		add_to_variable = { BERN_minted_platinum_trillions = 1 }
+		add_to_variable = { BERN_minted_trillions = 1 }
+		add_to_variable = { BERN_fed_deferred_asset_b = 42.0 }
+		add_to_variable = { BERN_iorb_sterilization_cost_b = 42 }
+		add_to_variable = { BERN_debt_ceiling_headroom = 5 }
+		subtract_from_variable = { BERN_usd_reserve_share = 3.2 }
+		add_to_variable = { BERN_global_gold_flight = 2.0 }
+
+		set_temp_variable = { new_inflation = BERN_minted_platinum_trillions }
+		multiply_temp_variable = { new_inflation = 3.5 }
+		add_to_variable = { BERN_seigniorage_inflation = new_inflation }
+		add_to_variable = { BERN_coin_build_speed = 0.08 }
+		clamp_variable = { var = BERN_coin_build_speed min = 0 max = 0.40 }
+		add_to_variable = { BERN_coin_factory_output = 0.05 }
+		clamp_variable = { var = BERN_coin_factory_output min = 0 max = 0.25 }
+		add_to_variable = { BERN_inflation_shock = 0.035 }
+		add_to_variable = { BERN_econ_stability_penalty = -0.025 }
+		custom_effect_tooltip = BERN_mint_trillion_vars_tt
+
+		if = {
+			limit = { check_variable = { gdp_total_var > 0 } }
+			set_temp_variable = { income_var_temp = 500 }
+			add_income = yes
+			set_temp_variable = { debt_var_temp = -500 }
+			add_debt = yes
+			set_temp_variable = { inflation_var_temp = 0.015 }
+			add_inflation = yes
 		}
-		set_temp_variable = { income_var_temp = 500 }
-		add_income = yes
-		set_temp_variable = { debt_var_temp = -500 }
-		add_debt = yes
-		set_temp_variable = { inflation_var_temp = 0.015 }
-		add_inflation = yes
+		if = {
+			limit = { NOT = { has_idea = ZZZ_cabal_economy } }
+			change_economy_type_cabal_economy = yes
+		}
+		country_event = { id = bern_econ.1 days = 2 }
+		if = {
+			limit = { NOT = { has_global_flag = BERN_news_2_fired } }
+			set_global_flag = BERN_news_2_fired
+			news_event = { id = bern_news.2 hours = 6 }
+		}
 	}
-
-	if = {
-		limit = {
-			check_variable = { BERN_minted_platinum_trillions > 2 }
-			NOT = { has_country_flag = BERN_fed_coin_revolt_fired }
+	else = {
+		# ФРС отказывается принимать 0%-ную платиновую монету по Джорджу Селгину!
+		set_country_flag = BERN_fed_rejected_coin_flag
+		subtract_from_variable = { BERN_debt_ceiling_headroom = 2 }
+		add_to_variable = { BERN_existential_boredom = -8 }
+		custom_effect_tooltip = BERN_fed_rejected_coin_tt
+		if = {
+			limit = { NOT = { has_country_flag = BERN_fed_coin_revolt_fired } }
+			set_country_flag = BERN_fed_coin_revolt_fired
+			country_event = { id = bernkastel_events.16 days = 1 }
 		}
-		set_country_flag = BERN_fed_coin_revolt_fired
-		country_event = { id = bernkastel_events.16 days = 2 }
 	}
 	BERN_recalculate_catbox_modifiers = yes
+}
+
+# Премиальные облигации и бессрочные консоли (31 U.S.C. § 3101(b): $1B номинала = $16.64B наличных)
+BERN_issue_premium_bonds_effect = {
+	add_to_variable = { BERN_debt_ceiling_headroom = 5 }
+	add_to_variable = { BERN_seigniorage_inflation = 3 }
+	subtract_from_variable = { BERN_usd_reserve_share = 1.8 }
+	add_to_variable = { BERN_global_gold_flight = 1.2 }
+	subtract_from_variable = { BERN_existential_boredom = 6 }
+	add_to_variable = { BERN_logic_error_progress = 4 }
+	if = {
+		limit = { check_variable = { gdp_total_var > 0 } }
+		set_temp_variable = { income_var_temp = 350 }
+		add_income = yes
+		set_temp_variable = { debt_var_temp = 200 }
+		add_debt = yes
+	}
+	BERN_recalculate_catbox_modifiers = yes
+	custom_effect_tooltip = BERN_premium_bonds_issued_tt
+}
+
+# Оружейный 4-дневный технический дефолт (ISDA 3d + рынок репо OFR + евро-CDS CTD)
+BERN_trigger_repo_default_effect = {
+	set_country_flag = BERN_repo_default_detonated_flag
+	set_variable = { BERN_debt_ceiling_headroom = 8 }
+	subtract_from_variable = { BERN_existential_boredom = 28 }
+	add_to_variable = { BERN_logic_error_progress = 14 }
+	subtract_from_variable = { BERN_usd_reserve_share = 8.5 }
+	add_to_variable = { BERN_global_gold_flight = 6.5 }
+	add_to_variable = { BERN_seigniorage_inflation = 12 }
+	add_timed_idea = {
+		idea = BERN_repo_default_aftershock_idea
+		days = 180
+	}
+	if = {
+		limit = { check_variable = { gdp_total_var > 0 } }
+		set_temp_variable = { inflation_var_temp = 0.03 }
+		add_inflation = yes
+	}
+	if = {
+		limit = { has_power_balance = { id = BERN_boredom_bop } }
+		add_power_balance_value = { id = BERN_boredom_bop value = 0.14 }
+	}
+	BERN_recalculate_catbox_modifiers = yes
+	custom_effect_tooltip = BERN_repo_default_detonated_tt
+	if = {
+		limit = { NOT = { has_global_flag = BERN_news_2_fired } }
+		set_global_flag = BERN_news_2_fired
+		news_event = { id = bern_news.2 hours = 6 }
+	}
 }
 
 # Сгорание неутвержденных фондов Конгресса 1 октября (2 U.S.C. § 683 Pocket Rescission)
@@ -278,11 +571,9 @@ BERN_burn_congressional_appropriations_effect = {
 		add_political_power = 125
 		add_to_variable = { BERN_impounded_appropriations_b = 45 }
 		subtract_from_variable = { BERN_seigniorage_inflation = 6 }
+		add_to_variable = { BERN_debt_ceiling_headroom = 2 }
 		add_to_variable = { BERN_logic_error_progress = 10 }
 		subtract_from_variable = { BERN_existential_boredom = 10 }
-		clamp_variable = { var = BERN_seigniorage_inflation min = 0 max = 100 }
-		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
 
 		add_offsite_building = { type = industrial_complex level = 1 }
 		add_offsite_building = { type = arms_factory level = 1 }
@@ -297,10 +588,7 @@ BERN_burn_congressional_appropriations_effect = {
 		add_popularity = { ideology = nationalist popularity = 0.08 }
 		if = {
 			limit = { has_power_balance = { id = BERN_boredom_bop } }
-			add_power_balance_value = {
-				id = BERN_boredom_bop
-				value = 0.10
-			}
+			add_power_balance_value = { id = BERN_boredom_bop value = 0.10 }
 		}
 		BERN_recalculate_catbox_modifiers = yes
 		custom_effect_tooltip = BERN_pocket_rescission_burned_tt
@@ -315,14 +603,7 @@ BERN_exile_erika_sea_of_oblivion_effect = {
 	if = {
 		limit = { NOT = { has_country_flag = BERN_erika_exiled_flag } }
 		set_country_flag = BERN_erika_exiled_flag
-		if = {
-			limit = { has_idea = BERN_erika_furudo_hog }
-			remove_ideas = BERN_erika_furudo_hog
-		}
-		if = {
-			limit = { has_idea = BERN_erika_furudo_int }
-			remove_ideas = BERN_erika_furudo_int
-		}
+		if = { limit = { has_idea = BERN_erika_furudo_hog } remove_ideas = BERN_erika_furudo_hog }
 		if = {
 			limit = { NOT = { has_idea = BERN_acting_substitute_hog } }
 			add_ideas = BERN_acting_substitute_hog
@@ -332,17 +613,251 @@ BERN_exile_erika_sea_of_oblivion_effect = {
 		add_to_variable = { BERN_willard_heart_resistance = 25 }
 		add_to_variable = { BERN_existential_boredom = 15 }
 		subtract_from_variable = { BERN_anti_magic_toxin = 18 }
-		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
-		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
 		if = {
 			limit = { has_power_balance = { id = BERN_boredom_bop } }
-			add_power_balance_value = {
-				id = BERN_boredom_bop
-				value = -0.18
-			}
+			add_power_balance_value = { id = BERN_boredom_bop value = -0.18 }
 		}
 		BERN_recalculate_catbox_modifiers = yes
 		custom_effect_tooltip = BERN_erika_exiled_tt
+	}
+}
+
+# Единый чистый откат всех ведьмовских механик, миссий и законов (при уходе Ведьмы / Чёрном Клинке / Золотом Закате)
+BERN_rollback_all_witch_mechanics_effect = {
+	clr_country_flag = BERN_bernkastel_ruling_flag
+	if = {
+		limit = { has_power_balance = { id = BERN_boredom_bop } }
+		remove_power_balance = { id = BERN_boredom_bop }
+	}
+	hidden_effect = {
+		if = { limit = { has_dynamic_modifier = { modifier = BERN_catbox_constitution_dm } } remove_dynamic_modifier = { modifier = BERN_catbox_constitution_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = BERN_witch_economics_dm } } remove_dynamic_modifier = { modifier = BERN_witch_economics_dm } }
+		if = { limit = { has_dynamic_modifier = { modifier = BERN_foreign_nc3_dm } } remove_dynamic_modifier = { modifier = BERN_foreign_nc3_dm } }
+		if = { limit = { has_active_mission = BERN_existential_boredom_tick } remove_mission = BERN_existential_boredom_tick }
+		if = { limit = { has_active_mission = BERN_fvra_210_day_statutory_clock } remove_mission = BERN_fvra_210_day_statutory_clock }
+		if = { limit = { has_active_mission = BERN_execute_pocket_rescission } remove_mission = BERN_execute_pocket_rescission }
+		if = { limit = { has_active_mission = BERN_debt_ceiling_isda_timer } remove_mission = BERN_debt_ceiling_isda_timer }
+
+		remove_ideas = {
+			USA_catbox_republic
+			USA_gameboard_administration
+			USA_schedule_policy_furniture
+			USA_red_truth_monopoly
+			USA_platinum_seigniorage
+			USA_pocket_rescissions_spirit
+			USA_the_threat_that_leaves_chance
+			USA_existential_boredom_threat
+			BERN_knox_inquisition_idea
+			BERN_erika_furudo_hog
+			BERN_ssvd_apparatus_int
+			BERN_dlanor_a_knox_sec
+			BERN_clair_vaux_bernardus_for
+			BERN_acting_substitute_hog
+			BERN_acting_substitute_eco
+			BERN_willard_h_wright_theorist
+			BERN_slaughter_at_will_idea
+			BERN_dpa_priority_allocations_idea
+			BERN_esf_secret_treasury_idea
+			BERN_section_338_smoot_hawley_idea
+			BERN_kahn_nixon_doomsday_idea
+		}
+		if = { limit = { has_idea = BERN_law_platinum_seigniorage } swap_ideas = { remove_idea = BERN_law_platinum_seigniorage add_idea = mass_consumerism } }
+		if = { limit = { has_idea = BERN_law_sealed_catbox_trade } swap_ideas = { remove_idea = BERN_law_sealed_catbox_trade add_idea = higher_trade } }
+		if = { limit = { has_idea = BERN_law_main_core_conscription } swap_ideas = { remove_idea = BERN_law_main_core_conscription add_idea = lower_conscription } }
+		if = { limit = { has_idea = BERN_law_knox_military_inquisition } swap_ideas = { remove_idea = BERN_law_knox_military_inquisition add_idea = high_supervision } }
+		if = { limit = { has_idea = BERN_law_erika_606_censorship } swap_ideas = { remove_idea = BERN_law_erika_606_censorship add_idea = medium_education } }
+		if = { limit = { has_idea = BERN_law_schedule_f_furniture_state } swap_ideas = { remove_idea = BERN_law_schedule_f_furniture_state add_idea = high_police } }
+		if = { limit = { has_idea = BERN_law_van_dine_fair_play } swap_ideas = { remove_idea = BERN_law_van_dine_fair_play add_idea = high_police } }
+		if = { limit = { has_idea = BERN_dev_shard_probability_science } swap_ideas = { remove_idea = BERN_dev_shard_probability_science add_idea = higher_academic } }
+		if = { limit = { has_idea = BERN_dev_hermetic_gameboard_society } swap_ideas = { remove_idea = BERN_dev_hermetic_gameboard_society add_idea = high_society } }
+		if = {
+			limit = { has_idea = ZZZ_cabal_economy }
+			remove_economy_types = yes
+			add_ideas = ZZZ_american_capitalism
+		}
+		set_party_name = {
+			ideology = nationalist
+			long_name = USA_nationalist_party_long
+			name = USA_nationalist_party
+		}
+	}
+}
+
+# Расторжение двусторонних гарантий США европейским союзникам по НАТО (при сохранении кресла США в альянсе для вето)
+BERN_revoke_nato_bilateral_guarantees_effect = {
+	every_other_country = {
+		limit = {
+			OR = {
+				tag = FRA
+				tag = GER
+				tag = ENG
+				tag = PLD
+			}
+			exists = yes
+			NOT = { has_war_with = ROOT }
+		}
+		ROOT = {
+			diplomatic_relation = {
+				country = PREV
+				relation = guarantee
+				active = no
+			}
+		}
+		add_opinion_modifier = {
+			target = ROOT
+			modifier = BERN_alliance_hollowed_opinion
+		}
+	}
+}
+
+# Каскадный кризис НАТО при выхолащивании альянса >= 40%: раскол ЕС/НАТО и окно для Москвы
+BERN_trigger_nato_schism_check_effect = {
+	if = {
+		limit = {
+			check_variable = { BERN_alliance_hollowing > 39 }
+			NOT = { has_global_flag = BERN_nato_schism_triggered_flag }
+		}
+		set_global_flag = BERN_nato_schism_triggered_flag
+		ROOT = { save_global_event_target_as = bern_initiator_usa }
+		if = {
+			limit = { FRA = { exists = yes NOT = { has_war_with = ROOT } } }
+			FRA = { country_event = { id = bern_forpol.9 days = 2 } }
+		}
+		if = {
+			limit = { GER = { exists = yes NOT = { has_war_with = ROOT } } }
+			GER = { country_event = { id = bern_forpol.9 days = 3 } }
+		}
+		if = {
+			limit = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
+			ENG = { country_event = { id = bern_forpol.9 days = 4 } }
+		}
+		if = {
+			limit = { PLD = { exists = yes NOT = { has_war_with = ROOT } } }
+			PLD = { country_event = { id = bern_forpol.9 days = 5 } }
+		}
+		if = {
+			limit = { SOV = { exists = yes NOT = { has_war_with = ROOT } } }
+			SOV = { country_event = { id = bern_forpol.10 days = 6 } }
+		}
+		country_event = { id = bern_forpol.11 days = 7 }
+	}
+}
+
+# Отзыв двусторонних гарантий США союзникам в Тихом океане (Токио, Сеул, Канберра, Тайбэй, Веллингтон, Манила)
+BERN_revoke_pacific_guarantees_effect = {
+	every_other_country = {
+		limit = {
+			OR = {
+				tag = JAP
+				tag = KOR
+				tag = AST
+				tag = CHI
+				tag = NZL
+				tag = PHI
+			}
+			exists = yes
+			NOT = { has_war_with = ROOT }
+		}
+		ROOT = {
+			diplomatic_relation = {
+				country = PREV
+				relation = guarantee
+				active = no
+			}
+		}
+	}
+}
+
+# Запуск реального ядерного удара по столице (или контролируемому штату) выбранной державы THIS
+BERN_launch_nuke_on_country_effect = {
+	ROOT = {
+		clear_variable = bern_nuke_state
+	}
+	random_owned_controlled_state = {
+		limit = { is_capital = yes }
+		set_variable = { ROOT.bern_nuke_state = THIS.id }
+	}
+	if = {
+		limit = { ROOT = { NOT = { has_variable = bern_nuke_state } } }
+		random_owned_controlled_state = {
+			set_variable = { ROOT.bern_nuke_state = THIS.id }
+		}
+	}
+	if = {
+		limit = { ROOT = { has_variable = bern_nuke_state } }
+		ROOT = {
+			launch_nuke = {
+				state = var:ROOT.bern_nuke_state
+				use_nuke = no
+				nuke_type = thermonuclear_bomb
+			}
+			clear_variable = bern_nuke_state
+		}
+	}
+}
+
+# Этап 3 Концовки IV (День 10): полное стирание всех государств в пустошь ZZZ без CTD и Game Over
+BERN_seal_shard_2578916_world_effect = {
+	set_global_flag = BERN_world_ended_2578916
+
+	# Отмена всех активных миссий и таймеров Бернкастель / базового TFR на США
+	if = { limit = { has_active_mission = BERN_existential_boredom_tick } remove_mission = BERN_existential_boredom_tick }
+	if = { limit = { has_active_mission = BERN_fvra_210_day_statutory_clock } remove_mission = BERN_fvra_210_day_statutory_clock }
+	if = { limit = { has_active_mission = BERN_execute_pocket_rescission } remove_mission = BERN_execute_pocket_rescission }
+	if = { limit = { has_active_mission = BERN_debt_ceiling_isda_timer } remove_mission = BERN_debt_ceiling_isda_timer }
+	if = { limit = { has_active_mission = USA_coronavirus_outbreak_in_state_mission } remove_mission = USA_coronavirus_outbreak_in_state_mission }
+	if = { limit = { has_active_mission = USA_countdown_day_mission } remove_mission = USA_countdown_day_mission }
+	if = { limit = { has_active_mission = USA_opposistion_action_mission } remove_mission = USA_opposistion_action_mission }
+	if = { limit = { has_active_mission = USA_civil_war_mission } remove_mission = USA_civil_war_mission }
+	if = { limit = { has_active_mission = USA_siege_being_organized_mission } remove_mission = USA_siege_being_organized_mission }
+	if = { limit = { has_active_mission = USA_movement_protest_state_mission } remove_mission = USA_movement_protest_state_mission }
+
+	# Белый мир, роспуск фракций и удаление всех остаточных войск до передачи провинций
+	every_country = {
+		limit = {
+			exists = yes
+			has_war = yes
+		}
+		every_enemy_country = {
+			white_peace = PREV
+		}
+	}
+	every_country = {
+		limit = { exists = yes }
+		delete_unit = { disband = no }
+		if = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+	}
+
+	# Перевод игрока на черный тег-пустошь ZZZ («Осколок № 2 578 916 — Запечатан») до обнуления США
+	ZZZ = {
+		set_cosmetic_tag = BERN_sealed_wasteland_cosmetic
+		set_country_flag = BERN_world_sealed_observer
+		clr_country_flag = BERN_bernkastel_ruling_flag
+		set_research_slots = 0
+		set_political_power = 0
+		set_stability = 0
+		set_war_support = 0
+		load_focus_tree = BERN_sealed_wasteland_focus
+		if = {
+			limit = { ROOT = { has_country_flag = BERN_se_doomsday_2578916_active } }
+			set_country_flag = BERN_se_doomsday_2578916_active
+		}
+		change_tag_from = ROOT
+	}
+	clr_country_flag = BERN_bernkastel_ruling_flag
+	clr_country_flag = BERN_se_doomsday_2578916_active
+
+	# Поглощение всех регионов мира (включая США) тегом пустоши ZZZ
+	every_state = {
+		limit = {
+			NOT = { is_owned_by = ZZZ }
+		}
+		transfer_state_to = ZZZ
+	}
+	ZZZ = {
+		delete_unit = { disband = no }
 	}
 }

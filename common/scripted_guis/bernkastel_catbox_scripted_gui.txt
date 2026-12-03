@@ -29,8 +29,133 @@ scripted_gui = {
 		}
 
 		triggers = {
+			# Подсветка активной вкладки (и на старых, и на новых сейвах < 2 = Вкладка I)
+			tab_btn_1_glow_visible = {
+				check_variable = { BERN_active_hud_tab < 2 }
+			}
+			tab_btn_2_glow_visible = {
+				check_variable = { BERN_active_hud_tab = 2 }
+			}
+			tab_btn_3_glow_visible = {
+				check_variable = { BERN_active_hud_tab = 3 }
+			}
+			tab_btn_1_click_enabled = { always = yes }
+			tab_btn_2_click_enabled = { always = yes }
+			tab_btn_3_click_enabled = { always = yes }
+
+			# --- ВИДИМОСТЬ ЭЛЕМЕНТОВ ВКЛАДКИ I (ЛИСТЫ НА ПРЯМОЙ ВИДИМОСТИ) ---
+			catbox_grand_bg_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			bernkastel_portrait_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			boredom_icon_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			boredom_readout_box_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			logic_error_icon_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			logic_error_readout_box_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			president_banner_title_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			toxin_text_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+
+			erika_portrait_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			erika_pillar_label_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			erika_meter_readout_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			erika_contra_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			erika_action_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+
+			dlanor_portrait_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			dlanor_pillar_label_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			dlanor_meter_readout_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			dlanor_egan_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			dlanor_action_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+
+			willard_portrait_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			willard_pillar_label_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			willard_meter_readout_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			willard_fair_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			willard_action_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+
+			clair_portrait_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			tray_header_title_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			meter_furniture_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			meter_cabinet_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			meter_void_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			tumbler_furniture_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			purge_tray_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+
+			mat_core_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			tumbler_core_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			mat_pead_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			tumbler_pead_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			mat_mint_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			tumbler_mint_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			mat_impound_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			tumbler_impound_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			mat_schelling_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+			tumbler_schelling_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
+
+			# --- ВИДИМОСТЬ ЭЛЕМЕНТОВ ВКЛАДКИ II ---
+			contours_econ_bg_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_c1_title_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_fed_loss_txt_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_fomc_txt_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_debt_txt_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_coin_status_txt_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_c2_title_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_usd_txt_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_gold_txt_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_tariff_txt_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_esf_txt_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_c3_title_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_fomc_audit_desc_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_fomc_audit_btn_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_premium_bonds_desc_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_premium_bonds_btn_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_esf_swap_desc_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_esf_swap_btn_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+			econ_fiscal_footnote_visible = { check_variable = { BERN_active_hud_tab = 2 } }
+
+			# --- ВИДИМОСТЬ ЭЛЕМЕНТОВ ВКЛАДКИ III ---
+			contours_nc3_bg_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_c1_title_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_hollowing_txt_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_treaties_txt_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_wto_unsc_txt_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_c2_title_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_loac_txt_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_combined_blade_txt_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_schelling_txt_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_sole_auth_txt_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_c3_title_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_wto_desc_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_wto_void_btn_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_purge_desc_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_nc3_purge_btn_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_willard_desc_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_loac_brief_btn_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+			forpol_endings_txt_visible = { check_variable = { BERN_active_hud_tab = 3 } }
+
+			# Кнопки вкладок II и III
+			econ_fomc_audit_btn_click_enabled = {
+				has_political_power > 34
+				check_variable = { BERN_fomc_compliance < 100 }
+			}
+			econ_premium_bonds_btn_click_enabled = {
+				has_political_power > 39
+			}
+			econ_esf_swap_btn_click_enabled = {
+				check_variable = { BERN_esf_slush_fund_b > 19 }
+			}
+			forpol_wto_void_btn_click_enabled = {
+				has_political_power > 24
+			}
+			forpol_nc3_purge_btn_click_enabled = {
+				has_political_power > 44
+				check_variable = { BERN_nc3_loac_resistance > 5 }
+			}
+			forpol_loac_brief_btn_click_enabled = {
+				NOT = { has_country_flag = BERN_willard_purged_flag }
+				has_political_power > 19
+			}
 			# Отображение печатей «СТЁРТО В МОРЕ ЗАБВЕНИЯ (5 U.S.C. 3348)» поверх портретов
 			erika_voided_overlay_visible = {
+				check_variable = { BERN_active_hud_tab < 2 }
 				OR = {
 					has_country_flag = BERN_erika_exiled_flag
 					NOT = { has_idea = BERN_erika_furudo_hog }
@@ -49,6 +174,7 @@ scripted_gui = {
 			}
 
 			willard_voided_overlay_visible = {
+				check_variable = { BERN_active_hud_tab < 2 }
 				OR = {
 					has_completed_focus = BERN_knox_death_sentences
 					has_country_flag = BERN_willard_purged_flag
@@ -236,6 +362,102 @@ scripted_gui = {
 				}
 				BERN_recalculate_catbox_modifiers = yes
 			}
+
+			# Переключатели вкладок I / II / III
+			tab_btn_1_click = {
+				set_variable = { BERN_active_hud_tab = 1 }
+				clr_country_flag = BERN_ui_tab_2
+				clr_country_flag = BERN_ui_tab_3
+				BERN_recalculate_catbox_modifiers = yes
+			}
+			tab_btn_2_click = {
+				set_variable = { BERN_active_hud_tab = 2 }
+				set_country_flag = BERN_ui_tab_2
+				clr_country_flag = BERN_ui_tab_3
+				BERN_recalculate_catbox_modifiers = yes
+			}
+			tab_btn_3_click = {
+				set_variable = { BERN_active_hud_tab = 3 }
+				clr_country_flag = BERN_ui_tab_2
+				set_country_flag = BERN_ui_tab_3
+				BERN_recalculate_catbox_modifiers = yes
+			}
+
+			# Кнопки Вкладки II (ФРС, Долг, Золото)
+			econ_fomc_audit_btn_click = {
+				add_political_power = -35
+				add_to_variable = { BERN_fomc_compliance = 15 }
+				add_to_variable = { BERN_red_truth_dossiers = 2 }
+				add_to_variable = { BERN_global_gold_flight = 0.8 }
+				subtract_from_variable = { BERN_usd_reserve_share = 0.9 }
+				subtract_from_variable = { BERN_existential_boredom = 5 }
+				clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
+				clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+				clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+				clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+				BERN_recalculate_catbox_modifiers = yes
+			}
+
+			econ_premium_bonds_btn_click = {
+				add_political_power = -40
+				BERN_issue_premium_bonds_effect = yes
+			}
+
+			econ_esf_swap_btn_click = {
+				subtract_from_variable = { BERN_esf_slush_fund_b = 20 }
+				add_to_variable = { BERN_debt_ceiling_headroom = 6 }
+				add_to_variable = { BERN_usd_reserve_share = 2.0 }
+				subtract_from_variable = { BERN_global_gold_flight = 1.5 }
+				subtract_from_variable = { BERN_existential_boredom = 4 }
+				clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+				clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
+				clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+				clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+				clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+				BERN_recalculate_catbox_modifiers = yes
+			}
+
+			# Кнопки Вкладки III (Мир, ВТО и NC3/LOAC)
+			forpol_wto_void_btn_click = {
+				add_political_power = -25
+				add_to_variable = { BERN_wto_void_appeals = 2 }
+				add_to_variable = { BERN_alliance_hollowing = 6 }
+				subtract_from_variable = { BERN_usd_reserve_share = 0.7 }
+				add_to_variable = { BERN_global_gold_flight = 0.6 }
+				subtract_from_variable = { BERN_existential_boredom = 5 }
+				clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
+				clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+				clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+				clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+				BERN_recalculate_catbox_modifiers = yes
+			}
+
+			forpol_nc3_purge_btn_click = {
+				add_political_power = -45
+				subtract_from_variable = { BERN_nc3_loac_resistance = 15 }
+				add_to_variable = { BERN_anti_magic_toxin = 10 }
+				add_to_variable = { BERN_willard_heart_resistance = 6 }
+				subtract_from_variable = { BERN_existential_boredom = 8 }
+				clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+				clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+				clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+				clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+				BERN_recalculate_catbox_modifiers = yes
+			}
+
+			forpol_loac_brief_btn_click = {
+				add_political_power = -20
+				add_stability = 0.04
+				add_to_variable = { BERN_nc3_loac_resistance = 12 }
+				add_to_variable = { BERN_willard_heart_resistance = 10 }
+				subtract_from_variable = { BERN_anti_magic_toxin = 8 }
+				add_to_variable = { BERN_existential_boredom = 5 }
+				clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
+				clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+				clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+				clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+				BERN_recalculate_catbox_modifiers = yes
+			}
 		}
 	}
 
@@ -250,7 +472,7 @@ scripted_gui = {
 
 		triggers = {
 			boredom_portrait_stage_1_visible = {
-				check_variable = { BERN_existential_boredom < 26 }
+				NOT = { check_variable = { BERN_existential_boredom > 25 } }
 			}
 			boredom_portrait_stage_2_visible = {
 				check_variable = { BERN_existential_boredom > 25 }
