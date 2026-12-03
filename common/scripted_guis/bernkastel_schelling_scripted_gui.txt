@@ -104,8 +104,22 @@ scripted_gui = {
 							add_stability = 0.10
 						}
 						10 = {
-							country_event = { id = bernkastel_events.20 }
+							if = {
+								limit = {
+									check_variable = { BERN_nc3_loac_resistance < 50 }
+									NOT = { has_global_flag = BERN_world_ended_2578916 }
+								}
+								country_event = { id = bern_forpol.99 }
+							}
+							else = {
+								country_event = { id = bernkastel_events.20 }
+							}
 						}
+					}
+					if = {
+						limit = { NOT = { has_global_flag = BERN_news_5_fired } }
+						set_global_flag = BERN_news_5_fired
+						news_event = { id = bern_news.5 hours = 6 }
 					}
 					BERN_recalculate_catbox_modifiers = yes
 				}

@@ -51,7 +51,6 @@ scripted_gui = {
 			logic_error_icon_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			logic_error_readout_box_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			president_banner_title_visible = { check_variable = { BERN_active_hud_tab < 2 } }
-			toxin_led_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			toxin_text_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 
 			erika_portrait_visible = { check_variable = { BERN_active_hud_tab < 2 } }
@@ -80,19 +79,14 @@ scripted_gui = {
 			tumbler_furniture_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			purge_tray_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 
-			mat_core_led_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			mat_core_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			tumbler_core_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
-			mat_pead_icon_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			mat_pead_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			tumbler_pead_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
-			mat_mint_icon_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			mat_mint_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			tumbler_mint_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
-			mat_impound_icon_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			mat_impound_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			tumbler_impound_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
-			mat_schelling_icon_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			mat_schelling_txt_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 			tumbler_schelling_btn_visible = { check_variable = { BERN_active_hud_tab < 2 } }
 
@@ -416,7 +410,7 @@ scripted_gui = {
 				subtract_from_variable = { BERN_global_gold_flight = 1.5 }
 				subtract_from_variable = { BERN_existential_boredom = 4 }
 				clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
-				clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 100 }
+				clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
 				clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
 				clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
 				clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
@@ -478,7 +472,7 @@ scripted_gui = {
 
 		triggers = {
 			boredom_portrait_stage_1_visible = {
-				check_variable = { BERN_existential_boredom < 26 }
+				NOT = { check_variable = { BERN_existential_boredom > 25 } }
 			}
 			boredom_portrait_stage_2_visible = {
 				check_variable = { BERN_existential_boredom > 25 }

@@ -1,44 +1,54 @@
 spriteTypes = {
-	# Static Focus Icons (160x140 PNG)
+	# Static Focus Icons (160x140 32-bit BGRA8 DDS)
 	spriteType = {
 		name = "GFX_focus_bern_amendment_25"
-		texturefile = "gfx/interface/goals/focus_bern_amendment_25.png"
+		texturefile = "gfx/interface/goals/focus_bern_amendment_25.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_article_5"
-		texturefile = "gfx/interface/goals/focus_bern_article_5.png"
+		texturefile = "gfx/interface/goals/focus_bern_article_5.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_ashcroft_memo"
-		texturefile = "gfx/interface/goals/focus_bern_ashcroft_memo.png"
+		texturefile = "gfx/interface/goals/focus_bern_ashcroft_memo.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_burn_appropriations"
-		texturefile = "gfx/interface/goals/focus_bern_burn_appropriations.png"
+		texturefile = "gfx/interface/goals/focus_bern_burn_appropriations.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_clair_vessel"
-		texturefile = "gfx/interface/goals/focus_bern_clair_vessel.png"
+		texturefile = "gfx/interface/goals/focus_bern_clair_vessel.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_comm_killswitch"
-		texturefile = "gfx/interface/goals/focus_bern_comm_killswitch.png"
+		texturefile = "gfx/interface/goals/focus_bern_comm_killswitch.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_dlanor_ag"
-		texturefile = "gfx/interface/goals/focus_bern_dlanor_ag.png"
+		texturefile = "gfx/interface/goals/focus_bern_dlanor_ag.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_fvra_loophole"
-		texturefile = "gfx/interface/goals/focus_bern_fvra_loophole.png"
+		texturefile = "gfx/interface/goals/focus_bern_fvra_loophole.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_gameboard"
-		texturefile = "gfx/interface/goals/focus_bern_gameboard.png"
+		texturefile = "gfx/interface/goals/focus_bern_gameboard.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_golden_truth"
-		texturefile = "gfx/interface/goals/focus_bern_golden_truth.png"
+		texturefile = "gfx/interface/goals/focus_bern_golden_truth.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_knox_verdicts"
@@ -47,11 +57,13 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_logic_error"
-		texturefile = "gfx/interface/goals/focus_bern_logic_error.png"
+		texturefile = "gfx/interface/goals/focus_bern_logic_error.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_main_core"
-		texturefile = "gfx/interface/goals/focus_bern_main_core.png"
+		texturefile = "gfx/interface/goals/focus_bern_main_core.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_navy_v_egan"
@@ -60,7 +72,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_nea_136"
-		texturefile = "gfx/interface/goals/focus_bern_nea_136.png"
+		texturefile = "gfx/interface/goals/focus_bern_nea_136.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_no_planned_harmony"
@@ -69,7 +82,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_one_in_two_million"
-		texturefile = "gfx/interface/goals/focus_bern_one_in_two_million.png"
+		texturefile = "gfx/interface/goals/focus_bern_one_in_two_million.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_peads_blackbox"
@@ -78,7 +92,8 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_pocket_rescission"
-		texturefile = "gfx/interface/goals/focus_bern_pocket_rescission.png"
+		texturefile = "gfx/interface/goals/focus_bern_pocket_rescission.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_purple_truth"
@@ -87,15 +102,18 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_purse_shatter"
-		texturefile = "gfx/interface/goals/focus_bern_purse_shatter.png"
+		texturefile = "gfx/interface/goals/focus_bern_purse_shatter.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_schedule_policy"
-		texturefile = "gfx/interface/goals/focus_bern_schedule_policy.png"
+		texturefile = "gfx/interface/goals/focus_bern_schedule_policy.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_schelling_inversion"
-		texturefile = "gfx/interface/goals/focus_bern_schelling_inversion.png"
+		texturefile = "gfx/interface/goals/focus_bern_schelling_inversion.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_sealed_room"
@@ -104,19 +122,23 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_senate_bypass"
-		texturefile = "gfx/interface/goals/focus_bern_senate_bypass.png"
+		texturefile = "gfx/interface/goals/focus_bern_senate_bypass.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_tea_and_plums"
-		texturefile = "gfx/interface/goals/focus_bern_tea_and_plums.png"
+		texturefile = "gfx/interface/goals/focus_bern_tea_and_plums.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_trillion_coin"
-		texturefile = "gfx/interface/goals/focus_bern_trillion_coin.png"
+		texturefile = "gfx/interface/goals/focus_bern_trillion_coin.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_void_ab_initio"
-		texturefile = "gfx/interface/goals/focus_bern_void_ab_initio.png"
+		texturefile = "gfx/interface/goals/focus_bern_void_ab_initio.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_willard_audit"
@@ -125,209 +147,2134 @@ spriteTypes = {
 	}
 	spriteType = {
 		name = "GFX_focus_bern_willard_rebellion"
-		texturefile = "gfx/interface/goals/focus_bern_willard_rebellion.png"
+		texturefile = "gfx/interface/goals/focus_bern_willard_rebellion.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_casa_injunction"
+		texturefile = "gfx/interface/goals/focus_bern_casa_injunction.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_slaughter_gavel"
+		texturefile = "gfx/interface/goals/focus_bern_slaughter_gavel.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_cook_fed_seal"
+		texturefile = "gfx/interface/goals/focus_bern_cook_fed_seal.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_fomc_tribunal"
+		texturefile = "gfx/interface/goals/focus_bern_fomc_tribunal.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_dpa_priority"
+		texturefile = "gfx/interface/goals/focus_bern_dpa_priority.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_exile_erika"
+		texturefile = "gfx/interface/goals/focus_bern_exile_erika.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_esf_vault"
+		texturefile = "gfx/interface/goals/focus_bern_esf_vault.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_aids_vaccine_bar"
+		texturefile = "gfx/interface/goals/focus_bern_aids_vaccine_bar.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_premium_bond"
+		texturefile = "gfx/interface/goals/focus_bern_premium_bond.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_fed_h41_loss"
+		texturefile = "gfx/interface/goals/focus_bern_fed_h41_loss.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_14th_amendment"
+		texturefile = "gfx/interface/goals/focus_bern_14th_amendment.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_eur_cds_short"
+		texturefile = "gfx/interface/goals/focus_bern_eur_cds_short.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_isda_repo_break"
+		texturefile = "gfx/interface/goals/focus_bern_isda_repo_break.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_ieepa_collapse"
+		texturefile = "gfx/interface/goals/focus_bern_ieepa_collapse.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_sec_122"
+		texturefile = "gfx/interface/goals/focus_bern_sec_122.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_sec_232_301"
+		texturefile = "gfx/interface/goals/focus_bern_sec_232_301.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_section_338_anchor"
+		texturefile = "gfx/interface/goals/focus_bern_section_338_anchor.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_ofac_sanctions"
+		texturefile = "gfx/interface/goals/focus_bern_ofac_sanctions.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_gold_flight_bullion"
+		texturefile = "gfx/interface/goals/focus_bern_gold_flight_bullion.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_gold_autarky"
+		texturefile = "gfx/interface/goals/focus_bern_gold_autarky.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_nato_veto"
+		texturefile = "gfx/interface/goals/focus_bern_nato_veto.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_pacific_umbrella"
+		texturefile = "gfx/interface/goals/focus_bern_pacific_umbrella.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_korea_1954"
+		texturefile = "gfx/interface/goals/focus_bern_korea_1954.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_rio_veto"
+		texturefile = "gfx/interface/goals/focus_bern_rio_veto.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_wto_void"
+		texturefile = "gfx/interface/goals/focus_bern_wto_void.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_unsc_vienna"
+		texturefile = "gfx/interface/goals/focus_bern_unsc_vienna.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_kahn_ladder"
+		texturefile = "gfx/interface/goals/focus_bern_kahn_ladder.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_nixon_doomsday"
+		texturefile = "gfx/interface/goals/focus_bern_nixon_doomsday.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_nmcc_biscuit"
+		texturefile = "gfx/interface/goals/focus_bern_nmcc_biscuit.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_aehf_satellite"
+		texturefile = "gfx/interface/goals/focus_bern_aehf_satellite.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_loac_scale"
+		texturefile = "gfx/interface/goals/focus_bern_loac_scale.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_willard_offutt"
+		texturefile = "gfx/interface/goals/focus_bern_willard_offutt.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_apex_catbox"
+		texturefile = "gfx/interface/goals/focus_bern_apex_catbox.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_golden_sunset"
+		texturefile = "gfx/interface/goals/focus_bern_golden_sunset.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_doomsday_2578916"
+		texturefile = "gfx/interface/goals/focus_bern_doomsday_2578916.dds"
+		legacy_lazy_load = no
 	}
 
-	# Focus Shine Sprites (for learning / active animation in GUI)
+	# Animated Focus Shine Sprites (effectFile + dual-sweep shine_overlay.dds)
 	spriteType = {
 		name = "GFX_focus_bern_amendment_25_shine"
-		texturefile = "gfx/interface/goals/focus_bern_amendment_25.png"
+		texturefile = "gfx/interface/goals/focus_bern_amendment_25.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_amendment_25.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_amendment_25.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_article_5_shine"
-		texturefile = "gfx/interface/goals/focus_bern_article_5.png"
+		texturefile = "gfx/interface/goals/focus_bern_article_5.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_article_5.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_article_5.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_ashcroft_memo_shine"
-		texturefile = "gfx/interface/goals/focus_bern_ashcroft_memo.png"
+		texturefile = "gfx/interface/goals/focus_bern_ashcroft_memo.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_ashcroft_memo.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_ashcroft_memo.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_burn_appropriations_shine"
-		texturefile = "gfx/interface/goals/focus_bern_burn_appropriations.png"
+		texturefile = "gfx/interface/goals/focus_bern_burn_appropriations.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_burn_appropriations.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_burn_appropriations.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_clair_vessel_shine"
-		texturefile = "gfx/interface/goals/focus_bern_clair_vessel.png"
+		texturefile = "gfx/interface/goals/focus_bern_clair_vessel.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_clair_vessel.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_clair_vessel.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_comm_killswitch_shine"
-		texturefile = "gfx/interface/goals/focus_bern_comm_killswitch.png"
+		texturefile = "gfx/interface/goals/focus_bern_comm_killswitch.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_comm_killswitch.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_comm_killswitch.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_dlanor_ag_shine"
-		texturefile = "gfx/interface/goals/focus_bern_dlanor_ag.png"
+		texturefile = "gfx/interface/goals/focus_bern_dlanor_ag.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_dlanor_ag.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_dlanor_ag.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_fvra_loophole_shine"
-		texturefile = "gfx/interface/goals/focus_bern_fvra_loophole.png"
+		texturefile = "gfx/interface/goals/focus_bern_fvra_loophole.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_fvra_loophole.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_fvra_loophole.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_gameboard_shine"
-		texturefile = "gfx/interface/goals/focus_bern_gameboard.png"
+		texturefile = "gfx/interface/goals/focus_bern_gameboard.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_gameboard.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_gameboard.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_golden_truth_shine"
-		texturefile = "gfx/interface/goals/focus_bern_golden_truth.png"
+		texturefile = "gfx/interface/goals/focus_bern_golden_truth.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_golden_truth.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_golden_truth.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_knox_verdicts_shine"
 		texturefile = "gfx/interface/goals/focus_bern_knox_verdicts.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_knox_verdicts.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_knox_verdicts.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
 		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_logic_error_shine"
-		texturefile = "gfx/interface/goals/focus_bern_logic_error.png"
+		texturefile = "gfx/interface/goals/focus_bern_logic_error.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_logic_error.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_logic_error.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_main_core_shine"
-		texturefile = "gfx/interface/goals/focus_bern_main_core.png"
+		texturefile = "gfx/interface/goals/focus_bern_main_core.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_main_core.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_main_core.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_navy_v_egan_shine"
 		texturefile = "gfx/interface/goals/focus_bern_navy_v_egan.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_navy_v_egan.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_navy_v_egan.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
 		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_nea_136_shine"
-		texturefile = "gfx/interface/goals/focus_bern_nea_136.png"
+		texturefile = "gfx/interface/goals/focus_bern_nea_136.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_nea_136.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_nea_136.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_no_planned_harmony_shine"
 		texturefile = "gfx/interface/goals/focus_bern_no_planned_harmony.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_no_planned_harmony.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_no_planned_harmony.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
 		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_one_in_two_million_shine"
-		texturefile = "gfx/interface/goals/focus_bern_one_in_two_million.png"
+		texturefile = "gfx/interface/goals/focus_bern_one_in_two_million.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_one_in_two_million.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_one_in_two_million.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_peads_blackbox_shine"
 		texturefile = "gfx/interface/goals/focus_bern_peads_blackbox.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_peads_blackbox.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_peads_blackbox.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
 		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_pocket_rescission_shine"
-		texturefile = "gfx/interface/goals/focus_bern_pocket_rescission.png"
+		texturefile = "gfx/interface/goals/focus_bern_pocket_rescission.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_pocket_rescission.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_pocket_rescission.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_purple_truth_shine"
 		texturefile = "gfx/interface/goals/focus_bern_purple_truth.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_purple_truth.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_purple_truth.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
 		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_purse_shatter_shine"
-		texturefile = "gfx/interface/goals/focus_bern_purse_shatter.png"
+		texturefile = "gfx/interface/goals/focus_bern_purse_shatter.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_purse_shatter.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_purse_shatter.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_schedule_policy_shine"
-		texturefile = "gfx/interface/goals/focus_bern_schedule_policy.png"
+		texturefile = "gfx/interface/goals/focus_bern_schedule_policy.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_schedule_policy.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_schedule_policy.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_schelling_inversion_shine"
-		texturefile = "gfx/interface/goals/focus_bern_schelling_inversion.png"
+		texturefile = "gfx/interface/goals/focus_bern_schelling_inversion.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_schelling_inversion.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_schelling_inversion.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_sealed_room_shine"
 		texturefile = "gfx/interface/goals/focus_bern_sealed_room.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_sealed_room.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_sealed_room.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
 		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_senate_bypass_shine"
-		texturefile = "gfx/interface/goals/focus_bern_senate_bypass.png"
+		texturefile = "gfx/interface/goals/focus_bern_senate_bypass.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_senate_bypass.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_senate_bypass.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_tea_and_plums_shine"
-		texturefile = "gfx/interface/goals/focus_bern_tea_and_plums.png"
+		texturefile = "gfx/interface/goals/focus_bern_tea_and_plums.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_tea_and_plums.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_tea_and_plums.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_trillion_coin_shine"
-		texturefile = "gfx/interface/goals/focus_bern_trillion_coin.png"
+		texturefile = "gfx/interface/goals/focus_bern_trillion_coin.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_trillion_coin.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_trillion_coin.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_void_ab_initio_shine"
-		texturefile = "gfx/interface/goals/focus_bern_void_ab_initio.png"
+		texturefile = "gfx/interface/goals/focus_bern_void_ab_initio.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_void_ab_initio.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_void_ab_initio.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_willard_audit_shine"
 		texturefile = "gfx/interface/goals/focus_bern_willard_audit.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_willard_audit.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_willard_audit.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
 		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_focus_bern_willard_rebellion_shine"
-		texturefile = "gfx/interface/goals/focus_bern_willard_rebellion.png"
+		texturefile = "gfx/interface/goals/focus_bern_willard_rebellion.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_willard_rebellion.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_willard_rebellion.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
 	}
-
-	# =========================================================================
-	# Expanded Refactor Focus Sprites & Shines (v2.0 Matrix - 35 New Icons)
-	# =========================================================================
-	spriteType = { name = "GFX_focus_bern_casa_injunction" texturefile = "gfx/interface/goals/focus_bern_casa_injunction.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_casa_injunction_shine" texturefile = "gfx/interface/goals/focus_bern_casa_injunction.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_slaughter_gavel" texturefile = "gfx/interface/goals/focus_bern_slaughter_gavel.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_slaughter_gavel_shine" texturefile = "gfx/interface/goals/focus_bern_slaughter_gavel.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_cook_fed_seal" texturefile = "gfx/interface/goals/focus_bern_cook_fed_seal.png" }
-	spriteType = { name = "GFX_focus_bern_cook_fed_seal_shine" texturefile = "gfx/interface/goals/focus_bern_cook_fed_seal.png" }
-	spriteType = { name = "GFX_focus_bern_fomc_tribunal" texturefile = "gfx/interface/goals/focus_bern_fomc_tribunal.png" }
-	spriteType = { name = "GFX_focus_bern_fomc_tribunal_shine" texturefile = "gfx/interface/goals/focus_bern_fomc_tribunal.png" }
-	spriteType = { name = "GFX_focus_bern_dpa_priority" texturefile = "gfx/interface/goals/focus_bern_dpa_priority.png" }
-	spriteType = { name = "GFX_focus_bern_dpa_priority_shine" texturefile = "gfx/interface/goals/focus_bern_dpa_priority.png" }
-	spriteType = { name = "GFX_focus_bern_exile_erika" texturefile = "gfx/interface/goals/focus_bern_exile_erika.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_exile_erika_shine" texturefile = "gfx/interface/goals/focus_bern_exile_erika.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_esf_vault" texturefile = "gfx/interface/goals/focus_bern_esf_vault.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_esf_vault_shine" texturefile = "gfx/interface/goals/focus_bern_esf_vault.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_aids_vaccine_bar" texturefile = "gfx/interface/goals/focus_bern_aids_vaccine_bar.png" }
-	spriteType = { name = "GFX_focus_bern_aids_vaccine_bar_shine" texturefile = "gfx/interface/goals/focus_bern_aids_vaccine_bar.png" }
-	spriteType = { name = "GFX_focus_bern_premium_bond" texturefile = "gfx/interface/goals/focus_bern_premium_bond.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_premium_bond_shine" texturefile = "gfx/interface/goals/focus_bern_premium_bond.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_fed_h41_loss" texturefile = "gfx/interface/goals/focus_bern_fed_h41_loss.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_fed_h41_loss_shine" texturefile = "gfx/interface/goals/focus_bern_fed_h41_loss.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_14th_amendment" texturefile = "gfx/interface/goals/focus_bern_14th_amendment.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_14th_amendment_shine" texturefile = "gfx/interface/goals/focus_bern_14th_amendment.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_eur_cds_short" texturefile = "gfx/interface/goals/focus_bern_eur_cds_short.png" }
-	spriteType = { name = "GFX_focus_bern_eur_cds_short_shine" texturefile = "gfx/interface/goals/focus_bern_eur_cds_short.png" }
-	spriteType = { name = "GFX_focus_bern_isda_repo_break" texturefile = "gfx/interface/goals/focus_bern_isda_repo_break.png" }
-	spriteType = { name = "GFX_focus_bern_isda_repo_break_shine" texturefile = "gfx/interface/goals/focus_bern_isda_repo_break.png" }
-	spriteType = { name = "GFX_focus_bern_ieepa_collapse" texturefile = "gfx/interface/goals/focus_bern_ieepa_collapse.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_ieepa_collapse_shine" texturefile = "gfx/interface/goals/focus_bern_ieepa_collapse.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_sec_122" texturefile = "gfx/interface/goals/focus_bern_sec_122.png" }
-	spriteType = { name = "GFX_focus_bern_sec_122_shine" texturefile = "gfx/interface/goals/focus_bern_sec_122.png" }
-	spriteType = { name = "GFX_focus_bern_sec_232_301" texturefile = "gfx/interface/goals/focus_bern_sec_232_301.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_sec_232_301_shine" texturefile = "gfx/interface/goals/focus_bern_sec_232_301.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_section_338_anchor" texturefile = "gfx/interface/goals/focus_bern_section_338_anchor.png" }
-	spriteType = { name = "GFX_focus_bern_section_338_anchor_shine" texturefile = "gfx/interface/goals/focus_bern_section_338_anchor.png" }
-	spriteType = { name = "GFX_focus_bern_ofac_sanctions" texturefile = "gfx/interface/goals/focus_bern_ofac_sanctions.png" }
-	spriteType = { name = "GFX_focus_bern_ofac_sanctions_shine" texturefile = "gfx/interface/goals/focus_bern_ofac_sanctions.png" }
-	spriteType = { name = "GFX_focus_bern_gold_flight_bullion" texturefile = "gfx/interface/goals/focus_bern_gold_flight_bullion.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_gold_flight_bullion_shine" texturefile = "gfx/interface/goals/focus_bern_gold_flight_bullion.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_gold_autarky" texturefile = "gfx/interface/goals/focus_bern_gold_autarky.png" }
-	spriteType = { name = "GFX_focus_bern_gold_autarky_shine" texturefile = "gfx/interface/goals/focus_bern_gold_autarky.png" }
-	spriteType = { name = "GFX_focus_bern_nato_veto" texturefile = "gfx/interface/goals/focus_bern_nato_veto.png" }
-	spriteType = { name = "GFX_focus_bern_nato_veto_shine" texturefile = "gfx/interface/goals/focus_bern_nato_veto.png" }
-	spriteType = { name = "GFX_focus_bern_pacific_umbrella" texturefile = "gfx/interface/goals/focus_bern_pacific_umbrella.png" }
-	spriteType = { name = "GFX_focus_bern_pacific_umbrella_shine" texturefile = "gfx/interface/goals/focus_bern_pacific_umbrella.png" }
-	spriteType = { name = "GFX_focus_bern_korea_1954" texturefile = "gfx/interface/goals/focus_bern_korea_1954.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_korea_1954_shine" texturefile = "gfx/interface/goals/focus_bern_korea_1954.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_rio_veto" texturefile = "gfx/interface/goals/focus_bern_rio_veto.png" }
-	spriteType = { name = "GFX_focus_bern_rio_veto_shine" texturefile = "gfx/interface/goals/focus_bern_rio_veto.png" }
-	spriteType = { name = "GFX_focus_bern_wto_void" texturefile = "gfx/interface/goals/focus_bern_wto_void.png" }
-	spriteType = { name = "GFX_focus_bern_wto_void_shine" texturefile = "gfx/interface/goals/focus_bern_wto_void.png" }
-	spriteType = { name = "GFX_focus_bern_unsc_vienna" texturefile = "gfx/interface/goals/focus_bern_unsc_vienna.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_unsc_vienna_shine" texturefile = "gfx/interface/goals/focus_bern_unsc_vienna.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_kahn_ladder" texturefile = "gfx/interface/goals/focus_bern_kahn_ladder.png" }
-	spriteType = { name = "GFX_focus_bern_kahn_ladder_shine" texturefile = "gfx/interface/goals/focus_bern_kahn_ladder.png" }
-	spriteType = { name = "GFX_focus_bern_nixon_doomsday" texturefile = "gfx/interface/goals/focus_bern_nixon_doomsday.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_nixon_doomsday_shine" texturefile = "gfx/interface/goals/focus_bern_nixon_doomsday.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_nmcc_biscuit" texturefile = "gfx/interface/goals/focus_bern_nmcc_biscuit.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_nmcc_biscuit_shine" texturefile = "gfx/interface/goals/focus_bern_nmcc_biscuit.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_aehf_satellite" texturefile = "gfx/interface/goals/focus_bern_aehf_satellite.png" }
-	spriteType = { name = "GFX_focus_bern_aehf_satellite_shine" texturefile = "gfx/interface/goals/focus_bern_aehf_satellite.png" }
-	spriteType = { name = "GFX_focus_bern_loac_scale" texturefile = "gfx/interface/goals/focus_bern_loac_scale.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_loac_scale_shine" texturefile = "gfx/interface/goals/focus_bern_loac_scale.dds" legacy_lazy_load = no }
-	spriteType = { name = "GFX_focus_bern_willard_offutt" texturefile = "gfx/interface/goals/focus_bern_willard_offutt.png" }
-	spriteType = { name = "GFX_focus_bern_willard_offutt_shine" texturefile = "gfx/interface/goals/focus_bern_willard_offutt.png" }
-	spriteType = { name = "GFX_focus_bern_apex_catbox" texturefile = "gfx/interface/goals/focus_bern_apex_catbox.png" }
-	spriteType = { name = "GFX_focus_bern_apex_catbox_shine" texturefile = "gfx/interface/goals/focus_bern_apex_catbox.png" }
-	spriteType = { name = "GFX_focus_bern_golden_sunset" texturefile = "gfx/interface/goals/focus_bern_golden_sunset.png" }
-	spriteType = { name = "GFX_focus_bern_golden_sunset_shine" texturefile = "gfx/interface/goals/focus_bern_golden_sunset.png" }
-	spriteType = { name = "GFX_focus_bern_doomsday_2578916" texturefile = "gfx/interface/goals/focus_bern_doomsday_2578916.png" }
-	spriteType = { name = "GFX_focus_bern_doomsday_2578916_shine" texturefile = "gfx/interface/goals/focus_bern_doomsday_2578916.png" }
+	spriteType = {
+		name = "GFX_focus_bern_casa_injunction_shine"
+		texturefile = "gfx/interface/goals/focus_bern_casa_injunction.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_casa_injunction.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_casa_injunction.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_slaughter_gavel_shine"
+		texturefile = "gfx/interface/goals/focus_bern_slaughter_gavel.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_slaughter_gavel.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_slaughter_gavel.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_cook_fed_seal_shine"
+		texturefile = "gfx/interface/goals/focus_bern_cook_fed_seal.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_cook_fed_seal.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_cook_fed_seal.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_fomc_tribunal_shine"
+		texturefile = "gfx/interface/goals/focus_bern_fomc_tribunal.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_fomc_tribunal.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_fomc_tribunal.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_dpa_priority_shine"
+		texturefile = "gfx/interface/goals/focus_bern_dpa_priority.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_dpa_priority.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_dpa_priority.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_exile_erika_shine"
+		texturefile = "gfx/interface/goals/focus_bern_exile_erika.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_exile_erika.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_exile_erika.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_esf_vault_shine"
+		texturefile = "gfx/interface/goals/focus_bern_esf_vault.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_esf_vault.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_esf_vault.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_aids_vaccine_bar_shine"
+		texturefile = "gfx/interface/goals/focus_bern_aids_vaccine_bar.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_aids_vaccine_bar.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_aids_vaccine_bar.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_premium_bond_shine"
+		texturefile = "gfx/interface/goals/focus_bern_premium_bond.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_premium_bond.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_premium_bond.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_fed_h41_loss_shine"
+		texturefile = "gfx/interface/goals/focus_bern_fed_h41_loss.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_fed_h41_loss.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_fed_h41_loss.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_14th_amendment_shine"
+		texturefile = "gfx/interface/goals/focus_bern_14th_amendment.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_14th_amendment.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_14th_amendment.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_eur_cds_short_shine"
+		texturefile = "gfx/interface/goals/focus_bern_eur_cds_short.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_eur_cds_short.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_eur_cds_short.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_isda_repo_break_shine"
+		texturefile = "gfx/interface/goals/focus_bern_isda_repo_break.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_isda_repo_break.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_isda_repo_break.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_ieepa_collapse_shine"
+		texturefile = "gfx/interface/goals/focus_bern_ieepa_collapse.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_ieepa_collapse.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_ieepa_collapse.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_sec_122_shine"
+		texturefile = "gfx/interface/goals/focus_bern_sec_122.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_sec_122.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_sec_122.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_sec_232_301_shine"
+		texturefile = "gfx/interface/goals/focus_bern_sec_232_301.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_sec_232_301.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_sec_232_301.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_section_338_anchor_shine"
+		texturefile = "gfx/interface/goals/focus_bern_section_338_anchor.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_section_338_anchor.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_section_338_anchor.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_ofac_sanctions_shine"
+		texturefile = "gfx/interface/goals/focus_bern_ofac_sanctions.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_ofac_sanctions.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_ofac_sanctions.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_gold_flight_bullion_shine"
+		texturefile = "gfx/interface/goals/focus_bern_gold_flight_bullion.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_gold_flight_bullion.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_gold_flight_bullion.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_gold_autarky_shine"
+		texturefile = "gfx/interface/goals/focus_bern_gold_autarky.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_gold_autarky.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_gold_autarky.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_nato_veto_shine"
+		texturefile = "gfx/interface/goals/focus_bern_nato_veto.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_nato_veto.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_nato_veto.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_pacific_umbrella_shine"
+		texturefile = "gfx/interface/goals/focus_bern_pacific_umbrella.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_pacific_umbrella.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_pacific_umbrella.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_korea_1954_shine"
+		texturefile = "gfx/interface/goals/focus_bern_korea_1954.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_korea_1954.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_korea_1954.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_rio_veto_shine"
+		texturefile = "gfx/interface/goals/focus_bern_rio_veto.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_rio_veto.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_rio_veto.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_wto_void_shine"
+		texturefile = "gfx/interface/goals/focus_bern_wto_void.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_wto_void.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_wto_void.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_unsc_vienna_shine"
+		texturefile = "gfx/interface/goals/focus_bern_unsc_vienna.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_unsc_vienna.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_unsc_vienna.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_kahn_ladder_shine"
+		texturefile = "gfx/interface/goals/focus_bern_kahn_ladder.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_kahn_ladder.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_kahn_ladder.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_nixon_doomsday_shine"
+		texturefile = "gfx/interface/goals/focus_bern_nixon_doomsday.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_nixon_doomsday.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_nixon_doomsday.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_nmcc_biscuit_shine"
+		texturefile = "gfx/interface/goals/focus_bern_nmcc_biscuit.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_nmcc_biscuit.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_nmcc_biscuit.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_aehf_satellite_shine"
+		texturefile = "gfx/interface/goals/focus_bern_aehf_satellite.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_aehf_satellite.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_aehf_satellite.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_loac_scale_shine"
+		texturefile = "gfx/interface/goals/focus_bern_loac_scale.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_loac_scale.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_loac_scale.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_willard_offutt_shine"
+		texturefile = "gfx/interface/goals/focus_bern_willard_offutt.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_willard_offutt.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_willard_offutt.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_apex_catbox_shine"
+		texturefile = "gfx/interface/goals/focus_bern_apex_catbox.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_apex_catbox.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_apex_catbox.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_golden_sunset_shine"
+		texturefile = "gfx/interface/goals/focus_bern_golden_sunset.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_golden_sunset.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_golden_sunset.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_focus_bern_doomsday_2578916_shine"
+		texturefile = "gfx/interface/goals/focus_bern_doomsday_2578916.dds"
+		effectFile = "gfx/FX/buttonstate.lua"
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_doomsday_2578916.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = -90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		animation = {
+			animationmaskfile = "gfx/interface/goals/focus_bern_doomsday_2578916.dds"
+			animationtexturefile = "gfx/interface/goals/shine_overlay.dds"
+			animationrotation = 90.0
+			animationlooping = no
+			animationtime = 0.75
+			animationdelay = 0
+			animationblendmode = "add"
+			animationtype = "scrolling"
+			animationrotationoffset = { x = 0.0 y = 0.0 }
+			animationtexturescale = { x = 1.0 y = 1.0 }
+		}
+		legacy_lazy_load = no
+	}
 }

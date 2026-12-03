@@ -19,15 +19,47 @@ country_event = {
 			clr_country_flag = BERN_witch_departed_flag
 			clr_country_flag = BERN_golden_truth_achieved
 
-			# Снятие ванильных флагов выборов и Трампа
+			# Снятие ванильных флагов выборов, Движения и преддверия 2ACW
 			set_country_flag = USA_elections_cancelled
 			clr_country_flag = USA_counting_heads_flag
 			clr_country_flag = USA_sided_with_trump_flag
+			clr_country_flag = USA_ridin_with_biden_flag
 			clr_country_flag = USA_political_campaign_flag
+			clr_country_flag = USA_the_movement_flag
+			clr_country_flag = USA_deal_with_the_movement_flag
+			clr_country_flag = USA_dealing_with_a_protest_flag
+			clr_country_flag = USA_siege_being_organized_flag
+			clr_country_flag = USA_civil_war_mission_flag
+			clr_country_flag = USA_civil_war_flag
 
-			# Отмена ванильных миссий предвыборной кампании TFR
-			if = { limit = { has_active_mission = USA_countdown_day_mission } cancel_mission = USA_countdown_day_mission }
-			if = { limit = { has_active_mission = USA_opposistion_action_mission } cancel_mission = USA_opposistion_action_mission }
+			# Отмена ванильных миссий предвыборной кампании, Движения и 2ACW через корректный remove_mission
+			if = { limit = { has_active_mission = USA_countdown_day_mission } remove_mission = USA_countdown_day_mission }
+			if = { limit = { has_active_mission = USA_opposistion_action_mission } remove_mission = USA_opposistion_action_mission }
+			if = { limit = { has_active_mission = USA_civil_war_mission } remove_mission = USA_civil_war_mission }
+			if = { limit = { has_active_mission = USA_siege_being_organized_mission } remove_mission = USA_siege_being_organized_mission }
+			if = { limit = { has_active_mission = USA_movement_protest_state_mission } remove_mission = USA_movement_protest_state_mission }
+
+			# Глобальная новость об инаугурации Ведьмы и карантинный пролог COVID-19 (если пандемия уже активна)
+			if = {
+				limit = { NOT = { has_global_flag = BERN_news_1_fired } }
+				set_global_flag = BERN_news_1_fired
+				news_event = { id = bern_news.1 days = 1 }
+			}
+			if = {
+				limit = {
+					NOT = { has_country_flag = BERN_covid_hinamizawa_event_fired }
+					OR = {
+						has_country_flag = USA_coronavirus_strikes
+						has_idea = higher_covid_cases
+						has_idea = high_covid_cases
+						has_idea = medium_covid_cases
+						has_idea = low_covid_cases
+						has_idea = lower_covid_cases
+					}
+				}
+				set_country_flag = BERN_covid_hinamizawa_event_fired
+				country_event = { id = bern_dom.9 days = 3 }
+			}
 
 			# Удаление ванильных нацдухов и кабинета Трампа из TFR
 			if = { limit = { has_idea = USA_the_trump_economy_idea } remove_ideas = USA_the_trump_economy_idea }
@@ -39,6 +71,11 @@ country_event = {
 			if = { limit = { has_idea = USA_steven_mnuchin_eco } remove_ideas = USA_steven_mnuchin_eco }
 			if = { limit = { has_idea = USA_david_bernhardt_sec } remove_ideas = USA_david_bernhardt_sec }
 			if = { limit = { has_idea = USA_john_ratcliffe_int } remove_ideas = USA_john_ratcliffe_int }
+			if = { limit = { has_idea = USA_mark_esper_theorist } remove_ideas = USA_mark_esper_theorist }
+			if = { limit = { has_idea = USA_david_ottignon_theorist } remove_ideas = USA_david_ottignon_theorist }
+			if = { limit = { has_idea = USA_ben_hodges_theorist } remove_ideas = USA_ben_hodges_theorist }
+			if = { limit = { has_idea = USA_kevin_b_schneider_theorist } remove_ideas = USA_kevin_b_schneider_theorist }
+			if = { limit = { has_idea = USA_chris_miller_theorist } remove_ideas = USA_chris_miller_theorist }
 
 			BERN_remove_prior_usa_bops_effect = yes
 			BERN_initialize_catbox_matrix = yes
@@ -46,6 +83,11 @@ country_event = {
 			set_politics = {
 				ruling_party = nationalist
 				elections_allowed = no
+			}
+			set_party_name = {
+				ideology = nationalist
+				long_name = USA_catbox_administration_long
+				name = USA_catbox_administration
 			}
 			add_popularity = {
 				ideology = nationalist
@@ -84,8 +126,24 @@ country_event = {
 				add_ideas = BERN_erika_furudo_hog
 			}
 			if = {
-				limit = { NOT = { has_idea = BERN_erika_furudo_int } }
-				add_ideas = BERN_erika_furudo_int
+				limit = { NOT = { has_idea = BERN_clair_vaux_bernardus_for } }
+				add_ideas = BERN_clair_vaux_bernardus_for
+			}
+			if = {
+				limit = { NOT = { has_idea = BERN_acting_substitute_eco } }
+				add_ideas = BERN_acting_substitute_eco
+			}
+			if = {
+				limit = { NOT = { has_idea = BERN_dlanor_a_knox_sec } }
+				add_ideas = BERN_dlanor_a_knox_sec
+			}
+			if = {
+				limit = { NOT = { has_idea = BERN_ssvd_apparatus_int } }
+				add_ideas = BERN_ssvd_apparatus_int
+			}
+			if = {
+				limit = { NOT = { has_idea = BERN_willard_h_wright_theorist } }
+				add_ideas = BERN_willard_h_wright_theorist
 			}
 
 			if = {
@@ -700,15 +758,50 @@ country_event = {
 		ai_chance = {
 			factor = 90
 		}
+		save_event_target_as = bern_coerced_actor
 		add_ideas = BERN_schelling_coerced_idea
+		add_timed_idea = {
+			idea = BERN_schelling_reparations_payer
+			days = 365
+		}
 		add_political_power = -150
 		add_stability = -0.15
 		if = {
 			limit = { has_event_target = bern_initiator_usa }
+			every_other_country = {
+				limit = {
+					exists = yes
+					NOT = { tag = event_target:bern_initiator_usa }
+				}
+				event_target:bern_coerced_actor = {
+					diplomatic_relation = {
+						country = PREV
+						relation = guarantee
+						active = no
+					}
+				}
+			}
+			if = {
+				limit = { PRC = { exists = yes NOT = { tag = ROOT } NOT = { is_in_faction_with = ROOT } } }
+				send_embargo = PRC
+			}
+			if = {
+				limit = { SOV = { exists = yes NOT = { tag = ROOT } NOT = { is_in_faction_with = ROOT } } }
+				send_embargo = SOV
+			}
+			if = {
+				limit = { FRA = { exists = yes NOT = { tag = ROOT } NOT = { is_in_faction_with = ROOT } } }
+				send_embargo = FRA
+			}
+			if = {
+				limit = { GER = { exists = yes NOT = { tag = ROOT } NOT = { is_in_faction_with = ROOT } } }
+				send_embargo = GER
+			}
 			event_target:bern_initiator_usa = {
 				add_political_power = 200
 				add_stability = 0.05
 				add_war_support = 0.05
+				add_offsite_building = { type = industrial_complex level = 3 }
 				subtract_from_variable = { BERN_existential_boredom = 25 }
 				clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 				random_owned_controlled_state = {
@@ -728,7 +821,7 @@ country_event = {
 		}
 	}
 
-	# Вариант Б: ИИ с вероятностью 10% отвергает ультиматум и объявляет войну
+	# Вариант Б: ИИ с вероятностью 10% отвергает ультиматум — срабатывает ядерный ответ Шеллинга!
 	option = {
 		name = bernkastel_events.21.b
 		ai_chance = {
@@ -738,10 +831,6 @@ country_event = {
 		add_stability = -0.10
 		if = {
 			limit = { has_event_target = bern_initiator_usa }
-			declare_war_on = {
-				target = event_target:bern_initiator_usa
-				type = topple_government
-			}
 			event_target:bern_initiator_usa = {
 				add_war_support = 0.15
 				add_named_threat = {
@@ -751,6 +840,7 @@ country_event = {
 				subtract_from_variable = { BERN_existential_boredom = 40 }
 				clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 				BERN_recalculate_catbox_modifiers = yes
+				country_event = { id = bernkastel_events.22 hours = 4 }
 			}
 		}
 		else = {
@@ -785,10 +875,19 @@ country_event = {
 					use_nuke = no
 					nuke_type = thermonuclear_bomb
 				}
+				clear_variable = bern_nuke_state
 			}
-			declare_war_on = {
-				target = event_target:bern_blackmail_target
-				type = topple_government
+			if = {
+				limit = { NOT = { has_war_with = event_target:bern_blackmail_target } }
+				declare_war_on = {
+					target = event_target:bern_blackmail_target
+					type = topple_government
+				}
+			}
+			if = {
+				limit = { NOT = { has_global_flag = BERN_news_5_fired } }
+				set_global_flag = BERN_news_5_fired
+				news_event = { id = bern_news.5 hours = 6 }
 			}
 			clear_global_event_target = bern_blackmail_target
 		}
@@ -827,8 +926,9 @@ country_event = {
 		name = bernkastel_events.23.b
 		add_political_power = -25
 		add_to_variable = { var = BERN_acting_cabinet_slots value = -1 }
-		clamp_variable = { var = BERN_acting_cabinet_slots min = 0 max = 20 }
+		clamp_variable = { var = BERN_acting_cabinet_slots min = 0 max = 15 }
 		add_to_variable = { var = BERN_void_ab_initio_charges value = 1 }
+		clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 10 }
 		add_power_balance_value = {
 			id = BERN_boredom_bop
 			value = 0.05
@@ -995,28 +1095,16 @@ country_event = {
 	# Пересечь порог 99,99996% и активировать Машину Судного Дня
 	option = {
 		name = bernkastel_events.103.a
+		set_global_flag = BERN_world_ended_2578916
 		set_country_flag = BERN_se_doomsday_2578916_active
 		set_country_flag = BERN_catbox_sealed_eternally
 		set_country_flag = BERN_doomsday_2578916_ending_flag
-		play_song = "bern_superevent_theme"
+		play_song = "bern_doomsday_theme"
 		set_variable = { var = BERN_existential_boredom value = 0 }
 		set_variable = { var = BERN_schelling_brinkmanship_risk value = 99.99996 }
 		set_variable = { var = BERN_schelling_bar_frame value = 100 }
 		add_war_support = 0.25
-		add_named_threat = {
-			threat = 25
-			name = BERN_schelling_limit_threat
-		}
-		every_other_country = {
-			limit = {
-				OR = {
-					has_war_with = ROOT
-					is_major = yes
-				}
-			}
-			add_ideas = BERN_schelling_coerced_idea
-			add_stability = -0.15
-		}
+		country_event = { id = bern_forpol.99 }
 		BERN_recalculate_catbox_modifiers = yes
 	}
 

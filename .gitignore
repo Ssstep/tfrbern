@@ -52,8 +52,10 @@ env/
 *.log
 repomix-output.*
 
-# Scratch scripts and raw asset workdirs
+# Scratch scripts and raw asset workdirs (Workshop exclusion)
 scratch/
-tools/MinGit/
-tools/*.tmp
+tools/
+gfx/leaders/USA/raw/
 gfx/interface/goals/raw/
+gfx/superevents/*_original.dds
+gfx/source_sprites/

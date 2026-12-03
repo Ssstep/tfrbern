@@ -1,0 +1,72 @@
+spriteTypes = {
+	spriteType = {
+		name = "GFX_bern_ti_boredom"
+		texturefile = "gfx/texticons/bern_ti_boredom.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_logic"
+		texturefile = "gfx/texticons/bern_ti_logic.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_toxin"
+		texturefile = "gfx/texticons/bern_ti_toxin.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_tape"
+		texturefile = "gfx/texticons/bern_ti_tape.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_red_truth"
+		texturefile = "gfx/texticons/bern_ti_red_truth.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_purple"
+		texturefile = "gfx/texticons/bern_ti_purple.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_willard"
+		texturefile = "gfx/texticons/bern_ti_willard.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_furniture"
+		texturefile = "gfx/texticons/bern_ti_furniture.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_void"
+		texturefile = "gfx/texticons/bern_ti_void.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_usd"
+		texturefile = "gfx/texticons/bern_ti_usd.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_gold"
+		texturefile = "gfx/texticons/bern_ti_gold.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_coin"
+		texturefile = "gfx/texticons/bern_ti_coin.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_loac"
+		texturefile = "gfx/texticons/bern_ti_loac.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_ti_nuke"
+		texturefile = "gfx/texticons/bern_ti_nuke.dds"
+		legacy_lazy_load = no
+	}
+}

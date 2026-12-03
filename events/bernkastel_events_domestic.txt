@@ -13,11 +13,11 @@ country_event = {
 		name = bern_dom.1.a
 		add_political_power = 60
 		add_stability = -0.03
-		add_to_variable = { var = BERN_void_ab_initio_charges value = 12 }
+		add_to_variable = { var = BERN_void_ab_initio_charges value = 1 }
 		add_to_variable = { var = BERN_anti_magic_toxin value = 6 }
 		add_to_variable = { var = BERN_logic_error_progress value = 5 }
 		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
-		clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 100 }
+		clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 10 }
 		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
 		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
 		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
@@ -72,11 +72,11 @@ country_event = {
 		add_ideas = BERN_slaughter_at_will_idea
 		add_stability = -0.05
 		add_to_variable = { var = BERN_schedule_f_furniture_ratio value = 28 }
-		add_to_variable = { var = BERN_void_ab_initio_charges value = 15 }
+		add_to_variable = { var = BERN_void_ab_initio_charges value = 2 }
 		add_to_variable = { var = BERN_anti_magic_toxin value = 8 }
 		subtract_from_variable = { var = BERN_existential_boredom value = 14 }
 		clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
-		clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 100 }
+		clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 10 }
 		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
 		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 		BERN_recalculate_catbox_modifiers = yes
@@ -327,6 +327,97 @@ country_event = {
 		clamp_variable = { var = BERN_schelling_brinkmanship_risk min = 5 max = 99.99996 }
 		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
 		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+
+# 9. Эхо Хинамидзавы: Карантин Кошачьего Ящика при COVID-19 (42 U.S.C. § 264)
+country_event = {
+	id = bern_dom.9
+	title = bern_dom.9.t
+	desc = bern_dom.9.d
+	picture = GFX_report_event_bern_hinamizawa_quarantine
+
+	is_triggered_only = yes
+
+	# Изолировать очаги по § 264 и заклеить границы штатов серебряным скотчем Эрики
+	option = {
+		name = bern_dom.9.a
+		add_political_power = 40
+		add_stability = -0.04
+		set_country_flag = BERN_hinamizawa_protocol_enabled
+		if = {
+			limit = { check_variable = { USA_covid_states_var > 0 } }
+			USA_covid_reduction = yes
+		}
+		random_owned_controlled_state = {
+			limit = {
+				has_state_flag = USA_coronavirus_affected_state
+				NOT = { has_state_flag = USA_coronavirus_protected_state }
+			}
+			remove_dynamic_modifier = { modifier = USA_coronavirus_state }
+			clr_state_flag = USA_coronavirus_affected_state
+			set_state_flag = USA_coronavirus_protected_state
+		}
+		if = {
+			limit = { has_active_mission = USA_coronavirus_outbreak_in_state_mission }
+			set_temp_variable = {
+				var = USA_coronavirus_outbreak_in_state_mission_var_temp
+				value = 10
+			}
+			USA_add_covid_growth_time = yes
+		}
+		add_to_variable = { var = BERN_duct_tape_seal_integrity value = 12 }
+		add_to_variable = { var = BERN_red_truth_dossiers value = 2 }
+		add_to_variable = { var = BERN_logic_error_progress value = 6 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		add_to_variable = { var = BERN_willard_heart_resistance value = 6 }
+		clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Конфисковать линии СИЗ через DPA § 4511 и скрыть статистику госпитализаций (PEAD)
+	option = {
+		name = bern_dom.9.b
+		add_war_support = 0.03
+		set_temp_variable = {
+			var = mask_supply_var
+			value = 25000
+		}
+		add_mask_supply = yes
+		add_to_variable = { var = BERN_schedule_f_furniture_ratio value = 10 }
+		add_to_variable = { var = BERN_active_peads_count value = 2 }
+		subtract_from_variable = { var = BERN_anti_magic_toxin value = 8 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 8 }
+		clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
+		clamp_variable = { var = BERN_active_peads_count min = 0 max = 30 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Протокол Уилларда (Правило Ван Дайна № 18): открытые реестры CDC и снятие локдауна
+	option = {
+		name = bern_dom.9.c
+		trigger = {
+			NOT = { has_country_flag = BERN_willard_purged_flag }
+		}
+		add_stability = 0.06
+		if = {
+			limit = { check_variable = { USA_covid_states_var > 0 } }
+			USA_covid_reduction = yes
+		}
+		USA_reduce_locked_down_economy = yes
+		add_to_variable = { var = BERN_willard_heart_resistance value = 12 }
+		add_to_variable = { var = BERN_existential_boredom value = 10 }
+		subtract_from_variable = { var = BERN_anti_magic_toxin value = 5 }
+		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
 		BERN_recalculate_catbox_modifiers = yes
 	}
 }

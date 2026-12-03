@@ -1,7 +1,7 @@
 defined_text = {
 	name = BERN_GetBoredomBar
 	text = {
-		trigger = { check_variable = { BERN_existential_boredom <= 0 } }
+		trigger = { check_variable = { BERN_existential_boredom < 0.5 } }
 		localization_key = BERN_BAR_CYAN_0
 	}
 	text = {
@@ -48,7 +48,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetLogicErrorBar
 	text = {
-		trigger = { check_variable = { BERN_logic_error_progress <= 0 } }
+		trigger = { check_variable = { BERN_logic_error_progress < 0.5 } }
 		localization_key = BERN_BAR_PURP_0
 	}
 	text = {
@@ -95,7 +95,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetToxinBar
 	text = {
-		trigger = { check_variable = { BERN_anti_magic_toxin <= 0 } }
+		trigger = { check_variable = { BERN_anti_magic_toxin < 0.5 } }
 		localization_key = BERN_BAR_ORG_0
 	}
 	text = {
@@ -142,7 +142,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetTapeBar
 	text = {
-		trigger = { check_variable = { BERN_duct_tape_seal_integrity <= 0 } }
+		trigger = { check_variable = { BERN_duct_tape_seal_integrity < 0.5 } }
 		localization_key = BERN_BAR_CYAN_0
 	}
 	text = {
@@ -189,7 +189,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetRedTruthBar
 	text = {
-		trigger = { check_variable = { BERN_red_truth_dossiers <= 0 } }
+		trigger = { check_variable = { BERN_red_truth_dossiers < 0.5 } }
 		localization_key = BERN_BAR_RED_0
 	}
 	text = {
@@ -236,7 +236,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetWillardBar
 	text = {
-		trigger = { check_variable = { BERN_willard_heart_resistance <= 0 } }
+		trigger = { check_variable = { BERN_willard_heart_resistance < 0.5 } }
 		localization_key = BERN_BAR_YEL_0
 	}
 	text = {
@@ -283,7 +283,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetFurnitureBar
 	text = {
-		trigger = { check_variable = { BERN_schedule_f_furniture_ratio <= 0 } }
+		trigger = { check_variable = { BERN_schedule_f_furniture_ratio < 0.5 } }
 		localization_key = BERN_BAR_YEL_0
 	}
 	text = {
@@ -330,7 +330,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetCabinetBar
 	text = {
-		trigger = { check_variable = { BERN_acting_cabinet_slots <= 0 } }
+		trigger = { check_variable = { BERN_acting_cabinet_slots < 0.5 } }
 		localization_key = BERN_BAR_CYAN_0
 	}
 	text = {
@@ -377,7 +377,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetVoidBar
 	text = {
-		trigger = { check_variable = { BERN_void_ab_initio_charges <= 0 } }
+		trigger = { check_variable = { BERN_void_ab_initio_charges < 0.5 } }
 		localization_key = BERN_BAR_PURP_0
 	}
 	text = {
@@ -424,7 +424,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetDelegationBar
 	text = {
-		trigger = { check_variable = { BERN_non_exclusive_delegation <= 0 } }
+		trigger = { check_variable = { BERN_non_exclusive_delegation < 0.5 } }
 		localization_key = BERN_BAR_CYAN_0
 	}
 	text = {
@@ -471,7 +471,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetMainCoreBar
 	text = {
-		trigger = { check_variable = { BERN_main_core_indexed_millions <= 0 } }
+		trigger = { check_variable = { BERN_main_core_indexed_millions < 0.5 } }
 		localization_key = BERN_BAR_CYAN_0
 	}
 	text = {
@@ -518,7 +518,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetPeadsBar
 	text = {
-		trigger = { check_variable = { BERN_active_peads_count <= 0 } }
+		trigger = { check_variable = { BERN_active_peads_count < 0.5 } }
 		localization_key = BERN_BAR_RED_0
 	}
 	text = {
@@ -565,7 +565,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetPlatinumBar
 	text = {
-		trigger = { check_variable = { BERN_minted_platinum_trillions <= 0 } }
+		trigger = { check_variable = { BERN_minted_platinum_trillions < 0.5 } }
 		localization_key = BERN_BAR_YEL_0
 	}
 	text = {
@@ -612,7 +612,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetInflationBar
 	text = {
-		trigger = { check_variable = { BERN_seigniorage_inflation <= 0 } }
+		trigger = { check_variable = { BERN_seigniorage_inflation < 0.5 } }
 		localization_key = BERN_BAR_ORG_0
 	}
 	text = {
@@ -659,7 +659,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetImpoundBar
 	text = {
-		trigger = { check_variable = { BERN_impounded_appropriations_b <= 0 } }
+		trigger = { check_variable = { BERN_impounded_appropriations_b < 0.5 } }
 		localization_key = BERN_BAR_PURP_0
 	}
 	text = {
@@ -706,7 +706,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetContradictionBar
 	text = {
-		trigger = { check_variable = { BERN_purple_contradictions <= 0 } }
+		trigger = { check_variable = { BERN_purple_contradictions < 0.5 } }
 		localization_key = BERN_BAR_PURP_0
 	}
 	text = {
@@ -753,7 +753,7 @@ defined_text = {
 defined_text = {
 	name = BERN_GetSchellingBar
 	text = {
-		trigger = { check_variable = { BERN_schelling_brinkmanship_risk <= 0 } }
+		trigger = { check_variable = { BERN_schelling_brinkmanship_risk < 0.5 } }
 		localization_key = BERN_BAR_RED_0
 	}
 	text = {
@@ -800,57 +800,57 @@ defined_text = {
 defined_text = {
 	name = BERN_GetBopStageHeader
 	text = {
-		trigger = { check_variable = { BERN_existential_boredom < 26 } }
-		localization_key = BERN_BOP_STAGE_1_NAME
+		trigger = { check_variable = { BERN_existential_boredom > 75 } }
+		localization_key = BERN_BOP_STAGE_4_NAME
 	}
 	text = {
-		trigger = { check_variable = { BERN_existential_boredom < 51 } }
-		localization_key = BERN_BOP_STAGE_2_NAME
-	}
-	text = {
-		trigger = { check_variable = { BERN_existential_boredom < 76 } }
+		trigger = { check_variable = { BERN_existential_boredom > 50 } }
 		localization_key = BERN_BOP_STAGE_3_NAME
 	}
 	text = {
-		localization_key = BERN_BOP_STAGE_4_NAME
+		trigger = { check_variable = { BERN_existential_boredom > 25 } }
+		localization_key = BERN_BOP_STAGE_2_NAME
+	}
+	text = {
+		localization_key = BERN_BOP_STAGE_1_NAME
 	}
 }
 
 defined_text = {
 	name = BERN_GetBopStageQuote
 	text = {
-		trigger = { check_variable = { BERN_existential_boredom < 26 } }
-		localization_key = BERN_BOP_STAGE_1_QUOTE
+		trigger = { check_variable = { BERN_existential_boredom > 75 } }
+		localization_key = BERN_BOP_STAGE_4_QUOTE
 	}
 	text = {
-		trigger = { check_variable = { BERN_existential_boredom < 51 } }
-		localization_key = BERN_BOP_STAGE_2_QUOTE
-	}
-	text = {
-		trigger = { check_variable = { BERN_existential_boredom < 76 } }
+		trigger = { check_variable = { BERN_existential_boredom > 50 } }
 		localization_key = BERN_BOP_STAGE_3_QUOTE
 	}
 	text = {
-		localization_key = BERN_BOP_STAGE_4_QUOTE
+		trigger = { check_variable = { BERN_existential_boredom > 25 } }
+		localization_key = BERN_BOP_STAGE_2_QUOTE
+	}
+	text = {
+		localization_key = BERN_BOP_STAGE_1_QUOTE
 	}
 }
 
 defined_text = {
 	name = BERN_GetBopStageEffects
 	text = {
-		trigger = { check_variable = { BERN_existential_boredom < 26 } }
-		localization_key = BERN_BOP_STAGE_1_EFFECTS
+		trigger = { check_variable = { BERN_existential_boredom > 75 } }
+		localization_key = BERN_BOP_STAGE_4_EFFECTS
 	}
 	text = {
-		trigger = { check_variable = { BERN_existential_boredom < 51 } }
-		localization_key = BERN_BOP_STAGE_2_EFFECTS
-	}
-	text = {
-		trigger = { check_variable = { BERN_existential_boredom < 76 } }
+		trigger = { check_variable = { BERN_existential_boredom > 50 } }
 		localization_key = BERN_BOP_STAGE_3_EFFECTS
 	}
 	text = {
-		localization_key = BERN_BOP_STAGE_4_EFFECTS
+		trigger = { check_variable = { BERN_existential_boredom > 25 } }
+		localization_key = BERN_BOP_STAGE_2_EFFECTS
+	}
+	text = {
+		localization_key = BERN_BOP_STAGE_1_EFFECTS
 	}
 }
 
@@ -990,28 +990,100 @@ defined_text = {
 		localization_key = BERN_ALLIANCES_HOLLOWED_PARTIAL
 	}
 	text = {
+		trigger = { check_variable = { BERN_alliance_hollowing > 0 } }
 		localization_key = BERN_ALLIANCES_HOLLOWED_BASE
 	}
+	text = {
+		localization_key = BERN_ALLIANCES_STANDBY
+	}
+}
+
+defined_text = {
+	name = BERN_GetSchellingLoacBarrierText
+	text = {
+		trigger = { check_variable = { BERN_loac_plus_willard > 99.9 } }
+		localization_key = BERN_NC3_LOAC_BARRIER_BROKEN
+	}
+	text = {
+		localization_key = BERN_NC3_LOAC_BARRIER_LIVE
+	}
+}
+
+defined_text = {
+	name = BERN_GetEnding1Status
+	text = {
+		trigger = {
+			check_variable = { BERN_logic_error_progress > 94.9 }
+			check_variable = { BERN_existential_boredom < 75 }
+			check_variable = { BERN_nc3_loac_resistance < 50 }
+		}
+		localization_key = BERN_END_ST_READY_M
+	}
+	text = { localization_key = BERN_END_ST_WAIT }
+}
+
+defined_text = {
+	name = BERN_GetEnding2Status
+	text = {
+		trigger = { check_variable = { BERN_loac_plus_willard > 99.9 } }
+		localization_key = BERN_END_ST_READY_C
+	}
+	text = { localization_key = BERN_END_ST_WAIT }
+}
+
+defined_text = {
+	name = BERN_GetEnding3Status
+	text = {
+		trigger = {
+			OR = {
+				check_variable = { BERN_usd_reserve_share < 35 }
+				check_variable = { BERN_global_gold_flight > 44.9 }
+			}
+		}
+		localization_key = BERN_END_ST_READY_Y
+	}
+	text = { localization_key = BERN_END_ST_WAIT }
+}
+
+defined_text = {
+	name = BERN_GetEnding4Status
+	text = {
+		trigger = {
+			check_variable = { BERN_schelling_brinkmanship_risk > 89 }
+			check_variable = { BERN_nc3_loac_resistance < 50 }
+		}
+		localization_key = BERN_END_ST_READY_R
+	}
+	text = { localization_key = BERN_END_ST_WAIT }
 }
 
 defined_text = {
 	name = BERN_GetEndingsReadinessText
 	text = {
-		trigger = { BERN_is_military_black_blade_ready = yes }
+		trigger = { check_variable = { BERN_loac_plus_willard > 99.9 } }
 		localization_key = BERN_ENDING_READY_BLACK_BLADE
 	}
 	text = {
-		trigger = { BERN_is_gold_sunset_triggered = yes }
+		trigger = {
+			OR = {
+				check_variable = { BERN_usd_reserve_share < 35 }
+				check_variable = { BERN_global_gold_flight > 44.9 }
+			}
+		}
 		localization_key = BERN_ENDING_READY_GOLD_SUNSET
 	}
 	text = {
-		trigger = { BERN_is_logic_error_ending_ready = yes }
+		trigger = {
+			check_variable = { BERN_logic_error_progress > 94.9 }
+			check_variable = { BERN_existential_boredom < 75 }
+			check_variable = { BERN_nc3_loac_resistance < 50 }
+		}
 		localization_key = BERN_ENDING_READY_LOGIC_ERROR
 	}
 	text = {
 		trigger = {
 			check_variable = { BERN_schelling_brinkmanship_risk > 89 }
-			check_variable = { BERN_nc3_loac_resistance < 55 }
+			check_variable = { BERN_nc3_loac_resistance < 50 }
 		}
 		localization_key = BERN_ENDING_READY_DOOMSDAY
 	}

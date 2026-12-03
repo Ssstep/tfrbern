@@ -1,0 +1,137 @@
+add_namespace = bern_news
+
+# 1. Мировые новости: Инаугурация Фредерики Бернкастель и закрытие Вашингтона
+news_event = {
+	id = bern_news.1
+	title = bern_news.1.t
+	desc = bern_news.1.d
+	picture = GFX_bern_news_1_inauguration
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = bern_news.1.a
+		trigger = {
+			tag = USA
+			has_country_flag = BERN_bernkastel_ruling_flag
+		}
+	}
+	option = {
+		name = bern_news.1.b
+		trigger = {
+			NOT = {
+				AND = {
+					tag = USA
+					has_country_flag = BERN_bernkastel_ruling_flag
+				}
+			}
+		}
+	}
+}
+
+# 2. Мировые новости: Платиновая монета в $1 триллион и 4-дневный дефолт ISDA на рынке репо
+news_event = {
+	id = bern_news.2
+	title = bern_news.2.t
+	desc = bern_news.2.d
+	picture = GFX_bern_news_2_coin_repo
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = bern_news.2.a
+		trigger = {
+			tag = USA
+		}
+	}
+	option = {
+		name = bern_news.2.b
+		trigger = {
+			NOT = { tag = USA }
+		}
+	}
+}
+
+# 3. Мировые новости: Процедурный паралич НАТО ("Чай со сливами" и вето по Секции 1250A)
+news_event = {
+	id = bern_news.3
+	title = bern_news.3.t
+	desc = bern_news.3.d
+	picture = GFX_bern_news_3_nato_schism
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = bern_news.3.a
+		trigger = {
+			tag = USA
+		}
+	}
+	option = {
+		name = bern_news.3.b
+		trigger = {
+			OR = {
+				tag = FRA
+				tag = GER
+				tag = ENG
+				tag = PLD
+			}
+		}
+	}
+	option = {
+		name = bern_news.3.c
+		trigger = {
+			NOT = { tag = USA }
+			NOT = { tag = FRA }
+			NOT = { tag = GER }
+			NOT = { tag = ENG }
+			NOT = { tag = PLD }
+		}
+	}
+}
+
+# 4. Мировые новости: Секция 338 Смута — Хоули и массовый уход центробанков в золото
+news_event = {
+	id = bern_news.4
+	title = bern_news.4.t
+	desc = bern_news.4.d
+	picture = GFX_bern_news_4_gold_flight
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = bern_news.4.a
+		trigger = {
+			tag = USA
+		}
+	}
+	option = {
+		name = bern_news.4.b
+		trigger = {
+			NOT = { tag = USA }
+		}
+	}
+}
+
+# 5. Мировые новости: Порог Кана — Никсона 99.99996% и эсхатологический шантаж Шеллинга
+news_event = {
+	id = bern_news.5
+	title = bern_news.5.t
+	desc = bern_news.5.d
+	picture = GFX_bern_news_5_schelling_threshold
+	is_triggered_only = yes
+	major = yes
+
+	option = {
+		name = bern_news.5.a
+		trigger = {
+			tag = USA
+		}
+	}
+	option = {
+		name = bern_news.5.b
+		trigger = {
+			NOT = { tag = USA }
+		}
+	}
+}

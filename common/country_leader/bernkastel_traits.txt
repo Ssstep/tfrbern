@@ -67,4 +67,19 @@ leader_traits = {
 		political_power_gain = -0.15
 		defensive_war_stability_factor = 0.20
 	}
+
+	trait_acting_treasury_seignior = {
+		random = no
+		political_power_gain = 0.05
+		production_speed_buildings_factor = 0.06
+		consumer_goods_factor = -0.04
+	}
+
+	trait_ssvd_panopticon_apparatus = {
+		random = no
+		agency_upgrade_time = -0.25
+		enemy_operative_detection_chance_factor = 0.35
+		decryption_factor = 0.25
+		foreign_subversive_activites = -0.25
+	}
 }

@@ -66,18 +66,12 @@ guiTypes = {
 			alwaystransparent = yes
 		}
 
-		iconType = {
-			name = "toxin_led"
-			spriteType = "GFX_bern_led_purple"
-			position = { x = 127 y = 214 }
-		}
-
 		instantTextBoxType = {
 			name = "toxin_text"
-			position = { x = 147 y = 213 }
+			position = { x = 132 y = 213 }
 			font = "hoi_16mbs"
 			text = "BERN_TEL_TOXIN_TEXT"
-			maxWidth = 236
+			maxWidth = 252
 			maxHeight = 20
 			pdx_tooltip = "BERN_TEL_TOXIN_TT"
 		}
@@ -241,55 +235,55 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "tray_header_title"
-			position = { x = 102 y = 448 }
+			position = { x = 102 y = 447 }
 			font = "hoi_16mbs"
 			text = "BERN_GUI_TRAY_TITLE"
-			maxWidth = 280
-			maxHeight = 18
+			maxWidth = 382
+			maxHeight = 20
 			format = left
 		}
 		instantTextBoxType = {
 			name = "meter_furniture_txt"
-			position = { x = 102 y = 470 }
+			position = { x = 102 y = 472 }
 			font = "hoi_16mbs"
 			text = "BERN_GUI_METER_FURNITURE_TEXT"
-			maxWidth = 275
-			maxHeight = 18
+			maxWidth = 280
+			maxHeight = 20
 			format = left
 			pdx_tooltip = "BERN_GUI_FURNITURE_TT"
 		}
 		instantTextBoxType = {
 			name = "meter_cabinet_txt"
-			position = { x = 102 y = 494 }
+			position = { x = 102 y = 497 }
 			font = "hoi_16mbs"
 			text = "BERN_GUI_METER_CABINET_TEXT"
-			maxWidth = 275
-			maxHeight = 18
+			maxWidth = 280
+			maxHeight = 20
 			format = left
 			pdx_tooltip = "BERN_GUI_FVRA_ACTING_TT"
 		}
 		instantTextBoxType = {
 			name = "meter_void_txt"
-			position = { x = 102 y = 518 }
+			position = { x = 102 y = 522 }
 			font = "hoi_16mbs"
 			text = "BERN_GUI_METER_VOID_TEXT"
-			maxWidth = 275
-			maxHeight = 18
+			maxWidth = 280
+			maxHeight = 20
 			format = left
 			pdx_tooltip = "BERN_GUI_FVRA_TRAY_TT"
 		}
 		buttonType = {
 			name = "tumbler_furniture_btn"
-			position = { x = 397 y = 460 }
+			position = { x = 397 y = 470 }
 			quadTextureSprite = "GFX_bern_tumbler_purple"
 			buttonFont = "hoi_16mbs"
-			buttonText = "BERN_TUMBLER_FURNITURE"
+			buttonText = ""
 			pdx_tooltip = "BERN_TUMBLER_FURNITURE_TT"
 			clicksound = click_default
 		}
 		buttonType = {
 			name = "purge_tray_btn"
-			position = { x = 384 y = 496 }
+			position = { x = 384 y = 504 }
 			spriteType = "GFX_bern_gui_btn_purple"
 			buttonFont = "hoi_16mbs"
 			buttonText = "BERN_GUI_BTN_VOID_PURGE"
@@ -298,122 +292,97 @@ guiTypes = {
 		}
 
 		# --- ЯРУС IV: НИЖНЯЯ МАТРИЦА ДОСКИ ---
-		iconType = {
-			name = "mat_core_led"
-			spriteType = "GFX_bern_led_cyan"
-			position = { x = 16 y = 572 }
-		}
 		instantTextBoxType = {
 			name = "mat_core_txt"
-			position = { x = 38 y = 570 }
+			position = { x = 22 y = 572 }
 			font = "hoi_16mbs"
 			text = "BERN_TEL_MAIN_CORE_TEXT"
-			maxWidth = 350
-			maxHeight = 20
+			maxWidth = 372
+			maxHeight = 22
 			pdx_tooltip = "BERN_TEL_MAIN_CORE_TT"
 		}
 		buttonType = {
 			name = "tumbler_core_btn"
-			position = { x = 402 y = 567 }
+			position = { x = 402 y = 571 }
 			quadTextureSprite = "GFX_bern_tumbler_blue"
 			buttonFont = "hoi_16mbs"
-			buttonText = "BERN_TUMBLER_CORE"
+			buttonText = ""
 			pdx_tooltip = "BERN_TUMBLER_CORE_TT"
 			clicksound = click_default
 		}
 
-		iconType = {
-			name = "mat_pead_icon"
-			spriteType = "GFX_decision_pead"
-			position = { x = 14 y = 614 }
-		}
 		instantTextBoxType = {
 			name = "mat_pead_txt"
-			position = { x = 38 y = 614 }
+			position = { x = 22 y = 615 }
 			font = "hoi_16mbs"
 			text = "BERN_TEL_PEADS_TEXT"
-			maxWidth = 350
-			maxHeight = 20
+			maxWidth = 372
+			maxHeight = 22
 			pdx_tooltip = "BERN_TEL_PEADS_TT"
 		}
 		buttonType = {
 			name = "tumbler_pead_btn"
-			position = { x = 402 y = 611 }
+			position = { x = 402 y = 613 }
 			quadTextureSprite = "GFX_bern_tumbler_purple"
 			buttonFont = "hoi_16mbs"
-			buttonText = "BERN_TUMBLER_PEAD"
+			buttonText = ""
 			pdx_tooltip = "BERN_TUMBLER_PEAD_TT"
 			clicksound = click_default
 		}
 
-		iconType = {
-			name = "mat_mint_icon"
-			spriteType = "GFX_decision_trillion_coin"
-			position = { x = 14 y = 656 }
-		}
 		instantTextBoxType = {
 			name = "mat_mint_txt"
-			position = { x = 38 y = 656 }
+			position = { x = 22 y = 657 }
 			font = "hoi_16mbs"
 			text = "BERN_TEL_PLATINUM_COMBINED_TEXT"
-			maxWidth = 350
-			maxHeight = 20
+			maxWidth = 372
+			maxHeight = 22
 			pdx_tooltip = "BERN_TEL_PLATINUM_TT"
 		}
 		buttonType = {
 			name = "tumbler_mint_btn"
-			position = { x = 402 y = 653 }
+			position = { x = 402 y = 655 }
 			quadTextureSprite = "GFX_bern_tumbler_gold"
 			buttonFont = "hoi_16mbs"
-			buttonText = "BERN_TUMBLER_MINT"
+			buttonText = ""
 			pdx_tooltip = "BERN_TUMBLER_MINT_TT"
 			clicksound = click_default
 		}
 
-		iconType = {
-			name = "mat_impound_icon"
-			spriteType = "GFX_decision_void_ab_initio"
-			position = { x = 14 y = 698 }
-		}
 		instantTextBoxType = {
 			name = "mat_impound_txt"
-			position = { x = 38 y = 698 }
+			position = { x = 22 y = 699 }
 			font = "hoi_16mbs"
 			text = "BERN_TEL_IMPOUND_COMBINED_TEXT"
-			maxWidth = 350
-			maxHeight = 20
+			maxWidth = 372
+			maxHeight = 22
 			pdx_tooltip = "BERN_TEL_IMPOUND_TT"
 		}
 		buttonType = {
 			name = "tumbler_impound_btn"
-			position = { x = 402 y = 695 }
+			position = { x = 402 y = 697 }
 			quadTextureSprite = "GFX_bern_tumbler_purple"
 			buttonFont = "hoi_16mbs"
-			buttonText = "BERN_TUMBLER_IMPOUND"
+			buttonText = ""
 			pdx_tooltip = "BERN_TUMBLER_IMPOUND_TT"
 			clicksound = click_default
 		}
 
-		iconType = {
-			name = "mat_schelling_icon"
-			spriteType = "GFX_decision_shard"
-			position = { x = 14 y = 740 }
-		}
 		instantTextBoxType = {
 			name = "mat_schelling_txt"
-			position = { x = 38 y = 740 }
+			position = { x = 22 y = 741 }
 			font = "hoi_16mbs"
 			text = "BERN_TEL_SCHELLING_TEXT"
-			maxWidth = 350
-			maxHeight = 20
+			maxWidth = 372
+			maxHeight = 22
 			pdx_tooltip = "BERN_TEL_SCHELLING_TT"
 		}
 		buttonType = {
 			name = "tumbler_schelling_btn"
-			position = { x = 402 y = 737 }
+			position = { x = 402 y = 739 }
 			quadTextureSprite = "GFX_bern_tumbler_red"
 			buttonFont = "hoi_16mbs"
-			buttonText = "BERN_TUMBLER_SCHELLING"
+			buttonText = ""
 			pdx_tooltip = "BERN_TUMBLER_SCHELLING_TT"
 			clicksound = click_default
 		}
@@ -429,7 +398,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "econ_c1_title"
-			position = { x = 24 y = 52 }
+			position = { x = 24 y = 50 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_FED_TITLE"
 			maxWidth = 452
@@ -439,48 +408,48 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "econ_fed_loss_txt"
-			position = { x = 24 y = 78 }
+			position = { x = 24 y = 72 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_FED_LOSS_TEXT"
 			maxWidth = 452
-			maxHeight = 34
+			maxHeight = 38
 			format = left
 			pdx_tooltip = "BERN_HUD2_FED_LOSS_TT"
 		}
 		instantTextBoxType = {
 			name = "econ_fomc_txt"
-			position = { x = 24 y = 116 }
+			position = { x = 24 y = 110 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_FOMC_TEXT"
 			maxWidth = 452
-			maxHeight = 34
+			maxHeight = 38
 			format = left
 			pdx_tooltip = "BERN_HUD2_FOMC_TT"
 		}
 		instantTextBoxType = {
 			name = "econ_debt_txt"
-			position = { x = 24 y = 154 }
+			position = { x = 24 y = 148 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_DEBT_TEXT"
 			maxWidth = 452
-			maxHeight = 34
+			maxHeight = 38
 			format = left
 			pdx_tooltip = "BERN_HUD2_DEBT_TT"
 		}
 		instantTextBoxType = {
 			name = "econ_coin_status_txt"
-			position = { x = 24 y = 192 }
+			position = { x = 24 y = 189 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_COIN_STATUS_TEXT"
 			maxWidth = 452
-			maxHeight = 20
+			maxHeight = 24
 			format = center
 			pdx_tooltip = "BERN_HUD2_FOMC_TT"
 		}
 
 		instantTextBoxType = {
 			name = "econ_c2_title"
-			position = { x = 24 y = 234 }
+			position = { x = 24 y = 231 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_COFER_TITLE"
 			maxWidth = 452
@@ -490,48 +459,48 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "econ_usd_txt"
-			position = { x = 24 y = 262 }
+			position = { x = 24 y = 254 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_USD_SHARE_TEXT"
 			maxWidth = 452
-			maxHeight = 34
+			maxHeight = 38
 			format = left
 			pdx_tooltip = "BERN_HUD2_USD_TT"
 		}
 		instantTextBoxType = {
 			name = "econ_gold_txt"
-			position = { x = 24 y = 304 }
+			position = { x = 24 y = 294 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_GOLD_FLIGHT_TEXT"
 			maxWidth = 452
-			maxHeight = 34
+			maxHeight = 38
 			format = left
 			pdx_tooltip = "BERN_HUD2_GOLD_TT"
 		}
 		instantTextBoxType = {
 			name = "econ_tariff_txt"
-			position = { x = 24 y = 346 }
+			position = { x = 24 y = 336 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_TARIFF_TEXT"
 			maxWidth = 452
-			maxHeight = 36
+			maxHeight = 44
 			format = left
 			pdx_tooltip = "BERN_HUD2_TARIFF_TT"
 		}
 		instantTextBoxType = {
 			name = "econ_esf_txt"
-			position = { x = 24 y = 390 }
+			position = { x = 24 y = 386 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_ESF_IMPOUND_TEXT"
 			maxWidth = 452
-			maxHeight = 40
+			maxHeight = 44
 			format = left
 			pdx_tooltip = "BERN_HUD2_ESF_TT"
 		}
 
 		instantTextBoxType = {
 			name = "econ_c3_title"
-			position = { x = 24 y = 464 }
+			position = { x = 24 y = 462 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_ACTIONS_TITLE"
 			maxWidth = 452
@@ -541,16 +510,17 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "econ_fomc_audit_desc"
-			position = { x = 24 y = 496 }
+			position = { x = 24 y = 490 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_BTN1_DESC"
-			maxWidth = 310
-			maxHeight = 40
+			maxWidth = 312
+			maxHeight = 48
 			format = left
+			pdx_tooltip = "BERN_HUD2_BTN1_TT"
 		}
 		buttonType = {
 			name = "econ_fomc_audit_btn"
-			position = { x = 344 y = 500 }
+			position = { x = 344 y = 496 }
 			spriteType = "GFX_bern_gui_btn_blue"
 			buttonFont = "hoi_16mbs"
 			buttonText = "BERN_HUD2_BTN1_LABEL"
@@ -559,16 +529,17 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "econ_premium_bonds_desc"
-			position = { x = 24 y = 554 }
+			position = { x = 24 y = 548 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_BTN2_DESC"
-			maxWidth = 310
-			maxHeight = 40
+			maxWidth = 312
+			maxHeight = 48
 			format = left
+			pdx_tooltip = "BERN_HUD2_BTN2_TT"
 		}
 		buttonType = {
 			name = "econ_premium_bonds_btn"
-			position = { x = 344 y = 558 }
+			position = { x = 344 y = 554 }
 			spriteType = "GFX_bern_gui_btn_red"
 			buttonFont = "hoi_16mbs"
 			buttonText = "BERN_HUD2_BTN2_LABEL"
@@ -577,16 +548,17 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "econ_esf_swap_desc"
-			position = { x = 24 y = 612 }
+			position = { x = 24 y = 606 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_BTN3_DESC"
-			maxWidth = 310
-			maxHeight = 40
+			maxWidth = 312
+			maxHeight = 48
 			format = left
+			pdx_tooltip = "BERN_HUD2_BTN3_TT"
 		}
 		buttonType = {
 			name = "econ_esf_swap_btn"
-			position = { x = 344 y = 616 }
+			position = { x = 344 y = 612 }
 			spriteType = "GFX_bern_gui_btn_purple"
 			buttonFont = "hoi_16mbs"
 			buttonText = "BERN_HUD2_BTN3_LABEL"
@@ -595,11 +567,11 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "econ_fiscal_footnote"
-			position = { x = 24 y = 674 }
+			position = { x = 24 y = 664 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD2_FISCAL_FOOTNOTE"
-			maxWidth = 452
-			maxHeight = 86
+			maxWidth = 456
+			maxHeight = 108
 			format = left
 			alwaystransparent = yes
 		}
@@ -615,7 +587,7 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "forpol_c1_title"
-			position = { x = 24 y = 52 }
+			position = { x = 24 y = 50 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_ALLIANCES_TITLE"
 			maxWidth = 452
@@ -625,21 +597,21 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "forpol_hollowing_txt"
-			position = { x = 24 y = 78 }
+			position = { x = 24 y = 74 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_HOLLOWING_TEXT"
 			maxWidth = 452
-			maxHeight = 34
+			maxHeight = 38
 			format = left
 			pdx_tooltip = "BERN_HUD3_HOLLOWING_TT"
 		}
 		instantTextBoxType = {
 			name = "forpol_treaties_txt"
-			position = { x = 24 y = 118 }
+			position = { x = 24 y = 116 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_TREATIES_TEXT"
 			maxWidth = 452
-			maxHeight = 40
+			maxHeight = 44
 			format = left
 			pdx_tooltip = "BERN_HUD3_TREATIES_TT"
 		}
@@ -649,14 +621,14 @@ guiTypes = {
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_WTO_UNSC_TEXT"
 			maxWidth = 452
-			maxHeight = 40
+			maxHeight = 44
 			format = left
 			pdx_tooltip = "BERN_HUD3_WTO_TT"
 		}
 
 		instantTextBoxType = {
 			name = "forpol_c2_title"
-			position = { x = 24 y = 234 }
+			position = { x = 24 y = 231 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_NC3_TITLE"
 			maxWidth = 452
@@ -666,48 +638,48 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "forpol_loac_txt"
-			position = { x = 24 y = 262 }
+			position = { x = 24 y = 254 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_LOAC_TEXT"
 			maxWidth = 452
-			maxHeight = 34
+			maxHeight = 38
 			format = left
 			pdx_tooltip = "BERN_HUD3_LOAC_TT"
 		}
 		instantTextBoxType = {
 			name = "forpol_combined_blade_txt"
-			position = { x = 24 y = 304 }
+			position = { x = 24 y = 295 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_BLADE_SUM_TEXT"
 			maxWidth = 452
-			maxHeight = 36
+			maxHeight = 26
 			format = left
 			pdx_tooltip = "BERN_HUD3_LOAC_TT"
 		}
 		instantTextBoxType = {
 			name = "forpol_schelling_txt"
-			position = { x = 24 y = 348 }
+			position = { x = 24 y = 325 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_SCHELLING_TEXT"
 			maxWidth = 452
-			maxHeight = 36
+			maxHeight = 38
 			format = left
 			pdx_tooltip = "BERN_TEL_SCHELLING_TT"
 		}
 		instantTextBoxType = {
 			name = "forpol_sole_auth_txt"
-			position = { x = 24 y = 394 }
+			position = { x = 24 y = 367 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_NC3_DOCTRINE_TEXT"
 			maxWidth = 452
-			maxHeight = 40
+			maxHeight = 68
 			format = left
 			alwaystransparent = yes
 		}
 
 		instantTextBoxType = {
 			name = "forpol_c3_title"
-			position = { x = 24 y = 464 }
+			position = { x = 24 y = 462 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_ACTIONS_TITLE"
 			maxWidth = 452
@@ -717,16 +689,17 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "forpol_wto_desc"
-			position = { x = 24 y = 496 }
+			position = { x = 24 y = 490 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_BTN1_DESC"
-			maxWidth = 310
-			maxHeight = 40
+			maxWidth = 312
+			maxHeight = 48
 			format = left
+			pdx_tooltip = "BERN_HUD3_BTN1_TT"
 		}
 		buttonType = {
 			name = "forpol_wto_void_btn"
-			position = { x = 344 y = 500 }
+			position = { x = 344 y = 496 }
 			spriteType = "GFX_bern_gui_btn_purple"
 			buttonFont = "hoi_16mbs"
 			buttonText = "BERN_HUD3_BTN1_LABEL"
@@ -735,16 +708,17 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "forpol_purge_desc"
-			position = { x = 24 y = 554 }
+			position = { x = 24 y = 548 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_BTN2_DESC"
-			maxWidth = 310
-			maxHeight = 40
+			maxWidth = 312
+			maxHeight = 48
 			format = left
+			pdx_tooltip = "BERN_HUD3_BTN2_TT"
 		}
 		buttonType = {
 			name = "forpol_nc3_purge_btn"
-			position = { x = 344 y = 558 }
+			position = { x = 344 y = 554 }
 			spriteType = "GFX_bern_gui_btn_red"
 			buttonFont = "hoi_16mbs"
 			buttonText = "BERN_HUD3_BTN2_LABEL"
@@ -753,16 +727,17 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "forpol_willard_desc"
-			position = { x = 24 y = 612 }
+			position = { x = 24 y = 606 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_BTN3_DESC"
-			maxWidth = 310
-			maxHeight = 40
+			maxWidth = 312
+			maxHeight = 48
 			format = left
+			pdx_tooltip = "BERN_HUD3_BTN3_TT"
 		}
 		buttonType = {
 			name = "forpol_loac_brief_btn"
-			position = { x = 344 y = 616 }
+			position = { x = 344 y = 612 }
 			spriteType = "GFX_bern_gui_btn_grey"
 			buttonFont = "hoi_16mbs"
 			buttonText = "BERN_HUD3_BTN3_LABEL"
@@ -771,11 +746,11 @@ guiTypes = {
 		}
 		instantTextBoxType = {
 			name = "forpol_endings_txt"
-			position = { x = 24 y = 674 }
+			position = { x = 24 y = 664 }
 			font = "hoi_16mbs"
 			text = "BERN_HUD3_ENDINGS_TEXT"
-			maxWidth = 452
-			maxHeight = 86
+			maxWidth = 456
+			maxHeight = 112
 			format = left
 			alwaystransparent = yes
 		}
@@ -788,7 +763,7 @@ guiTypes = {
 			position = { x = 12 y = 8 }
 			spriteType = "GFX_bern_gui_tab_1_btn"
 			buttonFont = "hoi_16mbs"
-			buttonText = ""
+			buttonText = "BERN_GUI_TAB_1_LABEL"
 			pdx_tooltip = "BERN_GUI_TAB_1_TT"
 			clicksound = click_default
 		}
@@ -804,7 +779,7 @@ guiTypes = {
 			position = { x = 175 y = 8 }
 			spriteType = "GFX_bern_gui_tab_2_btn"
 			buttonFont = "hoi_16mbs"
-			buttonText = ""
+			buttonText = "BERN_GUI_TAB_2_LABEL"
 			pdx_tooltip = "BERN_GUI_TAB_2_TT"
 			clicksound = click_default
 		}
@@ -820,7 +795,7 @@ guiTypes = {
 			position = { x = 338 y = 8 }
 			spriteType = "GFX_bern_gui_tab_3_btn"
 			buttonFont = "hoi_16mbs"
-			buttonText = ""
+			buttonText = "BERN_GUI_TAB_3_LABEL"
 			pdx_tooltip = "BERN_GUI_TAB_3_TT"
 			clicksound = click_default
 		}

@@ -24,8 +24,55 @@ $baseBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
 $g.FillRectangle($baseBrush, 0, 0, $w, $h)
 $baseBrush.Dispose()
 
-# 2. Draw existing architecture art if present, with heavy dimming (65% darkness + cold indigo tint #0b0d17)
+Write-Host "=== 0. CLEANING BAKED TEXT FROM bern_gui_architecture_bg.png ==="
 $existingArchPath = "$decDir\bern_gui_architecture_bg.png"
+if (Test-Path $existingArchPath) {
+    $archSrc = [System.Drawing.Bitmap]::FromFile($existingArchPath)
+    $archClean = New-Object System.Drawing.Bitmap($archSrc.Width, $archSrc.Height, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $ag = [System.Drawing.Graphics]::FromImage($archClean)
+    $ag.DrawImage($archSrc, 0, 0, $archSrc.Width, $archSrc.Height)
+    $archSrc.Dispose()
+
+    # 1) Erase baked title "АРХИТЕКТУРА ИСПОЛНИТЕЛЬНОЙ ВЛАСТИ ВЕДЬМЫ ЧУДЕС" above banner
+    $skyBr = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 20, 22, 28))
+    $ag.FillRectangle($skyBr, 114, 152, 314, 21)
+    $skyBr.Dispose()
+
+    # 2) Erase baked "ПРЕЗИДЕНТ ФРЕДЕРИКА БЕРНКАСТЕЛЬ..." in center crystal banner
+    $bannerBr = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
+        [System.Drawing.PointF]::new(0.0, 185.0),
+        [System.Drawing.PointF]::new(0.0, 232.0),
+        [System.Drawing.Color]::FromArgb(255, 36, 33, 62),
+        [System.Drawing.Color]::FromArgb(255, 44, 41, 78)
+    )
+    $ag.FillRectangle($bannerBr, 188, 185, 156, 46)
+    $bannerBr.Dispose()
+
+    # 3) Erase baked plaque subtitles under the 3 pillars (covering y=365..406 cleanly inside plaque boxes)
+    $plaqueBlue = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 56, 86, 122))
+    $ag.FillRectangle($plaqueBlue, 64, 368, 122, 38)
+    $plaqueBlue.Dispose()
+
+    $plaqueRed = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 104, 42, 60))
+    $ag.FillRectangle($plaqueRed, 200, 368, 134, 38)
+    $plaqueRed.Dispose()
+
+    $plaqueGrey = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 54, 62, 70))
+    $ag.FillRectangle($plaqueGrey, 352, 368, 118, 38)
+    $plaqueGrey.Dispose()
+
+    # 4) Erase baked bottom chessboard rim subtitle
+    $rimBr = New-Object System.Drawing.SolidBrush([System.Drawing.Color]::FromArgb(255, 56, 68, 84))
+    $ag.FillRectangle($rimBr, 110, 507, 315, 15)
+    $rimBr.Dispose()
+
+    $ag.Dispose()
+    $archClean.Save($existingArchPath, $fmt)
+    $archClean.Dispose()
+    Write-Host "Cleaned baked Russian text from bern_gui_architecture_bg.png"
+}
+
+# 2. Draw cleaned architecture art if present, with heavy dimming (65% darkness + cold indigo tint #0b0d17)
 if (Test-Path $existingArchPath) {
     $existing = [System.Drawing.Bitmap]::FromFile($existingArchPath)
     # Draw stretched to cover top dome and pillars
@@ -134,163 +181,25 @@ $bmp.Dispose()
 Write-Host "Created bern_gui_catbox_grand_bg.png (500x790)"
 
 
-Write-Host "`n=== 2. PROCESSING 5 AUTHENTIC TFR DECISION PORTRAITS ==="
+Write-Host "`n=== 2. RUNNING CANONICAL UMINEKO PORTRAITS PIPELINE ==="
+& (Join-Path $PSScriptRoot "build_canonical_portraits.ps1")
 
-function Process-TFR-Portrait {
-    param(
-        [string]$srcPath,
-        [string]$dstPath,
-        [int]$targetW,
-        [int]$targetH,
-        [System.Drawing.Color]$neonColor,
-        [int]$srcCropTop = 10
-    )
-
-    $srcBmp = [System.Drawing.Bitmap]::FromFile((Resolve-Path $srcPath).Path)
-
-    $cropW = [float]$srcBmp.Width
-    $cropH = $cropW * ($targetH / [float]$targetW)
-    if ($cropH -gt ($srcBmp.Height - $srcCropTop)) {
-        $cropH = $srcBmp.Height - $srcCropTop
-        $cropW = $cropH * ($targetW / [float]$targetH)
-    }
-    $cropX = ($srcBmp.Width - $cropW) / 2.0
-    $cropY = [float]$srcCropTop
-
-    $dstBmp = New-Object System.Drawing.Bitmap($targetW, $targetH, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
-    $g = [System.Drawing.Graphics]::FromImage($dstBmp)
-    $g.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
-    $g.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
-    $g.PixelOffsetMode = [System.Drawing.Drawing2D.PixelOffsetMode]::HighQuality
-
-    # Dark studio gradient background (no white or ragged edges)
-    $bgBrush = New-Object System.Drawing.Drawing2D.LinearGradientBrush(
-        [System.Drawing.PointF]::new(0.0, 0.0),
-        [System.Drawing.PointF]::new(0.0, [float]$targetH),
-        [System.Drawing.Color]::FromArgb(255, 20, 23, 34),
-        [System.Drawing.Color]::FromArgb(255, 8, 9, 14)
-    )
-    $g.FillRectangle($bgBrush, 0, 0, $targetW, $targetH)
-    $bgBrush.Dispose()
-
-    # Draw scaled upper-bust portrait
-    $srcRect = [System.Drawing.RectangleF]::new($cropX, $cropY, $cropW, $cropH)
-    $dstRect = [System.Drawing.RectangleF]::new(0, 0, $targetW, $targetH)
-    $g.DrawImage($srcBmp, $dstRect, $srcRect, [System.Drawing.GraphicsUnit]::Pixel)
-    $g.Dispose()
-    $srcBmp.Dispose()
-
-    # Pixel processing: S-curve contrast, CRT scanlines (15% darken on even rows), vignette
-    $cx = ($targetW - 1) / 2.0
-    $cy = ($targetH - 1) / 2.0
-
-    $rect = New-Object System.Drawing.Rectangle(0, 0, $targetW, $targetH)
-    $bmpData = $dstBmp.LockBits($rect, [System.Drawing.Imaging.ImageLockMode]::ReadWrite, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
-    $stride = $bmpData.Stride
-    $ptr = $bmpData.Scan0
-    $totalBytes = [Math]::Abs($stride) * $targetH
-    $rgbValues = New-Object byte[] $totalBytes
-    [System.Runtime.InteropServices.Marshal]::Copy($ptr, $rgbValues, 0, $totalBytes)
-
-    for ($y = 0; $y -lt $targetH; $y++) {
-        $rowOffset = $y * $stride
-        $isEvenRow = ($y % 2 -eq 0)
-        $scanMult = if ($isEvenRow) { 0.85 } else { 1.0 }
-
-        $dy = ($y - $cy) / $cy
-
-        for ($x = 0; $x -lt $targetW; $x++) {
-            $idx = $rowOffset + ($x * 4)
-
-            # Vignette factor based on normalized radius
-            $dx = ($x - $cx) / $cx
-            $rad = [Math]::Sqrt($dx * $dx + $dy * $dy)
-            $vig = 1.0
-            if ($rad -gt 0.5) {
-                $vig = 1.0 - ([Math]::Min(1.0, ($rad - 0.5) / 0.7) * 0.45)
-            }
-
-            # S-curve contrast + vignette + scanline
-            foreach ($ch in @($idx, $idx + 1, $idx + 2)) {
-                $val = $rgbValues[$ch] / 255.0
-                # Smoothstep S-curve
-                $sval = $val * $val * (3.0 - 2.0 * $val)
-                # Blend 60% S-curve, 40% original
-                $blended = 0.4 * $val + 0.6 * $sval
-                # Apply vignette & scanline
-                $finalVal = $blended * $vig * $scanMult * 255.0
-                if ($finalVal -lt 0) { $finalVal = 0 }
-                if ($finalVal -gt 255) { $finalVal = 255 }
-                $rgbValues[$ch] = [byte][Math]::Round($finalVal)
-            }
-        }
-    }
-
-    [System.Runtime.InteropServices.Marshal]::Copy($rgbValues, 0, $ptr, $totalBytes)
-    $dstBmp.UnlockBits($bmpData)
-
-    # Double techno frame TFR (outer dark steel #242834 2px + inner neon 1px in character color)
-    $g2 = [System.Drawing.Graphics]::FromImage($dstBmp)
-    $outerPen = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(255, 36, 40, 52), 2)
-    $innerPen = New-Object System.Drawing.Pen($neonColor, 1)
-
-    # Outer 2px dark steel frame
-    $g2.DrawRectangle($outerPen, 1, 1, $targetW - 2, $targetH - 2)
-
-    # Inner 1px neon frame
-    $g2.DrawRectangle($innerPen, 2, 2, $targetW - 5, $targetH - 5)
-
-    $outerPen.Dispose()
-    $innerPen.Dispose()
-    $g2.Dispose()
-
-    $dstBmp.Save($dstPath, [System.Drawing.Imaging.ImageFormat]::Png)
-    $dstBmp.Dispose()
-    Write-Host "Processed portrait -> $dstPath ($targetW x $targetH)"
-}
-
-# 1. Frederica Bernkastel (Small: 80x96, Neon Purple #b840e0)
-Process-TFR-Portrait `
-    -srcPath "$leadersDir\portrait_frederica_bernkastel.png" `
-    -dstPath "$leadersDir\portrait_frederica_bernkastel_small.png" `
-    -targetW 80 -targetH 96 `
-    -neonColor ([System.Drawing.Color]::FromArgb(255, 184, 64, 224)) `
-    -srcCropTop 8
-
-# Also copy to decisions directory if referenced
+# Small Bernkastel leader portrait (80x96) crisp downscale from portrait_frederica_bernkastel.png (no muddy yellow wash)
+$bernLeaderSrc = [System.Drawing.Bitmap]::FromFile((Resolve-Path "$leadersDir\portrait_frederica_bernkastel.png").Path)
+$bernSmall = New-Object System.Drawing.Bitmap(80, 96, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+$bsg = [System.Drawing.Graphics]::FromImage($bernSmall)
+$bsg.InterpolationMode = [System.Drawing.Drawing2D.InterpolationMode]::HighQualityBicubic
+$bsg.SmoothingMode = [System.Drawing.Drawing2D.SmoothingMode]::HighQuality
+$bsg.DrawImage($bernLeaderSrc, (New-Object System.Drawing.Rectangle(0, 0, 80, 96)), (New-Object System.Drawing.Rectangle(0, 8, $bernLeaderSrc.Width, [int]($bernLeaderSrc.Width * 96 / 80))), [System.Drawing.GraphicsUnit]::Pixel)
+$outerBern = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(255, 36, 40, 52), 2)
+$innerBern = New-Object System.Drawing.Pen([System.Drawing.Color]::FromArgb(255, 184, 64, 224), 1)
+$bsg.DrawRectangle($outerBern, 1, 1, 78, 94)
+$bsg.DrawRectangle($innerBern, 2, 2, 75, 91)
+$outerBern.Dispose(); $innerBern.Dispose(); $bsg.Dispose(); $bernLeaderSrc.Dispose()
+$bernSmall.Save("$leadersDir\portrait_frederica_bernkastel_small.png", $fmt)
+$bernSmall.Dispose()
 Copy-Item "$leadersDir\portrait_frederica_bernkastel_small.png" "$decDir\portrait_frederica_bernkastel_small.png" -Force
-
-# 2. Erika Furudo (80x86, Neon Cyan #00e5ff)
-Process-TFR-Portrait `
-    -srcPath "$leadersDir\portrait_erika_furudo.png" `
-    -dstPath "$decDir\bern_portrait_erika.png" `
-    -targetW 80 -targetH 86 `
-    -neonColor ([System.Drawing.Color]::FromArgb(255, 0, 229, 255)) `
-    -srcCropTop 12
-
-# 3. Dlanor A. Knox (80x86, Neon Crimson #ff2a55)
-Process-TFR-Portrait `
-    -srcPath "$leadersDir\portrait_dlanor_a_knox.png" `
-    -dstPath "$decDir\bern_portrait_dlanor.png" `
-    -targetW 80 -targetH 86 `
-    -neonColor ([System.Drawing.Color]::FromArgb(255, 255, 42, 85)) `
-    -srcCropTop 10
-
-# 4. Willard H. Wright (80x86, Neon Amber #ffb020)
-Process-TFR-Portrait `
-    -srcPath "$leadersDir\portrait_willard_h_wright.png" `
-    -dstPath "$decDir\bern_portrait_willard.png" `
-    -targetW 80 -targetH 86 `
-    -neonColor ([System.Drawing.Color]::FromArgb(255, 255, 176, 32)) `
-    -srcCropTop 10
-
-# 5. Clair Vaux Bernardus (76x86, Neon Purple #b840e0)
-Process-TFR-Portrait `
-    -srcPath "$leadersDir\portrait_clair_vaux_bernardus.png" `
-    -dstPath "$decDir\bern_portrait_clair.png" `
-    -targetW 76 -targetH 86 `
-    -neonColor ([System.Drawing.Color]::FromArgb(255, 184, 64, 224)) `
-    -srcCropTop 10
+Write-Host "Updated portrait_frederica_bernkastel_small.png (80x96)"
 
 
 Write-Host "`n=== 3. BUILDING INTERACTIVE TUMBLERS (2 FRAMES: OFF / ON) ==="

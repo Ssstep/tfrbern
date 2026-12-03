@@ -9,6 +9,9 @@ scripted_gui = {
 				has_country_flag = BERN_se_logic_error_active
 				has_country_flag = BERN_se_doomsday_2578916_active
 			}
+			NOT = {
+				has_global_flag = super_events_off_flag
+			}
 		}
 
 		triggers = {
@@ -21,7 +24,7 @@ scripted_gui = {
 		}
 
 		effects = {
-			superevent_close_btn_click = {
+			Super_Event_Close_click = {
 				clr_country_flag = BERN_se_inauguration_active
 				clr_country_flag = BERN_se_logic_error_active
 				clr_country_flag = BERN_se_doomsday_2578916_active

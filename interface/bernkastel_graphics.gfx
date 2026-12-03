@@ -43,6 +43,26 @@ spriteTypes = {
 		name = "GFX_idea_clair_vaux_bernardus"
 		texturefile = "gfx/interface/ideas/idea_clair_vaux_bernardus.png"
 	}
+	spriteType = {
+		name = "GFX_idea_acting_substitute_eco"
+		texturefile = "gfx/interface/ideas/idea_acting_substitute_eco.png"
+	}
+	spriteType = {
+		name = "GFX_idea_ssvd_apparatus"
+		texturefile = "gfx/interface/ideas/idea_ssvd_apparatus.png"
+	}
+
+	# Custom Bernkastel USA Ideology / Subideology Icon (66x68 PNG)
+	spriteType = {
+		name = "GFX_ideology_USA_autocrat"
+		texturefile = "gfx/interface/ideologies/autocrat_USA.png"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_ideology_USA_nationalist_group"
+		texturefile = "gfx/interface/ideologies/autocrat_USA.png"
+		legacy_lazy_load = no
+	}
 
 	# National Spirits (64x64 PNG)
 	spriteType = {
@@ -184,74 +204,91 @@ spriteTypes = {
 		texturefile = "gfx/interface/decisions/decision_boredom.png"
 	}
 
-	# Report Event Pictures (500x250 PNG)
+	# Report Event Pictures (500x250 32-bit BGRA8 DDS)
 	spriteType = {
 		name = "GFX_report_event_bernkastel_inauguration"
-		texturefile = "gfx/event_pictures/report_event_bernkastel_inauguration.png"
+		texturefile = "gfx/event_pictures/report_event_bernkastel_inauguration.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_trillion_coin"
-		texturefile = "gfx/event_pictures/report_event_trillion_coin.png"
+		texturefile = "gfx/event_pictures/report_event_trillion_coin.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_tea_and_plums"
-		texturefile = "gfx/event_pictures/report_event_tea_and_plums.png"
+		texturefile = "gfx/event_pictures/report_event_tea_and_plums.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_willard_confrontation"
-		texturefile = "gfx/event_pictures/report_event_willard_confrontation.png"
+		texturefile = "gfx/event_pictures/report_event_willard_confrontation.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_logic_error"
-		texturefile = "gfx/event_pictures/report_event_logic_error.png"
+		texturefile = "gfx/event_pictures/report_event_logic_error.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_slaughter_scotus"
-		texturefile = "gfx/event_pictures/report_event_bern_slaughter_scotus.png"
+		texturefile = "gfx/event_pictures/report_event_bern_slaughter_scotus.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_cook_fed_hearing"
-		texturefile = "gfx/event_pictures/report_event_bern_cook_fed_hearing.png"
+		texturefile = "gfx/event_pictures/report_event_bern_cook_fed_hearing.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_premium_bonds"
-		texturefile = "gfx/event_pictures/report_event_bern_premium_bonds.png"
+		texturefile = "gfx/event_pictures/report_event_bern_premium_bonds.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_repo_default"
-		texturefile = "gfx/event_pictures/report_event_bern_repo_default.png"
+		texturefile = "gfx/event_pictures/report_event_bern_repo_default.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_section_338"
-		texturefile = "gfx/event_pictures/report_event_bern_section_338.png"
+		texturefile = "gfx/event_pictures/report_event_bern_section_338.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_wto_void"
-		texturefile = "gfx/event_pictures/report_event_bern_wto_void.png"
+		texturefile = "gfx/event_pictures/report_event_bern_wto_void.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_nato_veto"
-		texturefile = "gfx/event_pictures/report_event_bern_nato_veto.png"
+		texturefile = "gfx/event_pictures/report_event_bern_nato_veto.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_pacific_treaties"
-		texturefile = "gfx/event_pictures/report_event_bern_pacific_treaties.png"
+		texturefile = "gfx/event_pictures/report_event_bern_pacific_treaties.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_kahn_nc3"
-		texturefile = "gfx/event_pictures/report_event_bern_kahn_nc3.png"
+		texturefile = "gfx/event_pictures/report_event_bern_kahn_nc3.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_loac_refusal"
-		texturefile = "gfx/event_pictures/report_event_bern_loac_refusal.png"
+		texturefile = "gfx/event_pictures/report_event_bern_loac_refusal.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_gold_flight"
-		texturefile = "gfx/event_pictures/report_event_bern_gold_flight.png"
+		texturefile = "gfx/event_pictures/report_event_bern_gold_flight.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_pocket_midnight"
-		texturefile = "gfx/event_pictures/report_event_bern_pocket_midnight.png"
+		texturefile = "gfx/event_pictures/report_event_bern_pocket_midnight.dds"
+		legacy_lazy_load = no
 	}
 	spriteType = {
 		name = "GFX_report_event_bern_cit_customs_refund"
@@ -271,6 +308,38 @@ spriteTypes = {
 	spriteType = {
 		name = "GFX_report_event_bern_olc_pentagon_rift"
 		texturefile = "gfx/event_pictures/report_event_bern_olc_pentagon_rift.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_report_event_bern_hinamizawa_quarantine"
+		texturefile = "gfx/event_pictures/report_event_bern_hinamizawa_quarantine.dds"
+		legacy_lazy_load = no
+	}
+
+	# World News Pictures (400x150 BGRA8 DDS)
+	spriteType = {
+		name = "GFX_bern_news_1_inauguration"
+		texturefile = "gfx/event_pictures/bern_news_1_inauguration.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_news_2_coin_repo"
+		texturefile = "gfx/event_pictures/bern_news_2_coin_repo.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_news_3_nato_schism"
+		texturefile = "gfx/event_pictures/bern_news_3_nato_schism.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_news_4_gold_flight"
+		texturefile = "gfx/event_pictures/bern_news_4_gold_flight.dds"
+		legacy_lazy_load = no
+	}
+	spriteType = {
+		name = "GFX_bern_news_5_schelling_threshold"
+		texturefile = "gfx/event_pictures/bern_news_5_schelling_threshold.dds"
 		legacy_lazy_load = no
 	}
 }

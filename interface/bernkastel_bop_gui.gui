@@ -93,29 +93,29 @@ guiTypes = {
 		# Цитата Ведьмы для текущего этапа
 		instantTextBoxType = {
 			name = "bop_stage_quote"
-			position = { x = 160 y = 78 }
+			position = { x = 160 y = 76 }
 			font = "hoi_16mbs"
 			text = "BERN_BOP_STAGE_QUOTE_TEXT"
 			maxWidth = 325
-			maxHeight = 48
+			maxHeight = 52
 			format = left
 		}
 
 		# Активные эффекты и модификаторы этапа
 		instantTextBoxType = {
 			name = "bop_stage_effects"
-			position = { x = 160 y = 130 }
+			position = { x = 160 y = 132 }
 			font = "hoi_16mbs"
 			text = "BERN_BOP_STAGE_EFFECTS_TEXT"
 			maxWidth = 325
-			maxHeight = 40
+			maxHeight = 46
 			format = left
 		}
 
 		# Статус равновесия BoP и связь с Логической Ошибкой
 		instantTextBoxType = {
 			name = "bop_matrix_linkage"
-			position = { x = 160 y = 178 }
+			position = { x = 160 y = 182 }
 			font = "hoi_16mbs"
 			text = "BERN_BOP_MATRIX_LINKAGE"
 			maxWidth = 325

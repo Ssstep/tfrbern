@@ -2,8 +2,9 @@ import os
 import re
 import struct
 import glob
+from pathlib import Path
 
-ROOT = r"c:\Users\ssste\Desktop\The fire rises Bernkastel USA"
+ROOT = str(Path(__file__).resolve().parent.parent)
 
 errors = []
 warnings = []
@@ -64,18 +65,29 @@ for path in sorted(set(script_files)):
     # Check stale references & bad TFR macros
     if "BERN_gameboard_telemetry_dm" in clean:
         errors.append(f"[STALE] BERN_gameboard_telemetry_dm still referenced in {rel}")
+    if "BERN_erika_furudo_int" in clean:
+        errors.append(f"[STALE] Duplicate Slot-5 BERN_erika_furudo_int still referenced in {rel} (use BERN_ssvd_apparatus_int)")
     if re.search(r'\badd_threat\s*=', clean):
         errors.append(f"[SYNTAX] Invalid effect 'add_threat =' in {rel} (use add_named_threat)")
     for bad_macro in re.finditer(r'\b(add_income|add_debt|add_inflation)\s*=\s*(?!yes\b|\{)([^\s}]+)', clean):
         errors.append(f"[MACRO] TFR macro must be '{bad_macro.group(1)} = yes', found '={bad_macro.group(2)}' in {rel}")
+    if path.endswith(".txt"):
+        for cmp_m in re.finditer(r'(<=|>=)', no_quotes):
+            line_no = no_quotes[:cmp_m.start()].count('\n') + 1
+            errors.append(f"[SYNTAX] Invalid Clausewitz operator '{cmp_m.group(1)}' in {rel}:{line_no} (use '<', '>', or 'compare = less_than_or_equals')")
 
-# 2. YML BOM, syntax, color codes, duplicates
-loc_keys = {}
+# 2. YML BOM, syntax, color codes, duplicates (per-language), dollar escaping, glyphs, texticons
+loc_keys_by_lang = {}
+texticon_refs = []
 yml_files = glob.glob(os.path.join(ROOT, "localisation", "**", "*.yml"), recursive=True)
 valid_color_codes = set("CLWBRGbgYHTO123456789t!Mm")  # Excluding invalid §0!
 
 for ypath in sorted(yml_files):
     rel = os.path.relpath(ypath, ROOT)
+    rel_parts = Path(rel).parts
+    lang = rel_parts[1] if len(rel_parts) >= 3 else "unknown"
+    lang_keys = loc_keys_by_lang.setdefault(lang, {})
+
     with open(ypath, "rb") as f:
         raw = f.read()
     if not raw.startswith(b"\xef\xbb\xbf"):
@@ -86,23 +98,61 @@ for ypath in sorted(yml_files):
         errors.append(f"[ENCODING] Invalid UTF-8 in {rel}: {e}")
         continue
 
+    expected_header = f"l_{lang}:"
     lines = text.splitlines()
+    first_nonempty = next((ln.strip() for ln in lines if ln.strip() and not ln.strip().startswith("#")), "")
+    if lang in ("russian", "english", "japanese") and first_nonempty != expected_header:
+        errors.append(f"[YML HEADER] Expected '{expected_header}' at top of {rel}, found '{first_nonempty}'")
+
     for lno, line in enumerate(lines, 1):
         stripped = line.strip()
-        if not stripped or stripped.startswith('#') or stripped == "l_russian:":
+        if not stripped or stripped.startswith('#') or stripped in ("l_russian:", "l_english:", "l_japanese:"):
             continue
         m = re.match(r'^([^\s:]+):(\d*)\s+"(.*)"\s*(?:#.*)?$', stripped)
         if not m:
             errors.append(f"[YML SYNTAX] Bad loc line in {rel}:{lno}: {stripped[:80]}")
             continue
         k, ver, val = m.groups()
-        if k in loc_keys:
-            errors.append(f"[YML DUP] Duplicate key '{k}' at {rel}:{lno} (first at line {loc_keys[k]})")
-        loc_keys[k] = lno
+        if k in lang_keys:
+            errors.append(f"[YML DUP] Duplicate key '{k}' in {lang} at {rel}:{lno} (first at line {lang_keys[k]})")
+        lang_keys[k] = lno
         for cm in re.finditer(r'§(.)', val):
             code = cm.group(1)
             if code not in valid_color_codes:
                 errors.append(f"[COLOR] Invalid Paradox color code '§{code}' in {rel}:{lno} ({k})")
+        val_no_esc_dollar = val.replace("$$", "")
+        if val_no_esc_dollar.count("$") > 1:
+            errors.append(f"[YML DOLLAR] Unescaped multiple '$' on line in {rel}:{lno} ({k}) — use '$$' or '£bern_ti_usd '")
+        for bad_ch in ("\u2022", "\u25a0", "\u25ba", "\u2192"):
+            if bad_ch in val:
+                errors.append(f"[YML GLYPH] Forbidden bitmap-unsupported glyph U+{ord(bad_ch):04X} in {rel}:{lno} ({k})")
+        val_no_expr = re.sub(r'\[(?:\?|[A-Za-z_][A-Za-z0-9_.]*)[^\]]*\]', '', val)
+        if re.search(r'\[[^\]]*(?:[А-Яа-яЁёA-Za-z\u3040-\u30ff\u4e00-\u9fff]+:\s)[^\]]*\]', val_no_expr):
+            errors.append(f"[YML BRACKET] Literal '[...]' around text in {rel}:{lno} ({k}) — HOI4 will strip it")
+        for tm in re.finditer(r'£([A-Za-z0-9_]+)', val):
+            texticon_refs.append((rel, lno, k, tm.group(1)))
+            if tm.group(1).startswith("bern_ti_"):
+                after = val[tm.end():tm.end() + 1]
+                if after and after != " ":
+                    errors.append(f"[TEXTICON SPACE] Missing space after '£{tm.group(1)}' in {rel}:{lno} ({k})")
+
+# Cross-language symmetry check (russian <-> english <-> japanese)
+required_langs = ("russian", "english", "japanese")
+for required_lang in required_langs:
+    if required_lang not in loc_keys_by_lang:
+        errors.append(f"[LOC] Missing required language directory: localisation/{required_lang}/")
+
+if all(lang in loc_keys_by_lang for lang in required_langs):
+    lang_sets = {lang: set(loc_keys_by_lang[lang]) for lang in required_langs}
+    all_keys = set().union(*lang_sets.values())
+    common_keys = set.intersection(*lang_sets.values())
+    for k in sorted(all_keys - common_keys):
+        present_in = [lang for lang in required_langs if k in lang_sets[lang]]
+        missing_in = [lang for lang in required_langs if k not in lang_sets[lang]]
+        errors.append(f"[LOC SYNC] Key '{k}' missing in {', '.join(missing_in)} (present in {', '.join(present_in)})")
+    loc_keys = {k: loc_keys_by_lang["russian"][k] for k in common_keys}
+else:
+    loc_keys = loc_keys_by_lang.get("russian", {})
 
 # 3. Parse GFX sprites and check binary headers on disk (supports nested blocks like progressbartype size={})
 sprites = {}
@@ -111,7 +161,7 @@ for gpath in gfx_files:
     rel = os.path.relpath(gpath, ROOT)
     with open(gpath, "r", encoding="utf-8-sig") as f:
         gtext = strip_comments(f.read())
-    for block in re.finditer(r'(spriteType|progressbartype)\s*=\s*\{', gtext):
+    for block in re.finditer(r'(spriteType|progressbartype)\s*=\s*\{', gtext, re.IGNORECASE):
         start = block.end()
         d = 1
         pos = start
@@ -126,8 +176,19 @@ for gpath in gfx_files:
         if not nm:
             continue
         sname = nm.group(1)
-        textures = re.findall(r'(?:texturefile|textureFile1|textureFile2)\s*=\s*"([^"]+)"', body, re.IGNORECASE)
+        textures = re.findall(r'\b(?:texturefile|textureFile1|textureFile2|animationmaskfile)\s*=\s*"([^"]+)"', body, re.IGNORECASE)
         sprites[sname] = textures
+        if rel.endswith("bernkastel_goals.gfx") and sname.startswith("GFX_focus_bern_") and sname.endswith("_shine"):
+            if not re.search(r'effectFile\s*=\s*"gfx/FX/buttonstate\.lua"', body):
+                errors.append(f"[SHINE] Focus shine sprite '{sname}' missing effectFile = \"gfx/FX/buttonstate.lua\"")
+            if not re.search(r'\banimation\s*=\s*\{', body):
+                errors.append(f"[SHINE] Focus shine sprite '{sname}' missing animation block")
+            elif 'gfx/interface/goals/shine_overlay.dds' not in body:
+                errors.append(f"[SHINE] Focus shine sprite '{sname}' missing shine_overlay.dds animationtexturefile")
+        if rel.endswith("bernkastel_goals.gfx") and sname.startswith("GFX_focus_bern_"):
+            for tex in textures:
+                if not tex.lower().endswith(".dds"):
+                    errors.append(f"[GOAL FORMAT] Focus sprite '{sname}' must use .dds, found '{tex}'")
         for tex in textures:
             disk_path = os.path.join(ROOT, tex.replace("/", os.sep))
             if not os.path.exists(disk_path):
@@ -143,6 +204,8 @@ for gpath in gfx_files:
                     w, h = struct.unpack(">II", hdr[16:24])
                     if "gfx/interface/goals/" in tex and (w, h) != (160, 140):
                         errors.append(f"[SIZE] Focus icon {tex} is {w}x{h}, expected 160x140")
+                    elif "gfx/interface/ideologies/" in tex and (w, h) != (66, 68):
+                        errors.append(f"[SIZE] Ideology icon {tex} is {w}x{h}, expected 66x68")
                     elif "gfx/event_pictures/" in tex and (w, h) != (500, 250):
                         errors.append(f"[SIZE] Event pic {tex} is {w}x{h}, expected 500x250")
             elif ext == ".dds":
@@ -155,12 +218,35 @@ for gpath in gfx_files:
                         errors.append(f"[DDS] Bad dwSize={dwSize} in {tex}")
                     if fourcc == b"DX10":
                         errors.append(f"[DDS] Forbidden DX10 FourCC in {tex}")
-                    if "gfx/superevents/" in tex and (dwWidth, dwHeight) != (556, 320):
-                        errors.append(f"[SIZE] Superevent {tex} is {dwWidth}x{dwHeight}, expected 556x320")
+                    if "gfx/superevents/" in tex and (dwWidth, dwHeight) != (982, 594):
+                        errors.append(f"[SIZE] Superevent {tex} is {dwWidth}x{dwHeight}, expected 982x594 (native TFR Super_event_bg window)")
                     elif "gfx/interface/goals/" in tex and (dwWidth, dwHeight) != (160, 140):
                         errors.append(f"[SIZE] Focus icon {tex} is {dwWidth}x{dwHeight}, expected 160x140")
-                    elif "gfx/event_pictures/" in tex and (dwWidth, dwHeight) != (500, 250):
-                        errors.append(f"[SIZE] Event pic {tex} is {dwWidth}x{dwHeight}, expected 500x250")
+                    elif "gfx/event_pictures/" in tex:
+                        bname = os.path.basename(tex)
+                        if bname.startswith("bern_news_"):
+                            if (dwWidth, dwHeight) != (400, 150):
+                                errors.append(f"[SIZE] News pic {tex} is {dwWidth}x{dwHeight}, expected 400x150")
+                        elif (dwWidth, dwHeight) != (500, 250):
+                            errors.append(f"[SIZE] Event pic {tex} is {dwWidth}x{dwHeight}, expected 500x250")
+                    elif "gfx/texticons/" in tex and (dwWidth, dwHeight) not in ((20, 20), (22, 22)):
+                        errors.append(f"[SIZE] Texticon {tex} is {dwWidth}x{dwHeight}, expected 20x20 or 22x22")
+
+VANILLA_TEXTICONS = {
+    "pol_power",
+    "stability_texticon",
+    "war_support_texticon",
+    "command_power",
+    "civ_factory",
+    "mil_factory",
+    "manpower_texticon",
+    "nav_dockyard_texticon",
+    "civ_factory_output",
+    "industry_texticon",
+}
+for yrel, ylno, yk, tiname in texticon_refs:
+    if f"GFX_{tiname}" not in sprites and tiname not in VANILLA_TEXTICONS:
+        errors.append(f"[TEXTICON] Undefined inline texticon '£{tiname}' (expected GFX_{tiname}) in {yrel}:{ylno} ({yk})")
 
 # 4. Validate Focus Tree structure, prereqs, resolved coordinates, icons & loc
 focus_path = os.path.join(ROOT, "common", "national_focus", "USA_bernkastel_focus.txt")
@@ -257,7 +343,7 @@ for epath in sorted(glob.glob(os.path.join(ROOT, "events", "*.txt"))):
     erel = os.path.relpath(epath, ROOT)
     with open(epath, "r", encoding="utf-8-sig") as f:
         etext = strip_comments(f.read())
-    for m in re.finditer(r'(?m)^country_event\s*=\s*\{', etext):
+    for m in re.finditer(r'(?m)^(?:country_event|news_event)\s*=\s*\{', etext):
         start = m.end()
         d = 1
         pos = start
@@ -390,9 +476,9 @@ for spath in glob.glob(os.path.join(ROOT, "common", "**", "*.txt"), recursive=Tr
     srel = os.path.relpath(spath, ROOT)
     with open(spath, "r", encoding="utf-8-sig") as f:
         stext = strip_comments(f.read())
-    for ev_call in re.finditer(r'\bcountry_event\s*=\s*\{\s*id\s*=\s*([A-Za-z0-9_.]+)', stext):
+    for ev_call in re.finditer(r'\b(?:country_event|news_event)\s*=\s*\{\s*id\s*=\s*([A-Za-z0-9_.]+)', stext):
         eid = ev_call.group(1)
-        if eid.startswith(("bernkastel_events.", "bern_dom.", "bern_econ.", "bern_forpol.")) and eid not in defined_events:
+        if eid.startswith(("bernkastel_events.", "bern_dom.", "bern_econ.", "bern_forpol.", "bern_news.")) and eid not in defined_events:
             errors.append(f"[EVENT REF] Missing target event '{eid}' in {srel}")
     for eff_call in re.finditer(r'\b(BERN_[a-zA-Z0-9_]+_effect|BERN_initialize_catbox_matrix|BERN_recalculate_catbox_modifiers)\s*=\s*yes', stext):
         ef = eff_call.group(1)
@@ -406,6 +492,39 @@ for spath in glob.glob(os.path.join(ROOT, "common", "**", "*.txt"), recursive=Tr
         tr = trg_call.group(1)
         if tr not in defined_triggers:
             errors.append(f"[TRIGGER REF] Undefined scripted trigger '{tr}' in {srel}")
+
+# 8. Music & Audio validation (Ogg Vorbis, 44100 Hz, stereo per AGENTS.md)
+music_dir = os.path.join(ROOT, "music")
+music_assets_text = ""
+for apath in glob.glob(os.path.join(music_dir, "*.asset")):
+    with open(apath, "r", encoding="utf-8-sig") as f:
+        music_assets_text += "\n" + strip_comments(f.read())
+
+registered_songs = set(re.findall(r'\bname\s*=\s*"([^"]+)"', music_assets_text))
+for spath in glob.glob(os.path.join(ROOT, "common", "**", "*.txt"), recursive=True) + glob.glob(os.path.join(ROOT, "events", "*.txt")):
+    srel = os.path.relpath(spath, ROOT)
+    with open(spath, "r", encoding="utf-8-sig") as f:
+        stext = strip_comments(f.read())
+    for pm in re.finditer(r'\bplay_song\s*=\s*"([^"]+)"', stext):
+        song = pm.group(1)
+        if song not in registered_songs:
+            errors.append(f"[AUDIO] play_song references unregistered track '{song}' in {srel}")
+
+for mfile in sorted(glob.glob(os.path.join(music_dir, "*.ogg"))):
+    mrel = os.path.relpath(mfile, ROOT)
+    with open(mfile, "rb") as mf:
+        hdr = mf.read(512)
+    if not hdr.startswith(b"OggS"):
+        errors.append(f"[AUDIO] Invalid OggS container magic in {mrel}")
+        continue
+    vidx = hdr.find(b"\x01vorbis")
+    if vidx == -1 or vidx + 16 > len(hdr):
+        errors.append(f"[AUDIO] Missing Vorbis identification header in {mrel}")
+        continue
+    ch = hdr[vidx + 11]
+    rate = struct.unpack("<I", hdr[vidx + 12 : vidx + 16])[0]
+    if ch != 2 or rate != 44100:
+        errors.append(f"[AUDIO] {mrel} is ch={ch} rate={rate} Hz, expected stereo (2) 44100 Hz")
 
 print("=" * 65)
 print(f"BERNKASTEL SUBMOD VALIDATION SUMMARY")

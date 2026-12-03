@@ -1,0 +1,7 @@
+focus_tree = {
+	id = BERN_sealed_wasteland_focus
+	country = {
+		factor = 0
+	}
+	default = no
+}

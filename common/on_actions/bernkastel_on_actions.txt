@@ -1,0 +1,46 @@
+# Еженедельная страховка для пути Фредерики Бернкастель (без использования on_daily)
+on_actions = {
+	on_weekly_USA = {
+		effect = {
+			if = {
+				limit = { has_country_flag = BERN_bernkastel_ruling_flag }
+
+				# Гарантированное подавление отложенных миссий выборов, Движения и 2ACW из базового TFR
+				if = {
+					limit = { NOT = { has_country_flag = USA_elections_cancelled } }
+					set_country_flag = USA_elections_cancelled
+				}
+				clr_country_flag = USA_counting_heads_flag
+				clr_country_flag = USA_political_campaign_flag
+				clr_country_flag = USA_the_movement_flag
+				clr_country_flag = USA_deal_with_the_movement_flag
+				clr_country_flag = USA_dealing_with_a_protest_flag
+				clr_country_flag = USA_siege_being_organized_flag
+				clr_country_flag = USA_civil_war_mission_flag
+
+				if = { limit = { has_active_mission = USA_countdown_day_mission } remove_mission = USA_countdown_day_mission }
+				if = { limit = { has_active_mission = USA_opposistion_action_mission } remove_mission = USA_opposistion_action_mission }
+				if = { limit = { has_active_mission = USA_civil_war_mission } remove_mission = USA_civil_war_mission }
+				if = { limit = { has_active_mission = USA_siege_being_organized_mission } remove_mission = USA_siege_being_organized_mission }
+				if = { limit = { has_active_mission = USA_movement_protest_state_mission } remove_mission = USA_movement_protest_state_mission }
+
+				# Одноразовый запуск сюжетного ивента по COVID-19 ("Эхо Хинамидзавы") при начале пандемии в TFR
+				if = {
+					limit = {
+						NOT = { has_country_flag = BERN_covid_hinamizawa_event_fired }
+						OR = {
+							has_country_flag = USA_coronavirus_strikes
+							has_idea = higher_covid_cases
+							has_idea = high_covid_cases
+							has_idea = medium_covid_cases
+							has_idea = low_covid_cases
+							has_idea = lower_covid_cases
+						}
+					}
+					set_country_flag = BERN_covid_hinamizawa_event_fired
+					country_event = { id = bern_dom.9 days = 1 }
+				}
+			}
+		}
+	}
+}

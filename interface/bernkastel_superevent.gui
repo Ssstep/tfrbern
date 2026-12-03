@@ -1,78 +1,71 @@
 guiTypes = {
 	containerWindowType = {
 		name = "bernkastel_superevent_window"
+		size = { width = 982 height = 594 }
 		position = { x = 0 y = 0 }
-		size = { width = 580 height = 500 }
-		orientation = center
-		origo = center
+		Orientation = center
+		Origo = center
+		clipping = no
 		moveable = yes
-		click_to_front = yes
 
-		# Built-in HOI4 window background
-		background = {
-			name = "Background"
-			quadTextureSprite = "GFX_tiled_bg"
-		}
-
-		# Inner container
-		containerWindowType = {
-			name = "inner_dark_box"
-			position = { x = 10 y = 10 }
-			size = { width = 560 height = 480 }
-			background = {
-				name = "inner_bg"
-				quadTextureSprite = "GFX_tiled_window_transparent"
-			}
-		}
-
-		# 1. Superevent Image (556x320)
+		# Нативная картинка суперивента TFR (982x594 BGRA8 DDS) под оверлеем GFX_Super_event_bg
 		iconType = {
 			name = "superevent_image"
 			spriteType = "GFX_sp_event_bernkastel_presidency"
-			position = { x = 12 y = 48 }
+			position = { x = 0 y = 30 }
 			alwaystransparent = yes
 		}
 
 		iconType = {
 			name = "superevent_doomsday_image"
 			spriteType = "GFX_sp_event_bernkastel_doomsday"
-			position = { x = 12 y = 48 }
+			position = { x = 0 y = 30 }
 			alwaystransparent = yes
 		}
 
-		# 2. Superevent Title
+		# Нативная рамка и CRT-подложка TFR (1001x639)
+		iconType = {
+			name = "Background"
+			spriteType = "GFX_Super_event_bg"
+			position = { x = 0 y = 0 }
+			alwaystransparent = yes
+		}
+
+		# Заголовок суперивента (VCR02_20)
 		instantTextBoxType = {
-			name = "superevent_title"
-			position = { x = 20 y = 16 }
-			font = "hoi_24header"
+			name = "Pax_Super_Event_Title_textbox"
+			position = { x = 260 y = 20 }
+			font = "VCR02_20"
+			borderSize = { x = 0 y = 0 }
 			text = "[BERN_GetSuperEventTitle]"
-			maxWidth = 540
-			maxHeight = 30
+			maxWidth = 490
+			maxHeight = 20
+			fixedsize = yes
 			format = center
-			alwaystransparent = yes
 		}
 
-		# 3. Frederica Bernkastel Quote
+		# Цитата суперивента в нижней неоновой рамке (VCR02_16)
 		instantTextBoxType = {
-			name = "superevent_quote"
-			position = { x = 30 y = 376 }
-			font = "hoi_18mbs"
+			name = "Super_Event_Quote_textbox"
+			position = { x = 250 y = 435 }
+			font = "VCR02_16"
+			borderSize = { x = 0 y = 0 }
 			text = "[BERN_GetSuperEventQuote]"
-			maxWidth = 520
-			maxHeight = 70
-			format = right
-			alwaystransparent = yes
+			maxWidth = 500
+			maxHeight = 100
+			fixedsize = yes
+			format = center
 		}
 
-		# 4. Native Close Button (261x34)
+		# Нативная кнопка закрытия TFR (GFX_spacebar)
 		buttonType = {
-			name = "superevent_close_btn"
-			position = { x = 160 y = 445 }
-			quadTextureSprite = "GFX_button_261x34"
-			buttonFont = "hoi_18mbs"
+			name = "Super_Event_Close"
+			position = { x = 350 y = 585 }
 			buttonText = "[BERN_GetSuperEventButton]"
-			shortcut = "RETURN"
+			buttonFont = "VCR02_16"
+			quadTextureSprite = "GFX_spacebar"
 			clicksound = click_ok
+			shortcut = "RETURN"
 		}
 	}
 }

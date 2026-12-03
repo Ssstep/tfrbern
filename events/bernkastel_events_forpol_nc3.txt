@@ -28,6 +28,8 @@ country_event = {
 				modifier = BERN_alliance_hollowed_opinion
 			}
 		}
+		BERN_revoke_nato_bilateral_guarantees_effect = yes
+		BERN_trigger_nato_schism_check_effect = yes
 		BERN_recalculate_catbox_modifiers = yes
 	}
 
@@ -43,6 +45,8 @@ country_event = {
 		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
 		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
 		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_revoke_nato_bilateral_guarantees_effect = yes
+		BERN_trigger_nato_schism_check_effect = yes
 		BERN_recalculate_catbox_modifiers = yes
 	}
 }
@@ -89,6 +93,34 @@ country_event = {
 					target = ROOT
 					modifier = BERN_alliance_hollowed_opinion
 				}
+			}
+		}
+		BERN_revoke_pacific_guarantees_effect = yes
+		every_other_country = {
+			limit = {
+				OR = {
+					tag = JAP
+					tag = KOR
+				}
+				exists = yes
+				NOT = { has_war_with = ROOT }
+				NOT = { has_country_flag = BERN_pacific_ultimatum_sent }
+			}
+			set_country_flag = BERN_pacific_ultimatum_sent
+			ROOT = { save_global_event_target_as = bern_initiator_usa }
+			country_event = { id = bern_forpol.12 days = 4 }
+		}
+		if = {
+			limit = {
+				PRC = {
+					exists = yes
+					NOT = { has_war_with = ROOT }
+					NOT = { has_country_flag = BERN_prc_strait_notified }
+				}
+			}
+			PRC = {
+				set_country_flag = BERN_prc_strait_notified
+				country_event = { id = bern_forpol.13 days = 6 }
 			}
 		}
 		BERN_recalculate_catbox_modifiers = yes
@@ -280,6 +312,11 @@ country_event = {
 		clamp_variable = { var = BERN_nc3_loac_resistance min = 0 max = 100 }
 		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
 		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		if = {
+			limit = { NOT = { has_global_flag = BERN_news_5_fired } }
+			set_global_flag = BERN_news_5_fired
+			news_event = { id = bern_news.5 hours = 6 }
+		}
 		BERN_recalculate_catbox_modifiers = yes
 	}
 
@@ -395,5 +432,372 @@ country_event = {
 		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
 		clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
 		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 9. Раскол Европы после выхолащивания НАТО: автономия или паралич в "Зомби-НАТО" (FRA, GER, ENG, PLD)
+country_event = {
+	id = bern_forpol.9
+	title = bern_forpol.9.t
+	desc = bern_forpol.9.d
+	picture = GFX_report_event_bern_nato_veto
+
+	is_triggered_only = yes
+
+	# Выйти из парализованного Вашингтоном НАТО и сформировать Европейскую оборонную коалицию (AI 70%)
+	option = {
+		name = bern_forpol.9.a
+		ai_chance = {
+			factor = 70
+		}
+		set_country_flag = BERN_euro_left_nato_flag
+		leave_faction = yes
+		if = {
+			limit = {
+				has_global_flag = BERN_euro_defense_coalition_formed
+				has_event_target = bern_euro_coalition_leader
+				event_target:bern_euro_coalition_leader = {
+					exists = yes
+					is_faction_leader = yes
+					NOT = { has_war_with = ROOT }
+				}
+			}
+			event_target:bern_euro_coalition_leader = {
+				add_to_faction = ROOT
+			}
+		}
+		else = {
+			set_global_flag = BERN_euro_defense_coalition_formed
+			save_global_event_target_as = bern_euro_coalition_leader
+			create_faction = BERN_european_defense_coalition
+		}
+		add_ideas = BERN_euro_emergency_defense_idea
+		if = {
+			limit = { has_event_target = bern_initiator_usa }
+			event_target:bern_initiator_usa = {
+				subtract_from_variable = { var = BERN_usd_reserve_share value = 0.6 }
+				add_to_variable = { var = BERN_global_gold_flight value = 0.6 }
+				clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+				clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+				BERN_recalculate_catbox_modifiers = yes
+			}
+		}
+	}
+
+	# Остаться внутри формальной оболочки Статьи 5 под бюрократическим вето США (AI 30%)
+	option = {
+		name = bern_forpol.9.b
+		ai_chance = {
+			factor = 30
+		}
+		add_ideas = BERN_zombie_nato_paralysis_idea
+		add_political_power = -40
+		if = {
+			limit = { has_event_target = bern_initiator_usa }
+			event_target:bern_initiator_usa = {
+				subtract_from_variable = { var = BERN_existential_boredom value = 4 }
+				clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+				BERN_recalculate_catbox_modifiers = yes
+			}
+		}
+	}
+}
+
+# 10. Окно возможностей Москвы на фоне паралича Североатлантического совета (SOV)
+country_event = {
+	id = bern_forpol.10
+	title = bern_forpol.10.t
+	desc = bern_forpol.10.d
+	picture = GFX_report_event_bern_nato_veto
+
+	is_triggered_only = yes
+
+	option = {
+		name = bern_forpol.10.a
+		add_timed_idea = {
+			idea = BERN_sov_opportunity_idea
+			days = 240
+		}
+		add_war_support = 0.05
+		add_political_power = 50
+	}
+}
+
+# 11. Доклад Госдепартамента (ВРИО): Крушение Атлантического консенсуса и отчёт Европы (USA)
+country_event = {
+	id = bern_forpol.11
+	title = bern_forpol.11.t
+	desc = bern_forpol.11.d
+	picture = GFX_report_event_tea_and_plums
+
+	is_triggered_only = yes
+
+	# Подлить горячего чая и зафиксировать распад старых гарантий как идеальный Кошачий Ящик
+	option = {
+		name = bern_forpol.11.a
+		add_to_variable = { var = BERN_logic_error_progress value = 6 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Переложить оборонные сметы Европы в резервы Белого дома по процедуре Игровой Доски
+	option = {
+		name = bern_forpol.11.b
+		add_political_power = 45
+		subtract_from_variable = { var = BERN_existential_boredom value = 4 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+# 12. Тихоокеанский ультиматум Клер: плата за патрулирование 7-го флота или разрыв (JAP / KOR)
+country_event = {
+	id = bern_forpol.12
+	title = bern_forpol.12.t
+	desc = bern_forpol.12.d
+	picture = GFX_report_event_bern_seventh_fleet_mist
+
+	is_triggered_only = yes
+
+	# Выплатить взносы в своп-фонд ESF и передать квоты промстроительства за зонтик 7-го флота (AI 45%)
+	option = {
+		name = bern_forpol.12.a
+		ai_chance = {
+			factor = 45
+		}
+		add_political_power = -100
+		add_stability = -0.04
+		if = {
+			limit = { has_event_target = bern_initiator_usa }
+			event_target:bern_initiator_usa = {
+				add_offsite_building = { type = industrial_complex level = 2 }
+				add_to_variable = { var = BERN_esf_slush_fund_b value = 25 }
+				add_to_variable = { var = BERN_usd_reserve_share value = 1.0 }
+				clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+				clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+				BERN_recalculate_catbox_modifiers = yes
+			}
+		}
+	}
+
+	# Отказаться от кабальных свопов и форсировать собственную военную автономию (AI 55%)
+	option = {
+		name = bern_forpol.12.b
+		ai_chance = {
+			factor = 55
+		}
+		add_ideas = BERN_pacific_remilitarization_idea
+		if = {
+			limit = { has_event_target = bern_initiator_usa }
+			diplomatic_relation = {
+				country = event_target:bern_initiator_usa
+				relation = guarantee
+				active = no
+			}
+			event_target:bern_initiator_usa = {
+				subtract_from_variable = { var = BERN_usd_reserve_share value = 2.5 }
+				add_to_variable = { var = BERN_global_gold_flight value = 2.0 }
+				clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+				clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+				BERN_recalculate_catbox_modifiers = yes
+			}
+		}
+	}
+}
+
+# 13. Пролив без обязательств: Пекин оценивает двусмысленность Статьи V (PRC)
+country_event = {
+	id = bern_forpol.13
+	title = bern_forpol.13.t
+	desc = bern_forpol.13.d
+	picture = GFX_report_event_bern_pacific_treaties
+
+	is_triggered_only = yes
+
+	option = {
+		name = bern_forpol.13.a
+		add_timed_idea = {
+			idea = BERN_prc_strait_opportunity_idea
+			days = 240
+		}
+		add_war_support = 0.06
+		add_political_power = 40
+	}
+}
+
+# =============================================================================
+# КОНЦОВКА IV: «ИСХОД 2 578 916» — 3-ЭТАПНОЕ ТЕРМОЯДЕРНОЕ СХЛОПЫВАНИЕ ОСКОЛКА
+# =============================================================================
+
+# 99. Этап 1 (День 0): Запуск Машины Судного Дня и удар по столицам всех крупных держав
+country_event = {
+	id = bern_forpol.99
+	title = bern_forpol.99.t
+	desc = bern_forpol.99.d
+	picture = GFX_report_event_bern_kahn_nc3
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			set_global_flag = BERN_world_ended_2578916
+			set_country_flag = BERN_se_doomsday_2578916_active
+			set_country_flag = BERN_catbox_sealed_eternally
+			set_country_flag = BERN_doomsday_2578916_ending_flag
+			play_song = "bern_doomsday_theme"
+			set_variable = { var = BERN_existential_boredom value = 0 }
+			set_variable = { var = BERN_schelling_brinkmanship_risk value = 99.99996 }
+			set_variable = { var = BERN_schelling_bar_frame value = 100 }
+			add_named_threat = {
+				threat = 50
+				name = BERN_schelling_limit_threat
+			}
+			# Волна 1: реальные ядерные удары по столицам крупных держав и мажоров
+			every_country = {
+				limit = {
+					exists = yes
+					NOT = { tag = ZZZ }
+					OR = {
+						tag = USA
+						tag = SOV
+						tag = PRC
+						tag = GER
+						tag = FRA
+						tag = ENG
+						tag = JAP
+						tag = RAJ
+						tag = KOR
+						tag = ITA
+						tag = PLD
+						tag = BRA
+						tag = CAN
+						is_major = yes
+					}
+				}
+				add_stability = -0.25
+				add_war_support = -0.15
+				add_ideas = BERN_schelling_coerced_idea
+				BERN_launch_nuke_on_country_effect = yes
+			}
+			country_event = { id = bern_forpol.100 days = 4 }
+		}
+	}
+
+	option = {
+		name = bern_forpol.99.a
+		custom_effect_tooltip = BERN_doomsday_wave_1_tt
+	}
+}
+
+# 100. Этап 2 (День 4): Глобальный обмен по регионам >2 млн, руины инфраструктуры и роспуск всех армий
+country_event = {
+	id = bern_forpol.100
+	title = bern_forpol.100.t
+	desc = bern_forpol.100.d
+	picture = GFX_report_event_bern_kahn_nc3
+
+	is_triggered_only = yes
+
+	immediate = {
+		hidden_effect = {
+			# Волна 2: удары по второстепенным мегаполисам > 2 млн населения на всех континентах (ограничено до 32 пусков без лагов)
+			set_temp_variable = { bern_wave2_strikes = 0 }
+			every_country = {
+				limit = {
+					exists = yes
+					NOT = { tag = ZZZ }
+					check_variable = { bern_wave2_strikes < 32 }
+				}
+				ROOT = { clear_variable = bern_nuke_state }
+				random_owned_controlled_state = {
+					limit = {
+						is_capital = no
+						state_population_k > 2000
+					}
+					set_variable = { ROOT.bern_nuke_state = THIS.id }
+				}
+				if = {
+					limit = { ROOT = { has_variable = bern_nuke_state } }
+					add_to_temp_variable = { bern_wave2_strikes = 1 }
+					ROOT = {
+						launch_nuke = {
+							state = var:ROOT.bern_nuke_state
+							use_nuke = no
+							nuke_type = thermonuclear_bomb
+						}
+						clear_variable = bern_nuke_state
+					}
+				}
+			}
+
+			# Максимальное разрушение индустрии, реакторов, инфраструктуры и населения по всей планете
+			every_state = {
+				limit = { NOT = { state = 1444 } }
+				damage_building = { type = industrial_complex damage = 20 }
+				damage_building = { type = arms_factory damage = 20 }
+				damage_building = { type = office_park damage = 20 }
+				damage_building = { type = dockyard damage = 20 }
+				damage_building = { type = infrastructure damage = 10 }
+				damage_building = { type = nuclear_reactor damage = 5 }
+				damage_building = { type = synthetic_refinery damage = 10 }
+				damage_building = { type = power_plant damage = 10 }
+				damage_building = { type = air_base damage = 10 }
+				damage_building = { type = supply_node damage = 5 }
+				damage_building = { type = radar_station damage = 6 }
+				if = {
+					limit = { check_variable = { state_population_k > 5000 } }
+					add_manpower = -2500000
+				}
+				else_if = {
+					limit = { check_variable = { state_population_k > 1000 } }
+					add_manpower = -600000
+				}
+				else_if = {
+					limit = { check_variable = { state_population_k > 200 } }
+					add_manpower = -100000
+				}
+			}
+
+			# Распад альянсов и уничтожение вооруженных сил всех держав
+			every_country = {
+				limit = {
+					exists = yes
+					NOT = { tag = ZZZ }
+				}
+				add_stability = -0.60
+				add_war_support = -0.50
+				add_manpower = -500000
+				delete_unit = { disband = no }
+				if = {
+					limit = { is_faction_leader = yes }
+					dismantle_faction = yes
+				}
+			}
+			country_event = { id = bern_forpol.101 days = 6 }
+		}
+	}
+
+	option = {
+		name = bern_forpol.100.a
+		custom_effect_tooltip = BERN_doomsday_wave_2_tt
+	}
+}
+
+# 101. Этап 3 (День 10): Исчезновение всех государств мира в пустоши ZZZ («Осколок № 2 578 916 — Запечатан»)
+country_event = {
+	id = bern_forpol.101
+	title = bern_forpol.101.t
+	desc = bern_forpol.101.d
+	picture = GFX_report_event_logic_error
+
+	is_triggered_only = yes
+	hidden = yes
+
+	immediate = {
+		hidden_effect = {
+			BERN_seal_shard_2578916_world_effect = yes
+		}
 	}
 }

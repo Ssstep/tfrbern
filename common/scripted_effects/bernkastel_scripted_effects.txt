@@ -159,8 +159,12 @@ BERN_recalculate_catbox_modifiers = {
 	clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
 	clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
 	clamp_variable = { var = BERN_non_exclusive_delegation min = 0 max = 100 }
+	clamp_variable = { var = BERN_acting_cabinet_slots min = 0 max = 15 }
+	clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 10 }
 	clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
 	clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+	clamp_variable = { var = BERN_active_peads_count min = 0 max = 56 }
+	clamp_variable = { var = BERN_main_core_indexed_millions min = 0 max = 8 }
 	clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
 	clamp_variable = { var = BERN_fomc_compliance min = 0 max = 100 }
 	clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
@@ -479,7 +483,16 @@ BERN_mint_trillion_coin_effect = {
 			set_temp_variable = { inflation_var_temp = 0.015 }
 			add_inflation = yes
 		}
+		if = {
+			limit = { NOT = { has_idea = ZZZ_cabal_economy } }
+			change_economy_type_cabal_economy = yes
+		}
 		country_event = { id = bern_econ.1 days = 2 }
+		if = {
+			limit = { NOT = { has_global_flag = BERN_news_2_fired } }
+			set_global_flag = BERN_news_2_fired
+			news_event = { id = bern_news.2 hours = 6 }
+		}
 	}
 	else = {
 		# ФРС отказывается принимать 0%-ную платиновую монету по Джорджу Селгину!
@@ -539,6 +552,11 @@ BERN_trigger_repo_default_effect = {
 	}
 	BERN_recalculate_catbox_modifiers = yes
 	custom_effect_tooltip = BERN_repo_default_detonated_tt
+	if = {
+		limit = { NOT = { has_global_flag = BERN_news_2_fired } }
+		set_global_flag = BERN_news_2_fired
+		news_event = { id = bern_news.2 hours = 6 }
+	}
 }
 
 # Сгорание неутвержденных фондов Конгресса 1 октября (2 U.S.C. § 683 Pocket Rescission)
@@ -586,7 +604,6 @@ BERN_exile_erika_sea_of_oblivion_effect = {
 		limit = { NOT = { has_country_flag = BERN_erika_exiled_flag } }
 		set_country_flag = BERN_erika_exiled_flag
 		if = { limit = { has_idea = BERN_erika_furudo_hog } remove_ideas = BERN_erika_furudo_hog }
-		if = { limit = { has_idea = BERN_erika_furudo_int } remove_ideas = BERN_erika_furudo_int }
 		if = {
 			limit = { NOT = { has_idea = BERN_acting_substitute_hog } }
 			add_ideas = BERN_acting_substitute_hog
@@ -632,10 +649,11 @@ BERN_rollback_all_witch_mechanics_effect = {
 			USA_existential_boredom_threat
 			BERN_knox_inquisition_idea
 			BERN_erika_furudo_hog
-			BERN_erika_furudo_int
+			BERN_ssvd_apparatus_int
 			BERN_dlanor_a_knox_sec
 			BERN_clair_vaux_bernardus_for
 			BERN_acting_substitute_hog
+			BERN_acting_substitute_eco
 			BERN_willard_h_wright_theorist
 			BERN_slaughter_at_will_idea
 			BERN_dpa_priority_allocations_idea
@@ -652,5 +670,194 @@ BERN_rollback_all_witch_mechanics_effect = {
 		if = { limit = { has_idea = BERN_law_van_dine_fair_play } swap_ideas = { remove_idea = BERN_law_van_dine_fair_play add_idea = high_police } }
 		if = { limit = { has_idea = BERN_dev_shard_probability_science } swap_ideas = { remove_idea = BERN_dev_shard_probability_science add_idea = higher_academic } }
 		if = { limit = { has_idea = BERN_dev_hermetic_gameboard_society } swap_ideas = { remove_idea = BERN_dev_hermetic_gameboard_society add_idea = high_society } }
+		if = {
+			limit = { has_idea = ZZZ_cabal_economy }
+			remove_economy_types = yes
+			add_ideas = ZZZ_american_capitalism
+		}
+		set_party_name = {
+			ideology = nationalist
+			long_name = USA_nationalist_party_long
+			name = USA_nationalist_party
+		}
+	}
+}
+
+# Расторжение двусторонних гарантий США европейским союзникам по НАТО (при сохранении кресла США в альянсе для вето)
+BERN_revoke_nato_bilateral_guarantees_effect = {
+	every_other_country = {
+		limit = {
+			OR = {
+				tag = FRA
+				tag = GER
+				tag = ENG
+				tag = PLD
+			}
+			exists = yes
+			NOT = { has_war_with = ROOT }
+		}
+		ROOT = {
+			diplomatic_relation = {
+				country = PREV
+				relation = guarantee
+				active = no
+			}
+		}
+		add_opinion_modifier = {
+			target = ROOT
+			modifier = BERN_alliance_hollowed_opinion
+		}
+	}
+}
+
+# Каскадный кризис НАТО при выхолащивании альянса >= 40%: раскол ЕС/НАТО и окно для Москвы
+BERN_trigger_nato_schism_check_effect = {
+	if = {
+		limit = {
+			check_variable = { BERN_alliance_hollowing > 39 }
+			NOT = { has_global_flag = BERN_nato_schism_triggered_flag }
+		}
+		set_global_flag = BERN_nato_schism_triggered_flag
+		ROOT = { save_global_event_target_as = bern_initiator_usa }
+		if = {
+			limit = { FRA = { exists = yes NOT = { has_war_with = ROOT } } }
+			FRA = { country_event = { id = bern_forpol.9 days = 2 } }
+		}
+		if = {
+			limit = { GER = { exists = yes NOT = { has_war_with = ROOT } } }
+			GER = { country_event = { id = bern_forpol.9 days = 3 } }
+		}
+		if = {
+			limit = { ENG = { exists = yes NOT = { has_war_with = ROOT } } }
+			ENG = { country_event = { id = bern_forpol.9 days = 4 } }
+		}
+		if = {
+			limit = { PLD = { exists = yes NOT = { has_war_with = ROOT } } }
+			PLD = { country_event = { id = bern_forpol.9 days = 5 } }
+		}
+		if = {
+			limit = { SOV = { exists = yes NOT = { has_war_with = ROOT } } }
+			SOV = { country_event = { id = bern_forpol.10 days = 6 } }
+		}
+		country_event = { id = bern_forpol.11 days = 7 }
+	}
+}
+
+# Отзыв двусторонних гарантий США союзникам в Тихом океане (Токио, Сеул, Канберра, Тайбэй, Веллингтон, Манила)
+BERN_revoke_pacific_guarantees_effect = {
+	every_other_country = {
+		limit = {
+			OR = {
+				tag = JAP
+				tag = KOR
+				tag = AST
+				tag = CHI
+				tag = NZL
+				tag = PHI
+			}
+			exists = yes
+			NOT = { has_war_with = ROOT }
+		}
+		ROOT = {
+			diplomatic_relation = {
+				country = PREV
+				relation = guarantee
+				active = no
+			}
+		}
+	}
+}
+
+# Запуск реального ядерного удара по столице (или контролируемому штату) выбранной державы THIS
+BERN_launch_nuke_on_country_effect = {
+	ROOT = {
+		clear_variable = bern_nuke_state
+	}
+	random_owned_controlled_state = {
+		limit = { is_capital = yes }
+		set_variable = { ROOT.bern_nuke_state = THIS.id }
+	}
+	if = {
+		limit = { ROOT = { NOT = { has_variable = bern_nuke_state } } }
+		random_owned_controlled_state = {
+			set_variable = { ROOT.bern_nuke_state = THIS.id }
+		}
+	}
+	if = {
+		limit = { ROOT = { has_variable = bern_nuke_state } }
+		ROOT = {
+			launch_nuke = {
+				state = var:ROOT.bern_nuke_state
+				use_nuke = no
+				nuke_type = thermonuclear_bomb
+			}
+			clear_variable = bern_nuke_state
+		}
+	}
+}
+
+# Этап 3 Концовки IV (День 10): полное стирание всех государств в пустошь ZZZ без CTD и Game Over
+BERN_seal_shard_2578916_world_effect = {
+	set_global_flag = BERN_world_ended_2578916
+
+	# Отмена всех активных миссий и таймеров Бернкастель / базового TFR на США
+	if = { limit = { has_active_mission = BERN_existential_boredom_tick } remove_mission = BERN_existential_boredom_tick }
+	if = { limit = { has_active_mission = BERN_fvra_210_day_statutory_clock } remove_mission = BERN_fvra_210_day_statutory_clock }
+	if = { limit = { has_active_mission = BERN_execute_pocket_rescission } remove_mission = BERN_execute_pocket_rescission }
+	if = { limit = { has_active_mission = BERN_debt_ceiling_isda_timer } remove_mission = BERN_debt_ceiling_isda_timer }
+	if = { limit = { has_active_mission = USA_coronavirus_outbreak_in_state_mission } remove_mission = USA_coronavirus_outbreak_in_state_mission }
+	if = { limit = { has_active_mission = USA_countdown_day_mission } remove_mission = USA_countdown_day_mission }
+	if = { limit = { has_active_mission = USA_opposistion_action_mission } remove_mission = USA_opposistion_action_mission }
+	if = { limit = { has_active_mission = USA_civil_war_mission } remove_mission = USA_civil_war_mission }
+	if = { limit = { has_active_mission = USA_siege_being_organized_mission } remove_mission = USA_siege_being_organized_mission }
+	if = { limit = { has_active_mission = USA_movement_protest_state_mission } remove_mission = USA_movement_protest_state_mission }
+
+	# Белый мир, роспуск фракций и удаление всех остаточных войск до передачи провинций
+	every_country = {
+		limit = {
+			exists = yes
+			has_war = yes
+		}
+		every_enemy_country = {
+			white_peace = PREV
+		}
+	}
+	every_country = {
+		limit = { exists = yes }
+		delete_unit = { disband = no }
+		if = {
+			limit = { is_faction_leader = yes }
+			dismantle_faction = yes
+		}
+	}
+
+	# Перевод игрока на черный тег-пустошь ZZZ («Осколок № 2 578 916 — Запечатан») до обнуления США
+	ZZZ = {
+		set_cosmetic_tag = BERN_sealed_wasteland_cosmetic
+		set_country_flag = BERN_world_sealed_observer
+		clr_country_flag = BERN_bernkastel_ruling_flag
+		set_research_slots = 0
+		set_political_power = 0
+		set_stability = 0
+		set_war_support = 0
+		load_focus_tree = BERN_sealed_wasteland_focus
+		if = {
+			limit = { ROOT = { has_country_flag = BERN_se_doomsday_2578916_active } }
+			set_country_flag = BERN_se_doomsday_2578916_active
+		}
+		change_tag_from = ROOT
+	}
+	clr_country_flag = BERN_bernkastel_ruling_flag
+	clr_country_flag = BERN_se_doomsday_2578916_active
+
+	# Поглощение всех регионов мира (включая США) тегом пустоши ZZZ
+	every_state = {
+		limit = {
+			NOT = { is_owned_by = ZZZ }
+		}
+		transfer_state_to = ZZZ
+	}
+	ZZZ = {
+		delete_unit = { disband = no }
 	}
 }

@@ -91,7 +91,7 @@ BERN_gameboard_category = {
 				add_to_variable = { var = BERN_global_gold_flight value = 0.4 }
 			}
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
-			clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 100 }
+			clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
 			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
 			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
@@ -225,6 +225,7 @@ BERN_gameboard_category = {
 			add_to_variable = { var = BERN_non_exclusive_delegation value = 15 }
 			clamp_variable = { var = BERN_non_exclusive_delegation min = 0 max = 100 }
 			add_to_variable = { var = BERN_acting_cabinet_slots value = 1 }
+			clamp_variable = { var = BERN_acting_cabinet_slots min = 0 max = 15 }
 			add_to_variable = { var = BERN_logic_error_progress value = 5 }
 			add_to_variable = { var = BERN_existential_boredom value = -6 }
 			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
@@ -420,7 +421,9 @@ BERN_gameboard_category = {
 		}
 		complete_effect = {
 			add_to_variable = { var = BERN_active_peads_count value = 4 }
-			add_to_variable = { var = BERN_main_core_indexed_millions value = 12 }
+			clamp_variable = { var = BERN_active_peads_count min = 0 max = 56 }
+			add_to_variable = { var = BERN_main_core_indexed_millions value = 1.25 }
+			clamp_variable = { var = BERN_main_core_indexed_millions min = 0 max = 8 }
 			add_to_variable = { var = BERN_subversion_cost value = -0.05 }
 			add_to_variable = { var = BERN_willard_heart_resistance value = 6 }
 			clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
@@ -545,10 +548,13 @@ BERN_gameboard_category = {
 		}
 		complete_effect = {
 			add_to_variable = { var = BERN_schelling_brinkmanship_risk value = 12 }
-			clamp_variable = { var = BERN_schelling_brinkmanship_risk min = 0 max = 100 }
+			clamp_variable = { var = BERN_schelling_brinkmanship_risk min = 5 max = 99.99996 }
+			set_variable = { BERN_schelling_bar_frame = BERN_schelling_brinkmanship_risk }
+			round_variable = BERN_schelling_bar_frame
 			add_to_variable = { var = BERN_existential_boredom value = -18 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			add_war_support = 0.05
+			BERN_recalculate_catbox_modifiers = yes
 			add_power_balance_value = {
 				id = BERN_boredom_bop
 				value = 0.09
@@ -615,10 +621,25 @@ BERN_gameboard_category = {
 		}
 	}
 
-	# Внебюджетные интервенции через Валютный стабилизационный фонд (ESF § 5302)
+	# Целевые внебюджетные интервенции через Валютный стабилизационный фонд (ESF § 5302)
 	BERN_deploy_esf_bypass_loan = {
 		icon = purple_truth
 		allowed = { always = yes }
+		target_root_trigger = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			has_completed_focus = BERN_esf_slush_fund
+		}
+		target_trigger = {
+			FROM = {
+				OR = {
+					tag = MEX
+					tag = BRA
+					tag = ARG
+				}
+				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+		}
 		visible = {
 			has_country_flag = BERN_bernkastel_ruling_flag
 			has_completed_focus = BERN_esf_slush_fund
@@ -637,10 +658,55 @@ BERN_gameboard_category = {
 			subtract_from_variable = { var = BERN_global_gold_flight value = 1.5 }
 			subtract_from_variable = { var = BERN_existential_boredom value = 5 }
 			clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
-			clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 100 }
+			clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
 			clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
 			clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			FROM = {
+				give_military_access = ROOT
+				add_opinion_modifier = {
+					target = ROOT
+					modifier = BERN_esf_swap_gratitude_opinion
+				}
+				if = {
+					limit = {
+						tag = MEX
+						controls_state = 479
+					}
+					give_resource_rights = {
+						receiver = ROOT
+						state = 479
+					}
+				}
+				else_if = {
+					limit = {
+						tag = BRA
+						controls_state = 500
+					}
+					give_resource_rights = {
+						receiver = ROOT
+						state = 500
+					}
+				}
+				else_if = {
+					limit = {
+						tag = ARG
+						controls_state = 278
+					}
+					give_resource_rights = {
+						receiver = ROOT
+						state = 278
+					}
+				}
+				else = {
+					random_owned_controlled_state = {
+						give_resource_rights = {
+							receiver = ROOT
+							state = THIS
+						}
+					}
+				}
+			}
 			BERN_recalculate_catbox_modifiers = yes
 		}
 	}
@@ -954,6 +1020,23 @@ BERN_schelling_nuclear_category = {
 			ROOT = { save_global_event_target_as = bern_initiator_usa }
 			FROM = {
 				save_global_event_target_as = bern_blackmail_target
+				if = {
+					limit = {
+						any_owned_state = {
+							is_capital = yes
+							is_controlled_by = FROM
+						}
+					}
+					random_owned_controlled_state = {
+						limit = { is_capital = yes }
+						set_variable = { ROOT.bern_nuke_state = THIS.id }
+					}
+				}
+				else = {
+					random_owned_controlled_state = {
+						set_variable = { ROOT.bern_nuke_state = THIS.id }
+					}
+				}
 				country_event = { id = bernkastel_events.21 days = 1 }
 			}
 			add_political_power = 25
@@ -1007,6 +1090,188 @@ BERN_schelling_nuclear_category = {
 		ai_will_do = { base = 0 }
 		complete_effect = {
 			country_event = { id = bernkastel_events.101 }
+		}
+	}
+}
+
+# =============================================================================
+# ИНТЕГРАЦИЯ С ПАНДЕМИЕЙ COVID-19 TFR (USA_fighting_coronavirus)
+# =============================================================================
+USA_fighting_coronavirus = {
+
+	# Герметичный карантин "Хинамидзава": скотч Эрики и § 264 PHSA
+	BERN_covid_hinamizawa_quarantine = {
+		icon = erika_tape
+		allowed = {
+			tag = USA
+		}
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			OR = {
+				has_country_flag = USA_coronavirus_strikes
+				has_idea = higher_covid_cases
+				has_idea = high_covid_cases
+				has_idea = medium_covid_cases
+				has_idea = low_covid_cases
+				has_idea = lower_covid_cases
+			}
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+		}
+		cost = 35
+		days_re_enable = 30
+		ai_will_do = {
+			base = 5
+		}
+		complete_effect = {
+			add_stability = -0.03
+			if = {
+				limit = { check_variable = { USA_covid_states_var > 0 } }
+				USA_covid_reduction = yes
+			}
+			random_owned_controlled_state = {
+				limit = {
+					has_state_flag = USA_coronavirus_affected_state
+					NOT = { has_state_flag = USA_coronavirus_protected_state }
+				}
+				remove_dynamic_modifier = { modifier = USA_coronavirus_state }
+				clr_state_flag = USA_coronavirus_affected_state
+				set_state_flag = USA_coronavirus_protected_state
+			}
+			random_owned_controlled_state = {
+				limit = {
+					has_state_flag = USA_coronavirus_affected_state
+					NOT = { has_state_flag = USA_coronavirus_protected_state }
+				}
+				remove_dynamic_modifier = { modifier = USA_coronavirus_state }
+				clr_state_flag = USA_coronavirus_affected_state
+				set_state_flag = USA_coronavirus_protected_state
+			}
+			if = {
+				limit = { has_active_mission = USA_coronavirus_outbreak_in_state_mission }
+				set_temp_variable = {
+					var = USA_coronavirus_outbreak_in_state_mission_var_temp
+					value = 7
+				}
+				USA_add_covid_growth_time = yes
+			}
+			add_to_variable = { var = BERN_duct_tape_seal_integrity value = 10 }
+			add_to_variable = { var = BERN_logic_error_progress value = 6 }
+			subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+			add_to_variable = { var = BERN_willard_heart_resistance value = 8 }
+			clamp_variable = { var = BERN_duct_tape_seal_integrity min = 0 max = 100 }
+			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# Реквизиция производственных линий СИЗ через Defense Production Act § 4511
+	BERN_covid_dpa_requisition = {
+		icon = pead
+		allowed = {
+			tag = USA
+		}
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			OR = {
+				has_country_flag = USA_coronavirus_strikes
+				has_idea = higher_covid_cases
+				has_idea = high_covid_cases
+				has_idea = medium_covid_cases
+				has_idea = low_covid_cases
+				has_idea = lower_covid_cases
+			}
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+		}
+		cost = 40
+		days_re_enable = 45
+		ai_will_do = {
+			base = 4
+		}
+		complete_effect = {
+			set_temp_variable = {
+				var = mask_supply_var
+				value = 20000
+			}
+			add_mask_supply = yes
+			set_temp_variable = {
+				var = mask_daily_gain_var
+				value = 250
+			}
+			add_mask_daily_gain = yes
+			if = {
+				limit = { NOT = { has_country_flag = BERN_dpa_covid_factory_built } }
+				set_country_flag = BERN_dpa_covid_factory_built
+				add_offsite_building = { type = arms_factory level = 1 }
+			}
+			else = {
+				add_command_power = 20
+			}
+			add_to_variable = { var = BERN_schedule_f_furniture_ratio value = 8 }
+			subtract_from_variable = { var = BERN_anti_magic_toxin value = 8 }
+			add_to_variable = { var = BERN_active_peads_count value = 2 }
+			subtract_from_variable = { var = BERN_existential_boredom value = 8 }
+			clamp_variable = { var = BERN_schedule_f_furniture_ratio min = 0 max = 100 }
+			clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
+			clamp_variable = { var = BERN_active_peads_count min = 0 max = 30 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
+		}
+	}
+
+	# Протокол Уилларда (Правило Ван Дайна № 18): открытая медицина и снятие локдауна
+	BERN_covid_willard_transparent_cure = {
+		icon = purple_truth
+		allowed = {
+			tag = USA
+		}
+		visible = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			NOT = { has_country_flag = BERN_willard_purged_flag }
+			OR = {
+				has_country_flag = USA_coronavirus_strikes
+				has_idea = higher_covid_cases
+				has_idea = high_covid_cases
+				has_idea = medium_covid_cases
+				has_idea = low_covid_cases
+				has_idea = lower_covid_cases
+			}
+		}
+		available = {
+			has_country_flag = BERN_bernkastel_ruling_flag
+			NOT = { has_country_flag = BERN_willard_purged_flag }
+		}
+		cost = 30
+		days_re_enable = 35
+		ai_will_do = {
+			base = 2
+		}
+		complete_effect = {
+			add_stability = 0.05
+			if = {
+				limit = { check_variable = { USA_covid_states_var > 0 } }
+				USA_covid_reduction = yes
+			}
+			USA_reduce_locked_down_economy = yes
+			random_owned_controlled_state = {
+				limit = {
+					has_state_flag = USA_coronavirus_affected_state
+					NOT = { has_state_flag = USA_coronavirus_protected_state }
+				}
+				remove_dynamic_modifier = { modifier = USA_coronavirus_state }
+				clr_state_flag = USA_coronavirus_affected_state
+				set_state_flag = USA_coronavirus_protected_state
+			}
+			add_to_variable = { var = BERN_willard_heart_resistance value = 10 }
+			add_to_variable = { var = BERN_existential_boredom value = 12 }
+			clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
+			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_recalculate_catbox_modifiers = yes
 		}
 	}
 }

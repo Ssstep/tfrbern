@@ -1,5 +1,11 @@
 music_station = "base_music"
+
 music = {
 	song = "bern_superevent_theme"
+	chance = { factor = 0 }
+}
+
+music = {
+	song = "bern_doomsday_theme"
 	chance = { factor = 0 }
 }

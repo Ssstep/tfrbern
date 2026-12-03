@@ -35,7 +35,7 @@ country_event = {
 			add_inflation = yes
 		}
 		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
-		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 100 }
+		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
 		clamp_variable = { var = BERN_seigniorage_inflation min = 0 max = 100 }
 		BERN_recalculate_catbox_modifiers = yes
 	}
@@ -95,7 +95,7 @@ country_event = {
 		subtract_from_variable = { var = BERN_usd_reserve_share value = 1.8 }
 		add_to_variable = { var = BERN_global_gold_flight value = 1.2 }
 		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
-		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 100 }
+		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
 		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
 		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
 		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
@@ -117,7 +117,7 @@ country_event = {
 		subtract_from_variable = { var = BERN_usd_reserve_share value = 0.9 }
 		add_to_variable = { var = BERN_global_gold_flight value = 0.7 }
 		add_to_variable = { var = BERN_willard_heart_resistance value = 3 }
-		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 100 }
+		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
 		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
 		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
 		clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
@@ -143,6 +143,7 @@ country_event = {
 			add_debt = yes
 		}
 		set_variable = { var = BERN_debt_ceiling_headroom value = 25 }
+		clamp_variable = { var = BERN_debt_ceiling_headroom min = 0 max = 30 }
 		add_to_variable = { var = BERN_purple_contradictions value = 3 }
 		add_to_variable = { var = BERN_logic_error_progress value = 10 }
 		subtract_from_variable = { var = BERN_usd_reserve_share value = 2.5 }
@@ -267,11 +268,29 @@ country_event = {
 					tag = JAP
 				}
 				exists = yes
+				NOT = { has_war_with = ROOT }
+			}
+			ROOT = {
+				send_embargo = PREV
+			}
+			add_timed_idea = {
+				idea = BERN_section_338_trade_shock_debuff
+				days = 240
 			}
 			add_opinion_modifier = {
 				target = ROOT
 				modifier = BERN_section_338_tariff_shock_opinion
 			}
+		}
+		if = {
+			limit = { NOT = { has_country_flag = BERN_gold_cartel_retaliation_fired } }
+			set_country_flag = BERN_gold_cartel_retaliation_fired
+			country_event = { id = bern_econ.11 days = 4 }
+		}
+		if = {
+			limit = { NOT = { has_global_flag = BERN_news_4_fired } }
+			set_global_flag = BERN_news_4_fired
+			news_event = { id = bern_news.4 days = 1 }
 		}
 		BERN_recalculate_catbox_modifiers = yes
 	}
@@ -440,6 +459,45 @@ country_event = {
 		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
 		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
 		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+}
+
+
+# 11. Брюссельско-Пекинский золотой картель: ответное бегство от доллара после Секции 338
+country_event = {
+	id = bern_econ.11
+	title = bern_econ.11.t
+	desc = bern_econ.11.d
+	picture = GFX_report_event_bern_gold_flight
+
+	is_triggered_only = yes
+
+	# Позволить мировым ЦБ уйти в физическое золото, зафиксировав новые ставки пошлин Красной Истиной
+	option = {
+		name = bern_econ.11.a
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 4.0 }
+		add_to_variable = { var = BERN_global_gold_flight value = 4.5 }
+		add_to_variable = { var = BERN_logic_error_progress value = 6 }
+		subtract_from_variable = { var = BERN_existential_boredom value = 10 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
+		clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+		BERN_recalculate_catbox_modifiers = yes
+	}
+
+	# Задействовать своп-резервы ESF и вторичные санкции OFAC против расчетных центров
+	option = {
+		name = bern_econ.11.b
+		subtract_from_variable = { var = BERN_esf_slush_fund_b value = 20 }
+		subtract_from_variable = { var = BERN_usd_reserve_share value = 1.5 }
+		add_to_variable = { var = BERN_global_gold_flight value = 1.5 }
+		add_to_variable = { var = BERN_anti_magic_toxin value = 5 }
+		clamp_variable = { var = BERN_esf_slush_fund_b min = 0 max = 500 }
+		clamp_variable = { var = BERN_usd_reserve_share min = 0 max = 100 }
+		clamp_variable = { var = BERN_global_gold_flight min = 0 max = 100 }
+		clamp_variable = { var = BERN_anti_magic_toxin min = 0 max = 100 }
 		BERN_recalculate_catbox_modifiers = yes
 	}
 }

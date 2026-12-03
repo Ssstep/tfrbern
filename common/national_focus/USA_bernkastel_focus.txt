@@ -229,10 +229,10 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 25 }
 		completion_reward = {
-			add_to_variable = { BERN_void_ab_initio_charges = 20 }
+			add_to_variable = { BERN_void_ab_initio_charges = 2 }
 			add_to_variable = { BERN_logic_error_progress = 8 }
 			subtract_from_variable = { BERN_existential_boredom = 8 }
-			clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 100 }
+			clamp_variable = { var = BERN_void_ab_initio_charges min = 0 max = 10 }
 			clamp_variable = { var = BERN_logic_error_progress min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
@@ -418,10 +418,10 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 30 }
 		completion_reward = {
-			add_to_variable = { BERN_main_core_indexed_millions = 12 }
+			add_to_variable = { BERN_main_core_indexed_millions = 2.0 }
 			add_to_variable = { BERN_willard_heart_resistance = 8 }
 			subtract_from_variable = { BERN_existential_boredom = 10 }
-			clamp_variable = { var = BERN_main_core_indexed_millions min = 0 max = 100 }
+			clamp_variable = { var = BERN_main_core_indexed_millions min = 0 max = 8 }
 			clamp_variable = { var = BERN_willard_heart_resistance min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
@@ -454,9 +454,9 @@ focus_tree = {
 		ai_will_do = { factor = 20 }
 		completion_reward = {
 			add_to_variable = { BERN_purple_contradictions = 4 }
-			add_to_variable = { BERN_main_core_indexed_millions = 10 }
+			add_to_variable = { BERN_main_core_indexed_millions = 1.5 }
 			subtract_from_variable = { BERN_existential_boredom = 10 }
-			clamp_variable = { var = BERN_main_core_indexed_millions min = 0 max = 100 }
+			clamp_variable = { var = BERN_main_core_indexed_millions min = 0 max = 8 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
 			BERN_recalculate_catbox_modifiers = yes
 		}
@@ -928,10 +928,12 @@ focus_tree = {
 				limit = { NOT = { has_idea = USA_glorious_ambiguity_nato } }
 				add_ideas = USA_glorious_ambiguity_nato
 			}
+			BERN_revoke_nato_bilateral_guarantees_effect = yes
 			add_to_variable = { BERN_alliance_hollowing = 15 }
 			subtract_from_variable = { BERN_existential_boredom = 8 }
 			clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_trigger_nato_schism_check_effect = yes
 			BERN_recalculate_catbox_modifiers = yes
 		}
 	}
@@ -960,11 +962,18 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 25 }
 		completion_reward = {
-			country_event = { id = bernkastel_events.11 }
+			country_event = { id = bernkastel_events.3 }
+			BERN_revoke_nato_bilateral_guarantees_effect = yes
 			add_to_variable = { BERN_alliance_hollowing = 10 }
 			subtract_from_variable = { BERN_existential_boredom = 12 }
 			clamp_variable = { var = BERN_alliance_hollowing min = 0 max = 100 }
 			clamp_variable = { var = BERN_existential_boredom min = 0 max = 100 }
+			BERN_trigger_nato_schism_check_effect = yes
+			if = {
+				limit = { NOT = { has_global_flag = BERN_news_3_fired } }
+				set_global_flag = BERN_news_3_fired
+				news_event = { id = bern_news.3 hours = 6 }
+			}
 			BERN_recalculate_catbox_modifiers = yes
 		}
 	}
@@ -979,8 +988,36 @@ focus_tree = {
 		cost = 5
 		ai_will_do = { factor = 25 }
 		completion_reward = {
+			BERN_revoke_pacific_guarantees_effect = yes
 			country_event = { id = bern_forpol.2 }
 			country_event = { id = bern_forpol.8 days = 5 }
+			every_other_country = {
+				limit = {
+					OR = {
+						tag = JAP
+						tag = KOR
+					}
+					exists = yes
+					NOT = { has_war_with = ROOT }
+					NOT = { has_country_flag = BERN_pacific_ultimatum_sent }
+				}
+				set_country_flag = BERN_pacific_ultimatum_sent
+				ROOT = { save_global_event_target_as = bern_initiator_usa }
+				country_event = { id = bern_forpol.12 days = 4 }
+			}
+			if = {
+				limit = {
+					PRC = {
+						exists = yes
+						NOT = { has_war_with = ROOT }
+						NOT = { has_country_flag = BERN_prc_strait_notified }
+					}
+				}
+				PRC = {
+					set_country_flag = BERN_prc_strait_notified
+					country_event = { id = bern_forpol.13 days = 6 }
+				}
+			}
 		}
 	}
 
@@ -1002,9 +1039,24 @@ focus_tree = {
 			if = {
 				limit = {
 					country_exists = KOR
-					NOT = { KOR = { has_idea = BERN_korea_1954_reservation_debuff } }
 				}
-				KOR = { add_ideas = BERN_korea_1954_reservation_debuff }
+				diplomatic_relation = {
+					country = KOR
+					relation = guarantee
+					active = no
+				}
+				KOR = {
+					if = {
+						limit = { NOT = { has_idea = BERN_korea_1954_reservation_debuff } }
+						add_ideas = BERN_korea_1954_reservation_debuff
+					}
+					if = {
+						limit = { NOT = { has_country_flag = BERN_pacific_ultimatum_sent } }
+						set_country_flag = BERN_pacific_ultimatum_sent
+						ROOT = { save_global_event_target_as = bern_initiator_usa }
+						country_event = { id = bern_forpol.12 days = 3 }
+					}
+				}
 			}
 			BERN_recalculate_catbox_modifiers = yes
 		}
@@ -1301,7 +1353,7 @@ focus_tree = {
 		mutually_exclusive = { focus = BERN_logic_error_republic focus = BERN_golden_truth_consensus focus = BERN_ending_golden_sunset }
 		available = {
 			check_variable = { BERN_schelling_brinkmanship_risk > 89 }
-			check_variable = { BERN_nc3_loac_resistance < 55 }
+			check_variable = { BERN_nc3_loac_resistance < 50 }
 		}
 		relative_position_id = BERN_apex_closed_catbox
 		x = 9

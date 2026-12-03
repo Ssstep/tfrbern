@@ -2,20 +2,20 @@ guiTypes = {
 	containerWindowType = {
 		name = "bernkastel_schelling_inversion_gui_window"
 		position = { x = 0 y = 0 }
-		size = { width = 510 height = 420 }
+		size = { width = 510 height = 435 }
 
 		# Фоновая подложка терминала USSTRATCOM / RAND
 		iconType = {
 			name = "schelling_terminal_bg"
 			spriteType = "GFX_bern_schelling_bg"
-			position = { x = 5 y = 5 }
+			position = { x = 5 y = 2 }
 			alwaystransparent = yes
 		}
 
 		# Заголовок окна
 		instantTextBoxType = {
 			name = "schelling_header_title"
-			position = { x = 15 y = 12 }
+			position = { x = 15 y = 10 }
 			font = "hoi_18mbs"
 			text = "BERN_SCHELLING_GUI_TITLE"
 			maxWidth = 480
@@ -30,29 +30,29 @@ guiTypes = {
 		# 1. Классическая шкала RAND (1959): 5% Риск / 95% Мир
 		instantTextBoxType = {
 			name = "rand_1959_label"
-			position = { x = 20 y = 45 }
+			position = { x = 18 y = 42 }
 			font = "hoi_16mbs"
 			text = "BERN_RAND_1959_LABEL"
-			maxWidth = 470
-			maxHeight = 20
+			maxWidth = 474
+			maxHeight = 22
 			format = left
 		}
 
 		iconType = {
 			name = "rand_1959_static_bar"
 			spriteType = "GFX_bern_rand_5_percent_bar"
-			position = { x = 20 y = 68 }
+			position = { x = 20 y = 66 }
 			pdx_tooltip = "BERN_RAND_1959_BAR_TT"
 		}
 
 		# 2. Шкала Ядерного Пазла Бернкастель (Динамический прогресс-бар 0-100%)
 		instantTextBoxType = {
 			name = "bernkastel_puzzle_label"
-			position = { x = 20 y = 105 }
+			position = { x = 18 y = 100 }
 			font = "hoi_16mbs"
 			text = "BERN_PUZZLE_BAR_LABEL"
-			maxWidth = 470
-			maxHeight = 20
+			maxWidth = 474
+			maxHeight = 22
 			format = left
 		}
 
@@ -60,7 +60,7 @@ guiTypes = {
 		iconType = {
 			name = "bernkastel_escalation_progressbar"
 			spriteType = "GFX_bern_purple_escalation_progressbar"
-			position = { x = 20 y = 128 }
+			position = { x = 20 y = 124 }
 			pdx_tooltip = "BERN_PUZZLE_BAR_TT"
 		}
 
@@ -68,18 +68,18 @@ guiTypes = {
 		iconType = {
 			name = "golden_sliver_miracle_marker"
 			spriteType = "GFX_bern_golden_sliver_icon"
-			position = { x = 482 y = 125 }
+			position = { x = 482 y = 121 }
 			pdx_tooltip = "BERN_GOLDEN_SLIVER_TT"
 		}
 
 		# Математическая сводка под шкалами
 		instantTextBoxType = {
 			name = "probability_math_readout"
-			position = { x = 20 y = 162 }
+			position = { x = 18 y = 158 }
 			font = "hoi_16mbs"
 			text = "BERN_PROBABILITY_MATH_READOUT"
-			maxWidth = 470
-			maxHeight = 45
+			maxWidth = 474
+			maxHeight = 44
 			format = center
 		}
 
@@ -89,26 +89,26 @@ guiTypes = {
 		iconType = {
 			name = "bernkastel_duel_icon"
 			spriteType = "GFX_bern_duel_bernkastel"
-			position = { x = 25 y = 210 }
+			position = { x = 20 y = 206 }
 			pdx_tooltip = "BERN_DUEL_MIRACLES_TT"
 		}
 
 		instantTextBoxType = {
 			name = "duel_center_telemetry"
-			position = { x = 115 y = 210 }
+			position = { x = 108 y = 206 }
 			font = "hoi_16mbs"
 			text = "BERN_DUEL_CENTER_TELEMETRY"
-			maxWidth = 280
-			maxHeight = 64
+			maxWidth = 294
+			maxHeight = 82
 			format = center
 		}
 
 		instantTextBoxType = {
 			name = "nc3_loac_readout"
-			position = { x = 20 y = 278 }
+			position = { x = 18 y = 294 }
 			font = "hoi_16mbs"
 			text = "BERN_NC3_LOAC_BARRIER_TEXT"
-			maxWidth = 470
+			maxWidth = 474
 			maxHeight = 26
 			format = center
 			pdx_tooltip = "BERN_NC3_LOAC_BARRIER_TT"
@@ -117,7 +117,7 @@ guiTypes = {
 		iconType = {
 			name = "lambdadelta_duel_icon"
 			spriteType = "GFX_bern_duel_lambdadelta"
-			position = { x = 405 y = 210 }
+			position = { x = 410 y = 206 }
 			pdx_tooltip = "BERN_DUEL_CERTAINTY_TT"
 		}
 
@@ -128,7 +128,7 @@ guiTypes = {
 		# Кнопка 1: Связать радары NORAD генератором случайных чисел (+Риск, -Скука)
 		buttonType = {
 			name = "btn_couple_norad_rng"
-			position = { x = 20 y = 312 }
+			position = { x = 24 y = 326 }
 			spriteType = "GFX_bern_gui_btn_blue"
 			buttonFont = "hoi_16mbs"
 			buttonText = "BERN_BTN_COUPLE_NORAD"
@@ -138,7 +138,7 @@ guiTypes = {
 		# Кнопка 2: Отключить предохранители ПАЛ на шахтах Minuteman III (+Риск, +Покорность ИИ)
 		buttonType = {
 			name = "btn_bypass_pal_locks"
-			position = { x = 185 y = 312 }
+			position = { x = 188 y = 326 }
 			spriteType = "GFX_bern_gui_btn_red"
 			buttonFont = "hoi_16mbs"
 			buttonText = "BERN_BTN_BYPASS_PAL"
@@ -148,7 +148,7 @@ guiTypes = {
 		# Кнопка 3: Ручной сброс пара (Деэскалация за счет роста Скуки)
 		buttonType = {
 			name = "btn_vent_nuclear_tension"
-			position = { x = 350 y = 312 }
+			position = { x = 352 y = 326 }
 			spriteType = "GFX_bern_gui_btn_grey"
 			buttonFont = "hoi_16mbs"
 			buttonText = "BERN_BTN_VENT_TENSION"
@@ -158,7 +158,7 @@ guiTypes = {
 		# ГЛАВНАЯ КНОПКА ВНИЗУ: «ПРОВЕРИТЬ ШАНС 1 ИЗ 2 578 917 (КАЗУС КЛЕР)»
 		buttonType = {
 			name = "btn_invoke_clair_gambit"
-			position = { x = 105 y = 362 }
+			position = { x = 105 y = 372 }
 			spriteType = "GFX_bern_gui_btn_wide_purple"
 			buttonFont = "hoi_18mbs"
 			buttonText = "BERN_BTN_CLAIR_GAMBIT"
